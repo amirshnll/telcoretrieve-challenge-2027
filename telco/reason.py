@@ -154,7 +154,11 @@ def choose(query: str, hits: list[SearchResult], base: str, options: list[str]) 
 
     def score(line: str) -> float:
         common = target & features(line)
-        if len(common) < 2 and not (entities & mentions(line)):
+        if (
+            len(common) < 2
+            and not (entities & mentions(line))
+            and not (want_frame and frame_clue(query, line))
+        ):
             return 0.0
         value = len(common) / max(1, len(target))
         value += 0.19 * len(entities & mentions(line)) / max(1, len(entities))
