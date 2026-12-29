@@ -1,5 +1,11 @@
 TelcoRetrieve reproduction
 
+Quality checks
+
+The shared requirements pin Flake8 and its dependencies. For an existing installation, activate ../.venv and run uv pip install -r requirements.txt followed by uv pip check on the GPU host. Run python -m flake8 tests telco from app in the background. The project limit is 100 characters per line. The run.sh entry point runs Flake8, Ruff, mypy and pytest before inference. For the current linted source tree, verify sha256sum -c benchmarks/flake8/checked.sha256 before editing.
+
+Historical manifests refer to the exact source at each evaluation. For the original phase sixteen release checksums, use commit 2590de1 in a separate checkout with the same OVH layout. The subsequent lint cleanup changes source file hashes. Archived results and their manifests are preserved.
+
 Use a dedicated parent directory on the GPU host. Place this checkout in app. Run the following commands from app. Install uv and a working GPU driver first. Obtain access to google/gemma-3n-E4B-it and sign in to Hugging Face on this host with hf auth login. Keep credentials outside app. Only the preparation step uses the network. The official index and model snapshots live under ../data.
 
 mkdir -p ../logs ../runs
