@@ -25,6 +25,7 @@ from telco.monitor import Monitor, plot
 from telco.ranking import Profile, RankedSearch
 from telco.retrieval import Hardware, build_search
 from telco.scoped import ScopedSearch
+from telco.selection import policy
 from telco.sweep import Pool
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -203,11 +204,14 @@ def arguments(argv: list[str] | None = None) -> argparse.Namespace:
         "--precise", action="store_const", const=precise_prompt, dest="builder"
     )
     compression.add_argument("--lean", action="store_const", const=lean_prompt, dest="builder")
+    compression.add_argument("--policy", type=Path)
     retrieval = parser.add_mutually_exclusive_group()
     retrieval.add_argument("--scoped", action="store_true")
     retrieval.add_argument("--profile", type=Path)
     parser.add_argument("--pool", type=Path)
     args = parser.parse_args(argv)
+    if args.policy:
+        args.builder = policy(json.loads(args.policy.read_text()))
     if args.pool and (not args.profile or not args.questions):
         parser.error("--pool requires --questions and --profile")
     return args
