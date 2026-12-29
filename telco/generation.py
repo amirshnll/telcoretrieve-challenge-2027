@@ -3,7 +3,7 @@ import os
 from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
-from typing import Protocol
+from typing import Protocol, Self
 
 import torch
 from open_telco_rag.challenge.normalise import normalise_answer
@@ -15,7 +15,7 @@ from transformers import AutoTokenizer, Gemma3nConfig, Gemma3nForCausalLM, PreTr
 
 class Generator(Protocol):
     def render(self, text: str) -> str: ...
-    def generate(self, rendered: str) -> str: ...
+    def generate(self, rendered: str, labels: tuple[str, ...] = ()) -> str: ...
 
 
 @dataclass
@@ -25,7 +25,7 @@ class Gemma:
     device: str
 
     @classmethod
-    def load(cls, path: Path, device: str) -> "Gemma":
+    def load(cls, path: Path, device: str) -> Self:
         tokenizer = AutoTokenizer.from_pretrained(path, local_files_only=True)
         config = Gemma3nConfig.from_pretrained(path, local_files_only=True).text_config
         model, info = Gemma3nForCausalLM.from_pretrained(
@@ -48,7 +48,7 @@ class Gemma:
         )
         return value
 
-    def generate(self, rendered: str) -> str:
+    def generate(self, rendered: str, labels: tuple[str, ...] = ()) -> str:
         batch = self.tokenizer(rendered, add_special_tokens=False, return_tensors="pt")
         ids = batch["input_ids"].to(self.device)
         with torch.inference_mode():
@@ -95,6 +95,27 @@ class OneCall:
             json.dump({"ID": question.id, "input_prompt": text, "rendered": rendered}, handle)
             handle.flush()
             os.fsync(handle.fileno())
-        raw = self.generator.generate(rendered)
+        labels = tuple(question.options) or ("TRUE", "FALSE")
+        raw = self.generator.generate(rendered, labels)
         answer = normalise_answer(raw, question.options)
         return Prediction(question.id, text, rendered, tokens, answer, raw)
+
+
+class LabelGemma(Gemma):
+    def generate(self, rendered: str, labels: tuple[str, ...] = ()) -> str:
+        encoded = [self.tokenizer.encode(label, add_special_tokens=False) for label in labels]
+        if not labels or any(len(ids) != 1 for ids in encoded):
+            raise ValueError("Answer labels must be single tokens")
+        batch = self.tokenizer(rendered, add_special_tokens=False, return_tensors="pt")
+        ids = batch["input_ids"].to(self.device)
+        with torch.inference_mode():
+            output = self.model(
+                input_ids=ids,
+                attention_mask=torch.ones_like(ids),
+                use_cache=True,
+                logits_to_keep=1,
+            )
+            scores = output.logits[0, -1, [entry[0] for entry in encoded]].float()
+            if not torch.isfinite(scores).all():
+                raise FloatingPointError("Invalid label logits")
+            return labels[int(scores.argmax().item())]

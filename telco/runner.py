@@ -17,7 +17,7 @@ from open_telco_rag.challenge.score import score_submission
 from open_telco_rag.challenge.seed import set_all_seeds
 from open_telco_rag.types import SearchResult
 
-from telco.generation import Gemma, Generator, OneCall
+from telco.generation import Gemma, Generator, LabelGemma, OneCall
 from telco.monitor import Monitor, plot
 from telco.retrieval import Hardware, build_search
 
@@ -122,7 +122,9 @@ class Experiment:
         return report
 
 
-def run(source: Path | None, folder: Path, builder: Builder = build_prompt) -> None:
+def run(
+    source: Path | None, folder: Path, builder: Builder = build_prompt, engine: type[Gemma] = Gemma
+) -> None:
     folder.mkdir(parents=True, exist_ok=False)
     start = perf_counter()
     set_all_seeds(1234)
@@ -132,7 +134,7 @@ def run(source: Path | None, folder: Path, builder: Builder = build_prompt) -> N
     hardware = Hardware.select(torch.cuda.device_count())
     with Monitor(folder):
         search = build_search(DATA, hardware, reserve_generator=True)
-        generator = Gemma.load(DATA / "gemma", hardware.generation)
+        generator = engine.load(DATA / "gemma", hardware.generation)
         experiment = Experiment(search, generator, builder)
         report = experiment.evaluate(source, folder, labels)
     rows = [json.loads(row) for row in (folder / "trace.jsonl").read_text().splitlines()]
@@ -141,6 +143,7 @@ def run(source: Path | None, folder: Path, builder: Builder = build_prompt) -> N
     report.update(
         seconds=perf_counter() - start,
         seed=1234,
+        engine=engine.__name__,
         max_tokens=max(tokens),
         generation_s=sum(times),
         retrieval_s=sum(row["search_s"] for row in rows),
@@ -156,5 +159,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--questions", type=Path)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--labels", action="store_true")
     args = parser.parse_args()
-    run(args.questions, args.output)
+    run(args.questions, args.output, engine=LabelGemma if args.labels else Gemma)

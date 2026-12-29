@@ -37,7 +37,7 @@ def test_once(tmp_path: Path) -> None:
     assert result.answer == "B"
     assert result.input_prompt == prompt.input_prompt
     assert result.rendered == "<bos>" + result.input_prompt
-    generator.generate.assert_called_once_with(result.rendered)
+    generator.generate.assert_called_once_with(result.rendered, ("A", "B"))
     with pytest.raises(FileExistsError):
         OneCall(generator, tmp_path).answer(question, prompt)
     generator.generate.assert_called_once()
