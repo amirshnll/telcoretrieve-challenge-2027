@@ -14,7 +14,7 @@ from telco.generation import LabelGemma
 from telco.monitor import Monitor, plot
 from telco.replay import Replay
 from telco.review import review
-from telco.runner import DATA, Experiment
+from telco.runner import DATA, Builder, Experiment
 
 
 class ReferenceProbe:
@@ -36,7 +36,7 @@ def prior_prompt(q: ChallengeQuestion, hits: list[SearchResult], cap: int) -> Pr
     return render(q, "\n".join(h.text for h in hits), cap)
 
 
-def experiment(data: Path, out: Path, previous: Path | None) -> None:
+def experiment(data: Path, out: Path, previous: Path | None, policy: Builder = prompt) -> None:
     dataset = Dataset.load(data)
     if data.name not in {"practice", "dev"}:
         raise ValueError("Use a development set")
@@ -51,7 +51,7 @@ def experiment(data: Path, out: Path, previous: Path | None) -> None:
         if previous
         else ReferenceProbe(dataset)
     )
-    builder = prompt if previous else prior_prompt
+    builder = policy if previous else prior_prompt
     set_all_seeds(1234)
     start = perf_counter()
     out.mkdir()
