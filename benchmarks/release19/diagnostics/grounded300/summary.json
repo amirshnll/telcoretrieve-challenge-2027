@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "run": "grounded300",
+  "sha256": {
+    "questions": "ba135f24d8e420d9026c89b3fe4245a1ddea3b62b6252106841bcdb7dcb0a265",
+    "answers": "280f2188cf5e552667628783343b3b79cec9ef18840dfa88117d09c505e60060",
+    "provenance": "f12bd75a1fdd220e0727ef3dd95e740d2cd5018dd393893d7b26d7da212bb1d5"
+  },
+  "groups": {
+    "all": {
+      "count": 300,
+      "scored": 300,
+      "correct": 293,
+      "errors": 7,
+      "accuracy_pct": 97.66666666666667,
+      "confusion": {
+        "A": {
+          "A": 38
+        },
+        "TRUE": {
+          "TRUE": 71,
+          "FALSE": 4
+        },
+        "B": {
+          "B": 37,
+          "D": 1
+        },
+        "FALSE": {
+          "FALSE": 74,
+          "TRUE": 1
+        },
+        "D": {
+          "D": 36,
+          "C": 1
+        },
+        "C": {
+          "C": 37
+        }
+      },
+      "error_count": {
+        "retrieval": 3,
+        "compression": 1,
+        "generator": 3,
+        "unknown": 0
+      },
+      "error_share_pct": {
+        "retrieval": 42.857142857142854,
+        "compression": 14.285714285714286,
+        "generator": 42.857142857142854,
+        "unknown": 0.0
+      },
+      "mean_tokens": 152.76,
+      "total_tokens": 45828,
+      "token_efficiency_pct": 84.76604571382983,
+      "mean_search_s": 0.0012602752633544393,
+      "mean_generation_s": 0.125488354523333,
+      "source_hit_at_1_pct": 72.33333333333333,
+      "source_hit_at_5_pct": 93.33333333333333,
+      "support_hit_pct": 94.66666666666667,
+      "retained_pct": 92.0,
+      "prediction_counts": {
+        "A": 38,
+        "TRUE": 72,
+        "B": 37,
+        "FALSE": 78,
+        "D": 37,
+        "C": 38
+      }
+    },
+    "mc": {
+      "count": 150,
+      "scored": 150,
+      "correct": 148,
+      "errors": 2,
+      "accuracy_pct": 98.66666666666667,
+      "confusion": {
+        "A": {
+          "A": 38
+        },
+        "B": {
+          "B": 37,
+          "D": 1
+        },
+        "D": {
+          "D": 36,
+          "C": 1
+        },
+        "C": {
+          "C": 37
+        }
+      },
+      "error_count": {
+        "retrieval": 1,
+        "compression": 0,
+        "generator": 1,
+        "unknown": 0
+      },
+      "error_share_pct": {
+        "retrieval": 50.0,
+        "compression": 0.0,
+        "generator": 50.0,
+        "unknown": 0.0
+      },
+      "mean_tokens": 158.45333333333335,
+      "total_tokens": 23768,
+      "token_efficiency_pct": 84.28748975328556,
+      "mean_search_s": 0.0012410943800205132,
+      "mean_generation_s": 0.12677174155332674,
+      "source_hit_at_1_pct": 82.0,
+      "source_hit_at_5_pct": 96.0,
+      "support_hit_pct": 97.33333333333333,
+      "retained_pct": 96.0,
+      "prediction_counts": {
+        "A": 38,
+        "B": 37,
+        "D": 37,
+        "C": 38
+      }
+    },
+    "tf": {
+      "count": 150,
+      "scored": 150,
+      "correct": 145,
+      "errors": 5,
+      "accuracy_pct": 96.66666666666667,
+      "confusion": {
+        "TRUE": {
+          "TRUE": 71,
+          "FALSE": 4
+        },
+        "FALSE": {
+          "FALSE": 74,
+          "TRUE": 1
+        }
+      },
+      "error_count": {
+        "retrieval": 2,
+        "compression": 1,
+        "generator": 2,
+        "unknown": 0
+      },
+      "error_share_pct": {
+        "retrieval": 40.0,
+        "compression": 20.0,
+        "generator": 40.0,
+        "unknown": 0.0
+      },
+      "mean_tokens": 147.06666666666666,
+      "total_tokens": 22060,
+      "token_efficiency_pct": 85.25006686279754,
+      "mean_search_s": 0.0012794561466883654,
+      "mean_generation_s": 0.1242049674933393,
+      "source_hit_at_1_pct": 62.666666666666664,
+      "source_hit_at_5_pct": 90.66666666666667,
+      "support_hit_pct": 92.0,
+      "retained_pct": 88.0,
+      "prediction_counts": {
+        "TRUE": 72,
+        "FALSE": 78
+      }
+    }
+  },
+  "previous": "packed300",
+  "vs_previous": {
+    "all": {
+      "count": 300,
+      "changed": 26,
+      "gained": 20,
+      "lost": 5,
+      "accuracy_delta_pp": 5.0,
+      "token_delta": -83180
+    },
+    "mc": {
+      "count": 150,
+      "changed": 2,
+      "gained": 0,
+      "lost": 1,
+      "accuracy_delta_pp": -0.6666666666666666,
+      "token_delta": -42434
+    },
+    "tf": {
+      "count": 150,
+      "changed": 24,
+      "gained": 20,
+      "lost": 4,
+      "accuracy_delta_pp": 10.666666666666666,
+      "token_delta": -40746
+    }
+  }
+}
