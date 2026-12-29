@@ -12,6 +12,7 @@ from open_telco_rag.types import SearchResult
 
 from telco.adaptive12 import Router
 from telco.audit import audit
+from telco.complement12 import Specialist, Supplement
 from telco.monitor import Monitor, plot
 from telco.ninth import Assisted
 from telco.ranking import Profile
@@ -26,9 +27,10 @@ from telco.runner import DATA, Experiment
 class Logged:
     mode: str
     journal: Path
+    enhanced: bool = False
 
     def __call__(self, q: ChallengeQuestion, hits: list[SearchResult], cap: int) -> Prompt:
-        name, p = Router(self.mode).choose(q, hits, cap)
+        name, p = (Specialist if self.enhanced else Router)(self.mode).choose(q, hits, cap)
         with self.journal.open("a") as out:
             print(json.dumps({"id": q.id, "route": name}), file=out)
         return p
@@ -40,13 +42,14 @@ class Run:
     old: str
     name: str
     mode: str
+    enhanced: bool = False
 
 
 def locked(root: Path) -> str:
     return Router(json.loads((root / "p12decision.json").read_text())["choice"]).mode
 
 
-def runs(batch: str, mode: str) -> list[Run]:
+def runs(batch: str, mode: str, enhanced: bool = False) -> list[Run]:
     if batch == "practice":
         return [
             Run("p10set/practice", "p10dev9", "p12dev" + m, m) for m in ("guard", "safe", "lean")
@@ -54,9 +57,14 @@ def runs(batch: str, mode: str) -> list[Run]:
             Run("p11set/practice", "p11dev9", "p12verbs", "guard"),
             Run("p11multi", "p11multi9", "p12multi", "guard"),
         ]
+    if batch == "refine":
+        return [
+            Run("p11multi", "p11multi9", "p12aligned", "guard", True),
+            Run("p11set/practice", "p11dev9", "p12completed", "guard", True),
+        ]
     if batch == "transfer":
         return [
-            Run(b, ref, "p12" + n, mode)
+            Run(b, ref, "p12" + n, mode, enhanced)
             for b, ref, n in (
                 ("p10set/blind", "p10oldblind", "old120"),
                 ("p10set/reserve", "p10oldreserve", "old80"),
@@ -67,9 +75,9 @@ def runs(batch: str, mode: str) -> list[Run]:
             )
         ]
     if batch == "primary":
-        return [Run("p12blind", "", "p12ref12", mode)]
+        return [Run("p12blind", "", "p12ref12", mode, enhanced)]
     if batch == "official":
-        return [Run("", "", "p12public", mode)]
+        return [Run("", "", "p12public", mode, enhanced)]
     raise ValueError(batch)
 
 
@@ -93,9 +101,11 @@ def evaluate(root: Path, run: Run, model: Meter) -> None:
                 db,
                 Profile.load(Path("benchmarks/tuning/profile.json")),
             )
-        metrics = Experiment(search, model, Logged(run.mode, out / "routes.jsonl")).evaluate(
-            src, out, None
-        )
+        if run.enhanced:
+            search = Supplement(search, db)
+        metrics = Experiment(
+            search, model, Logged(run.mode, out / "routes.jsonl", run.enhanced)
+        ).evaluate(src, out, None)
     trace = [json.loads(line) for line in (out / "trace.jsonl").read_text().splitlines()]
     tokens = [x["tokens"] for x in trace]
     times = [x["generation_s"] for x in trace]
@@ -122,7 +132,12 @@ if __name__ == "__main__":
     p.add_argument("root", type=Path)
     p.add_argument("batch")
     a = p.parse_args()
-    jobs = runs(a.batch, "guard" if a.batch == "practice" else locked(a.root))
+    dev = a.batch in {"practice", "refine"}
+    jobs = runs(
+        a.batch,
+        "guard" if dev else locked(a.root),
+        False if dev else json.loads((a.root / "p12decision.json").read_text())["enhanced"],
+    )
     set_all_seeds(1234)
     model = Meter.load(DATA / "gemma", "cuda:0")
     for run in jobs:

@@ -29,3 +29,11 @@ def test_routing_journal(tmp_path: Path) -> None:
     builder = Logged("safe", journal)
     assert q.question in builder(q, hits, 4096).input_prompt
     assert "default" in journal.read_text()
+
+
+def test_refinement_is_explicit() -> None:
+    assert not any(x.enhanced for x in runs("practice", "lean"))
+    assert [x.name for x in runs("refine", "lean")] == ["p12aligned", "p12completed"]
+    assert all(x.enhanced for x in runs("refine", "lean"))
+    assert runs("primary", "lean", True)[0].enhanced
+    assert not runs("official", "lean", False)[0].enhanced
