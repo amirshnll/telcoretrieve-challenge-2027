@@ -27,6 +27,7 @@ from telco.retrieval import Hardware, build_search
 from telco.scoped import ScopedSearch
 from telco.selection import policy
 from telco.sweep import Pool
+from telco.tabular import tabular_prompt
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT.parent / "data"
@@ -208,6 +209,9 @@ def arguments(argv: list[str] | None = None) -> argparse.Namespace:
         "--trimmed", action="store_const", const=trimmed_prompt, dest="builder"
     )
     compression.add_argument("--direct", action="store_const", const=direct_prompt, dest="builder")
+    compression.add_argument(
+        "--tabular", action="store_const", const=tabular_prompt, dest="builder"
+    )
     compression.add_argument("--policy", type=Path)
     retrieval = parser.add_mutually_exclusive_group()
     retrieval.add_argument("--scoped", action="store_true")
