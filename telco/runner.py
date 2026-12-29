@@ -1,0 +1,160 @@
+import argparse
+import csv
+import json
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict, dataclass
+from hashlib import sha256
+from pathlib import Path
+from time import perf_counter
+
+import torch
+from open_telco_rag.challenge.check import check_submission
+from open_telco_rag.challenge.export import HEADER, csv_writer
+from open_telco_rag.challenge.prompt import Prompt, build_prompt
+from open_telco_rag.challenge.questions import ChallengeQuestion, load_questions
+from open_telco_rag.challenge.score import score_submission
+from open_telco_rag.challenge.seed import set_all_seeds
+from open_telco_rag.types import SearchResult
+
+from telco.generation import Gemma, Generator, OneCall
+from telco.monitor import Monitor, plot
+from telco.retrieval import Hardware, build_search
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT.parent / "data"
+Report = dict[str, int | float | str | None]
+Builder = Callable[[ChallengeQuestion, list[SearchResult], int], Prompt]
+
+
+def validation(folder: Path) -> tuple[Path, Path]:
+    source, labels = folder / "validation.csv", folder / "answers.csv"
+    with source.open("x", newline="") as src, labels.open("x", newline="") as ref:
+        questions, answers = csv.writer(src), csv.writer(ref)
+        questions.writerow(["ID", "question", "options"])
+        answers.writerow(["ID", "answer"])
+        for key, text, options, label in json.loads((ROOT / "validation.json").read_text()):
+            questions.writerow([key, text, json.dumps(options)])
+            answers.writerow([key, label])
+    return source, labels
+
+
+def metrics(source: Path, out: Path, labels: Path | None) -> Report:
+    checked = check_submission(out, source)
+    if not checked.ok:
+        raise ValueError(checked.issues)
+    n = checked.n_rows
+    tokens = checked.total_prompt_tokens
+    report: Report = {
+        "count": n,
+        "tokens": tokens,
+        "mean_tokens": tokens / n,
+        "accuracy": None,
+        "overall": None,
+        "token_efficiency": 100 * 850 * n / (850 * n + tokens),
+        "questions_sha256": sha256(source.read_bytes()).hexdigest(),
+    }
+    if labels is not None:
+        score = score_submission(out, labels)
+        report.update(
+            accuracy=score.accuracy, overall=score.overall, token_efficiency=score.token_efficiency
+        )
+    return report
+
+
+@dataclass(frozen=True)
+class Experiment:
+    search: Callable[[str], list[SearchResult]]
+    generator: Generator
+    builder: Builder
+
+    def _retrieve(self, q: ChallengeQuestion) -> tuple[list[SearchResult], float]:
+        start = perf_counter()
+        hits = self.search(q.question)
+        return hits, perf_counter() - start
+
+    def evaluate(self, source: Path, folder: Path, labels: Path | None) -> Report:
+        questions = load_questions(source)
+        journal = folder / "calls"
+        journal.mkdir()
+        once = OneCall(self.generator, journal)
+        out = folder / "submission.csv"
+        partial = folder / "submission.partial"
+        empty = 0
+        with (
+            ThreadPoolExecutor(max_workers=1) as pool,
+            partial.open("x", newline="") as file,
+            (folder / "trace.jsonl").open("x") as trace,
+        ):
+            writer = csv_writer(file)
+            writer.writerow(HEADER)
+            pending = pool.submit(self._retrieve, questions[0])
+            for i, question in enumerate(questions):
+                hits, search_time = pending.result()
+                if i + 1 < len(questions):
+                    pending = pool.submit(self._retrieve, questions[i + 1])
+                prompt = self.builder(question, hits, 4096)
+                start = perf_counter()
+                result = once.answer(question, prompt)
+                generation = perf_counter() - start
+                writer.writerow([result.id, result.input_prompt, result.answer])
+                file.flush()
+                empty += int(not result.answer)
+                record = dict(
+                    asdict(result),
+                    search_s=search_time,
+                    generation_s=generation,
+                    evidence=[hit.doc_id for hit in hits],
+                    passages=prompt.n_passages,
+                )
+                print(json.dumps(record), file=trace, flush=True)
+                print(
+                    i + 1,
+                    len(questions),
+                    result.tokens,
+                    round(search_time, 2),
+                    round(generation, 2),
+                    flush=True,
+                )
+        report = metrics(source, partial, labels)
+        report["empty_answers"] = empty
+        partial.rename(out)
+        return report
+
+
+def run(source: Path | None, folder: Path, builder: Builder = build_prompt) -> None:
+    folder.mkdir(parents=True, exist_ok=False)
+    start = perf_counter()
+    set_all_seeds(1234)
+    labels = None
+    if source is None:
+        source, labels = validation(folder)
+    hardware = Hardware.select(torch.cuda.device_count())
+    with Monitor(folder):
+        search = build_search(DATA, hardware, reserve_generator=True)
+        generator = Gemma.load(DATA / "gemma", hardware.generation)
+        experiment = Experiment(search, generator, builder)
+        report = experiment.evaluate(source, folder, labels)
+    rows = [json.loads(row) for row in (folder / "trace.jsonl").read_text().splitlines()]
+    tokens = [int(row["tokens"]) for row in rows]
+    times = [float(row["generation_s"]) for row in rows]
+    report.update(
+        seconds=perf_counter() - start,
+        seed=1234,
+        max_tokens=max(tokens),
+        generation_s=sum(times),
+        retrieval_s=sum(row["search_s"] for row in rows),
+        dataset="validation" if labels else "unlabelled",
+        builder=builder.__name__,
+    )
+    (folder / "metrics.json").write_text(json.dumps(report, indent=2) + "\n")
+    plot(folder, tokens, times)
+    print(json.dumps(report), flush=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--questions", type=Path)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    run(args.questions, args.output)

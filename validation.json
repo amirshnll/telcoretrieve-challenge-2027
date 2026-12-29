@@ -1,0 +1,94 @@
+[
+  [
+    "9201",
+    "According to TS 23.012, an MS receiving a paging request from the MSC/VLR while its Mobility Management back-off timer is running must stop that timer and initiate CM Service Request.",
+    {},
+    "TRUE"
+  ],
+  [
+    "69931",
+    "In TR 23.700-32, which function identifies the UDM of the User using the User Identifier for association with a UE?",
+    {
+      "A": "AMF",
+      "B": "UDM of the UE",
+      "C": "SMF",
+      "D": "PCF"
+    },
+    "B"
+  ],
+  [
+    "225000",
+    "Which <bm> setting routes new CBMs directly to the TE in TS 27.005?",
+    {
+      "A": "0",
+      "B": "1",
+      "C": "2"
+    },
+    "C"
+  ],
+  [
+    "612345",
+    "In TS 38.101-4 clause 5.2.2.2.7 for PDSCH Mapping Type B and UE processing capability 2, which table specifies the performance requirements?",
+    {
+      "A": "5.2.2.2.7-3",
+      "B": "5.2.2.2.7-1",
+      "C": "5.2.2.2.7-2"
+    },
+    "A"
+  ],
+  [
+    "912345",
+    "In TS 36.523-1, a UE with one PDN connection via WLAN in SCM must always offload another PDN connection on receiving a move-traffic-to-WLAN indication.",
+    {},
+    "FALSE"
+  ],
+  [
+    "301233",
+    "What is the cardinality of DCMediaUpdateReq in the POST request body in TS 29.392 Table 6.2.4.2.2-1?",
+    {
+      "A": "0..1",
+      "B": "1..N",
+      "C": "0..N",
+      "D": "1"
+    },
+    "D"
+  ],
+  [
+    "471234",
+    "In TS 29.522 clause 5.31.2.1, notifications must comply with clause 5.2.5 of which specification?",
+    {
+      "A": "TS 29.500",
+      "B": "TS 29.122",
+      "C": "TS 23.501"
+    },
+    "B"
+  ],
+  [
+    "444234",
+    "Which example consumer is listed for the Get operation of Npanf_ResolveRemoteUserId in TS 33.503?",
+    {
+      "A": "SMF",
+      "B": "AUSF",
+      "C": "UDM",
+      "D": "AMF"
+    },
+    "A"
+  ],
+  [
+    "38893",
+    "In TS 23.237, a Controllee UE in a Collaborative Session is aware of the Controller UE.",
+    {},
+    "FALSE"
+  ],
+  [
+    "489134",
+    "For the TS 36.104 Mode B test with one TX antenna, two RX antennas, EPA 5Hz Low and FRC A25-2, what fraction of maximum throughput corresponds to -9.5 dB SNR?",
+    {
+      "A": "30%",
+      "B": "50%",
+      "C": "70%",
+      "D": "95%"
+    },
+    "C"
+  ]
+]
