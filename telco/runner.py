@@ -25,7 +25,7 @@ from telco.focus import direct_prompt, focused_prompt, grounded_prompt, trimmed_
 from telco.generation import Gemma, Generator, LabelGemma, OneCall
 from telco.monitor import Monitor, plot
 from telco.ranking import Profile, RankedSearch
-from telco.retrieval import Hardware, build_search
+from telco.retrieval import Hardware, HybridSearch, build_search
 from telco.scoped import ScopedSearch
 from telco.selection import policy
 from telco.structure import structured
@@ -144,6 +144,9 @@ def run(
     scoped: bool = False,
     profile: Path | None = None,
     pool: Path | None = None,
+    factory: Callable[
+        [HybridSearch, Path, Profile], Callable[[str], list[SearchResult]]
+    ] = RankedSearch,
 ) -> None:
     folder.mkdir(parents=True, exist_ok=False)
     start = perf_counter()
@@ -161,7 +164,7 @@ def run(
             search = build_search(DATA, hardware, reserve_generator=True)
             db = DATA / "db" / "chroma.sqlite3"
             if config:
-                retriever = RankedSearch(search, db, config)
+                retriever = factory(search, db, config)
             else:
                 retriever = ScopedSearch(search, db) if scoped else search
         generator = engine.load(DATA / "gemma", hardware.generation)
