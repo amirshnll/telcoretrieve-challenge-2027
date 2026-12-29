@@ -31,3 +31,14 @@ def test_reorder_instruction_only_and_restrict_trials() -> None:
     assert Prefix(lambda _: hits * 8)("text") == hits * 5
     with pytest.raises(ValueError):
         replay(Path("blind"), Path("."), Path("."), prompt, 1, False)
+
+
+def test_layout_avoids_trailing_newlines_trimmed_by_chat_template() -> None:
+    from open_telco_rag.challenge.prompt import Prompt
+
+    def original(q: ChallengeQuestion, hits: list[SearchResult], cap: int) -> Prompt:
+        text = "Passages:\nText\n\nQuestion: Claim\n\nTRUE or FALSE?"
+        return Prompt([{"role": "user", "content": text}], text, 14, 1)
+
+    out = placement(original)(ChallengeQuestion("q", "Claim", {}), [], 4096)
+    assert out.input_prompt.strip() == out.input_prompt

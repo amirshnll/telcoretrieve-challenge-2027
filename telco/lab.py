@@ -59,7 +59,7 @@ def placement(builder: Builder) -> Builder:
             or any(v not in body for v in q.options.values())
         ):
             raise ValueError("Cannot isolate task")
-        text = instruction + "\n" + body
+        text = instruction + "\n" + body.rstrip("\n")
         n = count_tokens(text)
         if n > min(cap, 4096):
             raise ValueError("Excessive prompt")
