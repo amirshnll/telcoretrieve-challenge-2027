@@ -1,0 +1,20 @@
+{
+  "close": {
+    "n": 32,
+    "mean_jaccard": 0.49659246787317907,
+    "hashes": {
+      "answers.csv": "e1773578c076dbe340885505831b77c484247743c315744be0a484c516bc68e1",
+      "provenance.jsonl": "dcef1a28aa2d65b093a5f2dcbacf276915f79cbccd94afc9f8c072d969248dad",
+      "questions.csv": "ba64b1ea92525cfa8bb7efb3440f82ce256b3e9923e9a5f341db507a7a87fa5b"
+    }
+  },
+  "rewrite": {
+    "n": 32,
+    "mean_jaccard": 0.14975788603886375,
+    "hashes": {
+      "answers.csv": "79c4cb78816020f66ba0ad7e5678adf58043b0a0e611fe6a8f14a215caaaa7dd",
+      "provenance.jsonl": "f431b8aaa8edb8dcb95cf327d83369611bfeecfbef70a83635877b67f8dc8a0f",
+      "questions.csv": "3c1e58de4efd200e4fb430d979866b82fbaca830e5ae12801423cbd56fb9ec88"
+    }
+  }
+}

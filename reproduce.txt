@@ -216,3 +216,41 @@ python -m telco.diagnose "$r/contextSmoke/validation.csv" "$r/contextSmoke" --la
 python -m telco.diagnose "$r/structureSmoke/validation.csv" "$r/structureSmoke" --labels "$r/structureSmoke/answers.csv" --previous "$r/contextSmoke"
 
 The structured option is a targeted follow-up to the ten-question development check. To verify equivalence, rebuild each prompt from the trace using the same ordered retrieved texts, document IDs and question, call structured(limit) with cap 4096 and compare input_prompt with the recorded text. The structure_audit.json file records exact matches. The local candidate was generated using --guarded-budget 150. Neither the independent question bank nor any competition answers were used here.
+
+Phase seven validation
+
+Freeze inference at commit 04d6bc10359e729bc5417a7656e2dfde9c213b03. Keep the approved local model snapshots and index. The added evaluation modules and stress.txt are not inference inputs. No settings were fitted on these runs. Use a background shell on OVH with error checking enabled and the offline environment described above. Use new directories for every repetition. The paths in this section assume the earlier bank04 and independent200 runs have been reproduced. Do not edit the existing bank or its labels.
+
+r=../runs
+d=$r/bank04/holdout
+p=benchmarks/tuning/profile.json
+ruff check tests telco
+mypy tests telco
+python -m pytest -q
+python -m telco.review "$r/bank04"
+python -m telco.diagnose "$d" "$r/independent200" --output "$r/p7prior"
+python -m telco.runner --labels --profile "$p" --guarded-budget 150 --questions "$d/questions.csv" --output "$r/p7guard150"
+python -m telco.review "$d" "$r/p7guard150"
+python -m telco.diagnose "$d" "$r/p7guard150" --previous "$r/independent200"
+python -m telco.runner --labels --profile "$p" --direct --questions "$d/questions.csv" --output "$r/p7direct"
+python -m telco.review "$d" "$r/p7direct"
+python -m telco.integrity "$d" "$r/p7audit.json"
+python -m telco.stress "$r/bank04" stress.txt "$r/p7pairs"
+for mode in close rewrite
+do
+    t=$r/p7pairs/$mode
+    a=$r/p7old$mode
+    b=$r/p7new$mode
+    python -m telco.runner --labels --scoped --grounded --questions "$t/questions.csv" --output "$a"
+    python -m telco.review "$t" "$a"
+    python -m telco.runner --labels --profile "$p" --guarded-budget 150 --questions "$t/questions.csv" --output "$b"
+    python -m telco.review "$t" "$b"
+done
+t=$r/p7pairs/rewrite
+python -m telco.runner --labels --profile "$p" --direct --questions "$t/questions.csv" --output "$r/p7directrewrite"
+python -m telco.review "$t" "$r/p7directrewrite"
+python -m telco.validation "$r" "$r/p7report"
+
+The previous benchmark is the historical scoped search with grounded instructions. The candidate uses the exact public04 policy. The direct control removes the guarded budget while retaining ranking and instructions. The earlier guard-free and current guard runs use five retrieved sources. The validator checks the IDs, full retrieved texts and prompt shell in the paired compression comparisons. Other comparisons permit different retrieval. Each run has one call per ID. The old and new stress experiments each saw one GPU while other experiments ran concurrently. Timing comparisons are descriptive. All diagnostics are local and no Zindi upload is part of these commands.
+
+The stress recipe contains row numbers in the pinned Release 19 BM25 index, evidence selectors, two authored phrasings and their common answer keys. It tests 32 new families excluded from both existing sets and the original ten-question development check. Labels and evidence were checked against the selected passages. The metric for wording overlap is the Jaccard similarity between sets of case-folded words, excluding the trailing citation and the options. Treat the two variants as pairs, never as 64 independent facts.

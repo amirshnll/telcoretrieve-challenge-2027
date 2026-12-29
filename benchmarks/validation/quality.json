@@ -1,0 +1,50 @@
+{
+  "count": 200,
+  "sources": 200,
+  "flagged": 12,
+  "counts": {
+    "fragment": 3,
+    "competing_values": 3,
+    "heading": 4,
+    "partial_row": 1,
+    "context": 1
+  },
+  "issues": {
+    "holdout-008": [
+      "fragment"
+    ],
+    "holdout-011": [
+      "competing_values"
+    ],
+    "holdout-046": [
+      "competing_values"
+    ],
+    "holdout-080": [
+      "heading"
+    ],
+    "holdout-123": [
+      "heading"
+    ],
+    "holdout-128": [
+      "heading"
+    ],
+    "holdout-129": [
+      "fragment"
+    ],
+    "holdout-140": [
+      "fragment"
+    ],
+    "holdout-148": [
+      "competing_values"
+    ],
+    "holdout-170": [
+      "heading"
+    ],
+    "holdout-171": [
+      "partial_row"
+    ],
+    "holdout-199": [
+      "context"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+Phase seven | Frozen synthetic validation
+
+Decision
+Retain the guarded 150 policy as the current local candidate. It saves prompt tokens without an observed loss in aggregate holdout accuracy. The accuracy difference is inconclusive. The 200 cases were held out from development by specification family but were already evaluated with the prior pipeline. Preserve them as a regression set. The data are synthetic, heavily templated and include specification hints. No leaderboard inference is warranted.
+
+Primary comparison
+The previous result is the archived independent200 run, verified against the question hash, key, trace and generator log. The candidate was run live on the same questions. Both runs have 200 logged calls and zero empty answers. The count of 150 covers evidence only. The longest full candidate prompt had 252 tokens. The selected retrieval profile and inference sources stayed frozen. Metrics files precede scoring. Read score.json for labelled results. Hardware peaks are sampled host values and may include other simultaneous jobs.
+
+Old to new
+196 to 197 correct, 31599 to 25064 tokens, 93.8977 to 95.0953 local score.
+Source ID at rank one rose from 136 to 166. Exact reference text in the prompt rose from 182 to 190. Correctness without exact reference retention may reflect equivalent evidence, elimination or guessing.
+Paired exact two-sided McNemar p = 1.0. Across 20000 paired bootstrap draws of specification families with seed 2027, the 95 percent percentile intervals were -1.02 to +2.09 percentage points for accuracy, +0.022 to +2.464 for score and 15.17 to 26.06 percent for token savings. These estimates reflect sample variation only. Multiple secondary comparisons are exploratory.
+
+All changed answers
+123 improved from B to A on a metadata heading. The exact support was missing even in the candidate prompt. Count the gain but do not infer retrieval success.
+125 improved from D to C. The candidate ranked the correct MME procedure first.
+046 regressed from D to B. The same wording admits eight block lengths in different contexts. Only the keyed 208-bit value occurs among the choices. The qualifier is missing and the correct reference was absent from the top five. Disabling the 150 budget did not repair the answer.
+
+Persistent errors
+002 returned false despite the matching data type in the prompt.
+128 missed a metadata heading. The prior run retrieved but omitted the reference. The candidate missed it at retrieval.
+All 200 source links were checked. Twelve flags signal potentially problematic wording or extraction. No label was changed. A post hoc sensitivity check on 188 unflagged items gave 186 versus 187 correct. This check does not replace the primary result.
+
+Compression control
+With identical ranked texts and task instructions, 20 prompts changed. No answers changed. The direct control used 28869 tokens and scored 94.5950. Guarding saved 3805 tokens and added 0.5002 score points. The rest of the difference from independent200 also involves retrieval and prompting. Reconstructing the optional structured prompts yielded byte-for-byte identical text for all 200 cases and all 32 rewrites. This was an offline text comparison.
+
+Separate stress experiment
+Two wordings of 32 other facts were evaluated. Close wording yielded 31 correct for each version, with one gain and one loss. Rewording reduced the old result to 19 and the candidate to 25, with six gains and no losses across versions. The candidate lost seven and gained one relative to its own close wording. Four of eight numeric and six of sixteen true or false items failed under rewording. This small authored sample is a diagnostic.
+
+Error attribution
+The automatic labels test exact reference presence and are provisional. On rewrites they assigned two retrieval, two compression and three generator errors. With matched retrieval, direct scored 24 and guarded scored 25. Guarding corrected 007 and 031 and broke 023. In 023 the control included the MSC/VLR notification rule while the shortened version named only the VLR. This is a compression regression despite the automated retrieval label. In 009 the relevant delay was absent from both prompts. In 014 the candidate included 32 bits and seconds, enough to infer four octets, despite the missing literal reference. Both 009 and 014 failed even without the budget. Prioritize contextual qualifiers, unit equivalence and entity preservation on development data before a fresh blind evaluation.
