@@ -157,6 +157,35 @@ def misses(path: Path) -> str:
     return table(["شناسه", "خانواده", "کلید", "فاز ۹", "فاز ۱۰", "فاز ۱۱"], "".join(rows))
 
 
+def extra(counts: list[int], n: int, gained: int, lost: int) -> str:
+    if (
+        n <= 0
+        or len(counts) != 4
+        or min(counts) < 0
+        or max(counts) > n
+        or counts[3] - counts[2] != gained - lost
+    ):
+        raise ValueError("Inconsistent supplementary results")
+    row = "<tr>" + "".join("<td>" + number(c) + "</td>" for c in counts) + "</tr>"
+    return f"""<section><h2>آزمایش تکمیلی نفی مضاعف</h2>
+<p>در {number(n)} سؤال تازه از خانواده‌های توسعه، شواهد پنج‌گانهٔ بازیابی‌شده با BM25 برای هر چهار پرامپت یکسان بود. اعداد جدول تعداد پاسخ‌های درست هستند.</p>
+{table(["پرامپت ۹", "پرامپت ۱۰", "پرامپت ۱۱", "اصلاح آزمایشی"], row)}
+<p>اصلاح آزمایشی نسبت به پرامپت فاز یازدهم {number(gained)} خطا را اصلاح کرد و {number(lost)} پاسخ درست را از دست داد. این آزمایش پس از مشاهدهٔ افت اولیه طراحی شد و در انتخاب نسخه یا امتیاز ۲۰۰ سؤال اصلی دخالت ندارد.</p></section>"""
+
+
+def addition(root: Path) -> str:
+    path = root / "p11supplement.json"
+    if not path.exists():
+        return ""
+    d = json.loads(path.read_text())
+    rows = [d[p]["summary"] for p in (*PHASES, "supplement")]
+    if len({s["n"] for s in rows}) != 1:
+        raise ValueError("Different tasks")
+    return extra(
+        [s["correct"] for s in rows], rows[0]["n"], d["paired"]["gained"], d["paired"]["lost"]
+    )
+
+
 def report(out: Path) -> None:
     data = json.loads((out / "evaluation.json").read_text())
     core = data["primary"]
@@ -244,7 +273,7 @@ def report(out: Path) -> None:
 <details><summary>توسعه و بررسی ضرورت آموزش تکمیلی</summary>{table(["روش", "درست از ۸۰", "دقت", "توکن", "امتیاز"], practice)}
 <p>در {number(dev["flipped"])} مورد، ترتیب دو شاهد جابه‌جا شد و پاسخ {number(dev["order"]["changed"])} سؤال تغییر کرد. خطای مولد در {number(dev["persistent"]["persistent_generator"])} سؤال در تمام هشت اجرا پایدار بود. آموزش تکمیلی انجام نشد.</p></details>
 <details><summary>خطاهای سؤال‌به‌سؤال در آزمون جدید</summary>{misses(out / "changes.csv")}</details>
-<footer>بازه‌ها از ۲۰ هزار بار نمونه‌گیری مجدد از خانواده‌های استاندارد به دست آمده‌اند. معیار پذیرش شامل حفظ دقت و امتیاز آزمون اصلی در برابر هر دو مرجع، حداقل دقت ۸۰٪ و حفظ دقت فاز نهم روی دو مجموعهٔ قبلی و بازنویسی‌هاست.</footer></main></html>"""
+{addition(out.parent)}<footer>بازه‌ها از ۲۰ هزار بار نمونه‌گیری مجدد از خانواده‌های استاندارد به دست آمده‌اند. معیار پذیرش شامل حفظ دقت و امتیاز آزمون اصلی در برابر هر دو مرجع، حداقل دقت ۸۰٪ و حفظ دقت فاز نهم روی دو مجموعهٔ قبلی و بازنویسی‌هاست.</footer></main></html>"""
     with (out / "dashboard.html").open("x") as stream:
         print(html, file=stream)
 

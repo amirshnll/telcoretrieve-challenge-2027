@@ -22,3 +22,12 @@ def test_show_false_positives_first_and_rates() -> None:
     assert "۷۵٫۰۰" in row and "۲۰٫۰۰" in row
     with pytest.raises(ValueError):
         diagnostic_row("۹", {"tp": 1, "tn": 0, "fp": 0, "fn": 1})
+
+
+def test_supplement_never_merges_with_primary_panel() -> None:
+    from telco.review11 import extra
+
+    html = extra([42, 42, 49, 63], 72, 15, 1)
+    assert "۷۲" in html and "۶۳" in html and "تکمیلی" in html
+    with pytest.raises(ValueError):
+        extra([42, 42, 49, 63], 72, 15, 0)
