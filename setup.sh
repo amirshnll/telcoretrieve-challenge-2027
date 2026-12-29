@@ -9,7 +9,6 @@ git -C reference checkout --detach b1ff47a765018da2a70111c2dc134c9d40ec08db
 if [ ! -d .venv ]; then uv venv --python 3.11 .venv; fi
 source .venv/bin/activate
 if [ "${1:-cuda}" = cuda ]; then
-    uv pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu126
     uv pip install -r "$app/accelerator.txt" --index-url https://download.pytorch.org/whl/cu126
 else
     python -c 'import torch; assert torch.version.hip'
@@ -34,4 +33,4 @@ source .venv/bin/activate
 export HF_HUB_DISABLE_XET=1 HF_HUB_DOWNLOAD_TIMEOUT=180 HF_HUB_DISABLE_PROGRESS_BARS=1
 hf download google/gemma-3n-E4B-it --revision c1221e9c62e34a43ab7ffacd1be0ea71f126ef10 --local-dir data/gemma --include '*.json' '*.safetensors' '*.model' '*.jinja'
 cd data
-sha256sum gemma/*.safetensors > ../gemma.sha256
+sha256sum -c "$app/gemma.sha256"
