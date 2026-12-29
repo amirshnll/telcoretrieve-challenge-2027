@@ -1,0 +1,11 @@
+{
+  "facts": 200,
+  "variants": 400,
+  "families": 172,
+  "previous": 2758,
+  "dev_overlap": 0,
+  "official_stem_overlap": 0,
+  "ambiguous": 0,
+  "binary_pairs": 100,
+  "permutations": 100
+}

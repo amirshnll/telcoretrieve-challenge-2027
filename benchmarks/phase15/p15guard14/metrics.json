@@ -1,0 +1,15 @@
+{
+  "count": 200,
+  "tokens": 20093,
+  "mean_tokens": 100.465,
+  "accuracy": null,
+  "overall": null,
+  "token_efficiency": 89.4299106226952,
+  "questions_sha256": "4139bc5840236e22a34c44e0e6256cda137b9098f2731f115ea531aec61647e2",
+  "empty_answers": 0,
+  "seconds": 27.510234519999358,
+  "source_run": "p15prev14",
+  "seed": 1234,
+  "engine": "Meter",
+  "retriever": "Replay"
+}

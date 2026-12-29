@@ -911,3 +911,64 @@ sha256sum -c benchmarks/phase14/sealed.sha256
 sha256sum -c benchmarks/phase14/release.sha256
 
 Phase fourteen writes local artifacts only. The oracle is a diagnostic on synthetic evidence and cannot be used for challenge predictions. Historical and paired comparisons use cached retrieval with freshly evaluated prompts. Wall times include concurrent activity and differ between runs. Calibration and oracle reports are for analysis only. Keep full question sets, labels, inference journals, traces and predictions outside Git.
+
+Phase fifteen comparison
+
+Start with the same OVH layout and archived runs through phase fourteen. Use a fresh phase fifteen output namespace and run these commands in the background. The inference implementation is recorded in b181d41. All live and replay evaluations use one Gemma call per question per independent experiment. The additional controls and post hoc transfer study never supply predictions to the candidate.
+
+set -eo pipefail
+source ../.venv/bin/activate
+export HF_HUB_OFFLINE=1 ANONYMIZED_TELEMETRY=False TOKENIZERS_PARALLELISM=false
+export MPLBACKEND=Agg TRANSFORMERS_VERBOSITY=error PYTHONHASHSEED=1234
+sha256sum -c benchmarks/phase14/release.sha256
+sha256sum -c benchmarks/phase14/sealed.sha256
+sha256sum -c benchmarks/phase15/release.sha256
+ruff check tests telco
+mypy tests telco
+python -m pytest -q
+python -u -m telco.bank15
+sha256sum -c benchmarks/phase15/sealed.sha256
+python -m telco.audit15
+(
+export CUDA_VISIBLE_DEVICES=0; python -m telco.balanced ../runs/p15blind/questions.csv ../runs/p15ref9
+) &
+first_run=$!
+(
+export CUDA_VISIBLE_DEVICES=1; python -m telco.eleven ../runs/p15stress/questions.csv ../runs/p15stress11 neg; python -m telco.eleven ../runs/p15blind/questions.csv ../runs/p15ref11 neg
+) &
+second_run=$!
+export CUDA_VISIBLE_DEVICES=0
+python -m telco.runner15 dev
+sha256sum -c benchmarks/phase15/locked.sha256
+python -m telco.verify15 dev
+wait "$first_run"
+(
+export CUDA_VISIBLE_DEVICES=0; python -m telco.runner15 primary official; python -m telco.audit ../data/Test.csv ../runs/p15public; python -m telco.diagnose ../data/Test.csv ../runs/p15public --previous ../runs/p14public
+) &
+candidate=$!
+(
+export CUDA_VISIBLE_DEVICES=0; python -m telco.runner15 history
+python -m telco.verify15 history
+) &
+history=$!
+wait "$second_run"
+export CUDA_VISIBLE_DEVICES=1; python -m telco.tenth ../runs/p15blind ../runs/p15ref10 --budget 42 --reference ../runs/p15ref9; python -m telco.runner15 twelve paired stress
+export CUDA_VISIBLE_DEVICES=1; python -m telco.runner15 prior; python -m telco.review ../runs/p15blind ../runs/p15ref9; python -m telco.review ../runs/p15blind ../runs/p15ref11; python -m telco.review ../runs/p15stress ../runs/p15stress11
+python -m telco.verify15 stress
+wait "$candidate"
+wait "$history"
+(
+export CUDA_VISIBLE_DEVICES=0; python -m telco.transfer15
+) &
+diagnostic=$!
+export CUDA_VISIBLE_DEVICES=1; python -m telco.controls15
+export CUDA_VISIBLE_DEVICES=1; python -m telco.runner15 repeat
+python -m telco.verify15 primary official repeat
+wait "$diagnostic"
+python -m telco.phase15
+python -m telco.review15
+sha256sum -c benchmarks/phase15/sealed.sha256
+sha256sum -c benchmarks/phase15/locked.sha256
+sha256sum -c benchmarks/phase15/release.sha256
+
+This schedule is simplified to limit concurrent memory usage. Historical comparisons require the original archived inference artifacts. For phase fifteen inference alone use the locked decision in ../runs/p15decision.json from benchmarks/phase15/development.json and run python -m telco.runner15 official in a clean output namespace with one visible GPU. This produces local files only. Do not mix the offline diagnostics with the inference path. Runtime measurements include concurrent server activity and exclude initial generator loading in the Meter runs. Public inputs are unlabelled. Full questions, answers, traces and predictions remain outside Git.

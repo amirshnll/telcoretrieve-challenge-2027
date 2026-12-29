@@ -1,0 +1,309 @@
+{
+  "12": {
+    "run": {
+      "audit": {
+        "calls": 300,
+        "rows": 300,
+        "tokens": 30578,
+        "submission_sha256": "21e46bcf97e177cf3678d711c4f051b4760ece1adc925c031bfcafa9333122ac"
+      },
+      "metrics": {
+        "count": 300,
+        "tokens": 30578,
+        "mean_tokens": 101.92666666666666,
+        "accuracy": null,
+        "overall": null,
+        "token_efficiency": 89.29259256665429,
+        "questions_sha256": "ac339880189bd7de9a19142220bbd3be888d155ee2c1c29a8b48271b97973b5b",
+        "empty_answers": 0,
+        "seconds": 42.28808791499614,
+        "source_run": "p15prev12",
+        "seed": 1234,
+        "engine": "Meter",
+        "retriever": "Replay"
+      },
+      "peaks": {
+        "cpu_pct": 50.0,
+        "ram_gib": 17.09188461303711,
+        "disk_gib": 37.83536911010742,
+        "gpu0_c": 53.0,
+        "gpu0_mib": 29620.0,
+        "gpu0_pct": 95.0,
+        "gpu1_c": 52.0,
+        "gpu1_mib": 13598.0,
+        "gpu1_pct": 79.0
+      },
+      "peak_context": 83
+    },
+    "vs_frozen": {
+      "old": {
+        "n": 300,
+        "correct": 246,
+        "tokens": 30146,
+        "accuracy": 82.0,
+        "efficiency": 89.42787203748256,
+        "score": 84.22836161124476,
+        "first": 258,
+        "five": 286,
+        "supported": 297,
+        "retained": 289,
+        "errors": {
+          "retrieval": 2,
+          "generator": 48,
+          "compression": 4
+        }
+      },
+      "new": {
+        "n": 300,
+        "correct": 262,
+        "tokens": 30578,
+        "accuracy": 87.33333333333333,
+        "efficiency": 89.29259256665429,
+        "score": 87.92111110332961,
+        "first": 258,
+        "five": 286,
+        "supported": 297,
+        "retained": 290,
+        "errors": {
+          "retrieval": 1,
+          "generator": 33,
+          "compression": 4
+        }
+      },
+      "gained": 21,
+      "lost": 5,
+      "changed": 26,
+      "accuracy_pp": 5.333333333333333,
+      "p_exact": 0.002493917942047119
+    }
+  },
+  "13": {
+    "run": {
+      "audit": {
+        "calls": 320,
+        "rows": 320,
+        "tokens": 37515,
+        "submission_sha256": "608a422635ced5f0bfe84d7b3c51082d24535e543d2f4e4896c8d9d00861300e"
+      },
+      "metrics": {
+        "count": 320,
+        "tokens": 37515,
+        "mean_tokens": 117.234375,
+        "accuracy": null,
+        "overall": null,
+        "token_efficiency": 87.87942426053665,
+        "questions_sha256": "04a68842e2f3ec4cdd6d8af35f4fce186d29214264a295e3cf41e50113bcf0c5",
+        "empty_answers": 0,
+        "seconds": 45.09655508000287,
+        "source_run": "p15prev13",
+        "seed": 1234,
+        "engine": "Meter",
+        "retriever": "Replay"
+      },
+      "peaks": {
+        "cpu_pct": 16.5,
+        "ram_gib": 14.267791748046875,
+        "disk_gib": 37.84258270263672,
+        "gpu0_c": 54.0,
+        "gpu0_mib": 29622.0,
+        "gpu0_pct": 93.0,
+        "gpu1_c": 53.0,
+        "gpu1_mib": 13596.0,
+        "gpu1_pct": 49.0
+      },
+      "peak_context": 131
+    },
+    "vs_frozen": {
+      "old": {
+        "n": 320,
+        "correct": 282,
+        "tokens": 37003,
+        "accuracy": 88.125,
+        "efficiency": 88.0250353556438,
+        "score": 88.09501060669314,
+        "first": 281,
+        "five": 314,
+        "supported": 318,
+        "retained": 311,
+        "errors": {
+          "generator": 37,
+          "compression": 1
+        }
+      },
+      "new": {
+        "n": 320,
+        "correct": 293,
+        "tokens": 37515,
+        "accuracy": 91.5625,
+        "efficiency": 87.87942426053665,
+        "score": 90.457577278161,
+        "first": 281,
+        "five": 314,
+        "supported": 318,
+        "retained": 311,
+        "errors": {
+          "generator": 27
+        }
+      },
+      "gained": 12,
+      "lost": 1,
+      "changed": 13,
+      "accuracy_pp": 3.4375,
+      "p_exact": 0.00341796875
+    }
+  },
+  "14": {
+    "run": {
+      "audit": {
+        "calls": 200,
+        "rows": 200,
+        "tokens": 20093,
+        "submission_sha256": "f90bdd61db0f52557cad4d2a6f916ef34541117783aa8e8929b14696194f74b0"
+      },
+      "metrics": {
+        "count": 200,
+        "tokens": 20093,
+        "mean_tokens": 100.465,
+        "accuracy": null,
+        "overall": null,
+        "token_efficiency": 89.4299106226952,
+        "questions_sha256": "4139bc5840236e22a34c44e0e6256cda137b9098f2731f115ea531aec61647e2",
+        "empty_answers": 0,
+        "seconds": 27.510234519999358,
+        "source_run": "p15prev14",
+        "seed": 1234,
+        "engine": "Meter",
+        "retriever": "Replay"
+      },
+      "peaks": {
+        "cpu_pct": 10.3,
+        "ram_gib": 12.704116821289062,
+        "disk_gib": 37.84543991088867,
+        "gpu0_c": 53.0,
+        "gpu0_mib": 29622.0,
+        "gpu0_pct": 87.0,
+        "gpu1_c": 47.0,
+        "gpu1_mib": 13596.0,
+        "gpu1_pct": 31.0
+      },
+      "peak_context": 126
+    },
+    "vs_frozen": {
+      "old": {
+        "n": 200,
+        "correct": 177,
+        "tokens": 20107,
+        "accuracy": 88.5,
+        "efficiency": 89.42332475921455,
+        "score": 88.77699742776436,
+        "first": 172,
+        "five": 194,
+        "supported": 198,
+        "retained": 191,
+        "errors": {
+          "generator": 17,
+          "compression": 6
+        }
+      },
+      "new": {
+        "n": 200,
+        "correct": 177,
+        "tokens": 20093,
+        "accuracy": 88.5,
+        "efficiency": 89.4299106226952,
+        "score": 88.77897318680856,
+        "first": 172,
+        "five": 194,
+        "supported": 198,
+        "retained": 191,
+        "errors": {
+          "generator": 17,
+          "compression": 6
+        }
+      },
+      "gained": 0,
+      "lost": 0,
+      "changed": 0,
+      "accuracy_pp": 0.0,
+      "p_exact": 1.0
+    }
+  },
+  "15": {
+    "run": {
+      "audit": {
+        "calls": 200,
+        "rows": 200,
+        "tokens": 19964,
+        "submission_sha256": "611e85e65ac4a5c44171962921c4edadd6e61ded582608b8a11a696d7efbc9fc"
+      },
+      "metrics": {
+        "count": 200,
+        "tokens": 19964,
+        "mean_tokens": 99.82,
+        "accuracy": null,
+        "overall": null,
+        "token_efficiency": 89.49064033185235,
+        "questions_sha256": "c20a6b06c18a4b8b2b9408e0cf2662a4ab53a11ccf188224632bfa112ccfe010",
+        "empty_answers": 0,
+        "seconds": 27.09340928000165,
+        "source_run": "p15ref15",
+        "seed": 1234,
+        "engine": "Meter",
+        "retriever": "Replay"
+      },
+      "peaks": {
+        "cpu_pct": 18.4,
+        "ram_gib": 11.79837417602539,
+        "disk_gib": 37.84822463989258,
+        "gpu0_c": 53.0,
+        "gpu0_mib": 29622.0,
+        "gpu0_pct": 96.0,
+        "gpu1_c": 47.0,
+        "gpu1_mib": 0.0,
+        "gpu1_pct": 0.0
+      },
+      "peak_context": 125
+    },
+    "vs_frozen": {
+      "old": {
+        "n": 200,
+        "correct": 184,
+        "tokens": 20054,
+        "accuracy": 92.0,
+        "efficiency": 89.44826207288455,
+        "score": 91.23447862186535,
+        "first": 172,
+        "five": 195,
+        "supported": 197,
+        "retained": 188,
+        "errors": {
+          "compression": 5,
+          "generator": 9,
+          "retrieval": 2
+        }
+      },
+      "new": {
+        "n": 200,
+        "correct": 183,
+        "tokens": 19964,
+        "accuracy": 91.5,
+        "efficiency": 89.49064033185235,
+        "score": 90.8971920995557,
+        "first": 172,
+        "five": 195,
+        "supported": 197,
+        "retained": 188,
+        "errors": {
+          "compression": 5,
+          "generator": 10,
+          "retrieval": 2
+        }
+      },
+      "gained": 0,
+      "lost": 1,
+      "changed": 1,
+      "accuracy_pp": -0.5,
+      "p_exact": 1.0
+    }
+  }
+}

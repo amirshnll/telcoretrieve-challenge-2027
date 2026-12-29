@@ -1,0 +1,48 @@
+Phase fifteen evaluation on OVH
+
+Keep phase thirteen as the conservative reference. The candidate improves the point estimate and robustness of paired questions. It fails the frozen gate on uncertainty, multiple choice transfer and historical accuracy. Nothing was submitted to Zindi.
+
+1. Reproducibility
+The prior release, decision and input manifests were checked. All 327 prior tests passed before development. The final suite passed 352 tests, Ruff and mypy. Both V100S GPUs were used for separate offline jobs with the existing pinned models and offline caches. No AMD run was attempted.
+
+2. New primary bank
+The 200 synthetic facts cover 172 standard families. Development families were excluded. Prior chunks, normalized fact keys and evidence from 2758 previous facts were excluded. Some evaluation families can recur across historical panels. All 200 source spans were checked in both document storage and the independent text index. No conflicting exact extraction was detected. Labels have no manual adjudication.
+
+3. Distribution and limitations
+The 100 true or false items are evenly balanced. The other questions have 20 three-choice, 50 four-choice and 30 five-choice items. Mean stem length was 25.8 tokens. There was no exact normalized official stem overlap. Generated stems still resemble document phrasing. They include more numbered tables and literal descriptions than the official data. Do not extrapolate local accuracy to the leaderboard.
+
+4. Counterfactual claims
+A second version of each binary question substitutes one claimed value and reverses the label while preserving the original source. Both forms were answered correctly in 78 of 100 pairs versus 72 in phase thirteen and 64 in phase fourteen. In 22 pairs the new model repeated its decision despite the change.
+
+5. Option order
+All choices moved to different positions. The candidate picked the same semantic value on 97 of 100 permutations. The corresponding figures were 96 and 99 in phases thirteen and fourteen. Combined with the binary cases, both variants were correct in 175 of 200 pairs. The variants are excluded from primary sample size and scoring.
+
+6. Retrieval and routing
+Use SplitSearch with the existing hybrid and reranking profile. Protect structured questions, conditionals, negations and quoted material. A separate direct comparison is used only when a source and a proposed value can be isolated. All labels still come from a single Gemma next-token decision. The system never changes the chosen label using the reference answer or a second call.
+
+7. Scope and units
+Normalize the citation for matching. Reject incompatible dimensions, uncertain scope, compound units and conflicting conversions. Verify that decimal conversion is reversible. On the primary bank conversion accuracy was 18 of 20 and raw quantity accuracy was 19 of 20. Definitions scored 55 of 60 and actor questions scored 56 of 60. Table accuracy was 36 of 40.
+
+8. Development selection
+Three challenger instructions were compared with a phase thirteen control on 180 development questions. The control obtained 168 correct. Each challenger obtained 167. The compact challenger used 19031 tokens, winning the tie. The selected candidate was locked before the comparison was scored.
+
+9. Primary comparison
+All seven versions generated fresh answers on the same questions. Phases nine, eleven and fifteen performed live retrieval. Ten and twelve used the nine trace, with their own routing and supplementation where applicable. Thirteen and fourteen used the eleven trace. The candidate obtained 184 of 200, with 98 multiple choice and 86 true or false answers correct. Each earlier version obtained 182 correct. The candidate used 564 fewer tokens than phase thirteen and 552 more than phase fourteen.
+
+10. Error attribution
+The candidate missed 16 questions. Two lacked retrieved support, five lost literal support during compression and nine failed despite literal support. This categorization is a proxy. One error was fixed by changing the instruction with identical evidence. Five more were fixed using a direct reference excerpt. Ten persisted in both controls. The diagnostic source path is excluded from challenge inference.
+
+11. Confidence
+Thirteen wrong answers had at least 90 percent reported probability. Correcting confidence estimates around the true number of available choices using development data reduced expected calibration error from 0.06976 to 0.03531. This was an offline analysis. It did not affect predictions.
+
+12. Transfer
+The frozen candidate obtained 188, 174, 183, 246, 282 and 177 correct on the historical banks of phases nine through fourteen. One of the thirteen previously persistent phase fourteen cases was corrected in both forms. Historical results are diagnostic, particularly where earlier regressions guided design.
+
+13. Separate routing ablation
+After observing historical losses, the conservative diagnostic reverted every non-open question to phase thirteen. It achieved 262 of 300, 293 of 320, 177 of 200 and 183 of 200 on the phase twelve through fifteen banks respectively. This experiment was kept out of the frozen results and official inference. No tuning or changes to model weights were made.
+
+14. Uncertainty and repeatability
+The score gain over phase thirteen was 0.779, with a 95 percent family bootstrap interval from -1.309 to 2.949. The gain over fourteen was 0.622 with interval -1.867 to 3.151. Intervals use 20000 draws. Exact paired accuracy tests used Holm correction for six comparisons. A second GPU reproduced all 200 primary prompts and predictions from the recorded passages, including the output file hash. Retrieval was not rerun in this repeat.
+
+15. Official inputs
+There were 100 recorded calls, 12363 tokens and 147 peak passage tokens. Relative to phase thirteen, 11 prompts changed and 2 answers changed. There were 81 fallback routes, 8 quotation routes and 11 compact open routes. No direct comparison path activated. The public input set has no reference labels. There is no official score in this report.
