@@ -27,3 +27,20 @@ def test_selective_boundary_and_cloze() -> None:
         assert prompt(q, hits, 4096) == careful(q, hits, 4096)
     mc = ChallengeQuestion("q", "How long does each frame last?", {"A": "10 ms", "B": "20 ms"})
     assert prompt(mc, hits, 4096) == concise(mc, hits, 4096)
+
+
+def test_explicit_cross_reference_requires_detailed_prompt() -> None:
+    from telco.conditional import conditional
+
+    q = ChallengeQuestion(
+        "q", "Which node is responsible as specified in subclause 5.2.1?", {"A": "UE", "B": "ME"}
+    )
+    hits = [
+        SearchResult(
+            "### 5.2.1 Emergency procedure\nThe UE initiates emergency access.",
+            0,
+            {},
+            "Rel-19/file::1",
+        )
+    ]
+    assert prompt(q, hits, 4096) == conditional(q, hits, 4096)

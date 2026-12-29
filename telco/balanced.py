@@ -8,7 +8,7 @@ from open_telco_rag.challenge.questions import ChallengeQuestion
 from open_telco_rag.types import SearchResult
 
 from telco.candidates import Reference
-from telco.conditional import conditional
+from telco.conditional import conditional, reference_only
 from telco.generation import LabelGemma
 from telco.meaning import equivalents
 from telco.ninth import Assisted
@@ -26,7 +26,7 @@ def literal(stem: str, evidence: str) -> bool:
     return span >= max(7, 0.7 * len(words))
 
 
-def prompt(q: ChallengeQuestion, hits: list[SearchResult], cap: int) -> Prompt:
+def unanchored(q: ChallengeQuestion, hits: list[SearchResult], cap: int) -> Prompt:
     stem = Reference.parse(q.question).stem
     if (
         boundary(stem)
@@ -48,16 +48,25 @@ def prompt(q: ChallengeQuestion, hits: list[SearchResult], cap: int) -> Prompt:
     return concise(q, hits, cap)
 
 
+def prompt(q: ChallengeQuestion, hits: list[SearchResult], cap: int) -> Prompt:
+    if reference_only(Reference.parse(q.question).stem):
+        return conditional(q, hits[:5], cap)
+    return unanchored(q, hits, cap)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("source", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--replay", type=Path)
+    parser.add_argument("--unanchored", action="store_true")
     args = parser.parse_args()
+    if args.unanchored and not args.replay:
+        parser.error("Ablation requires a development replay")
     if args.replay:
         from telco.probe import experiment
 
-        experiment(args.source, args.out, args.replay, prompt)
+        experiment(args.source, args.out, args.replay, unanchored if args.unanchored else prompt)
     else:
         run(
             args.source,
