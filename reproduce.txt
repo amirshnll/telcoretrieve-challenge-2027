@@ -114,3 +114,58 @@ Interpret error shares within each format, using only incorrect answers as the d
 A retrieval error means no matching evidence reached the final ranked list or prompt. Compression means evidence was retrieved but did not survive context selection. Generator means the reference span reached the model and the prediction was wrong. Unknown covers missing evidence or an unrecognized context boundary. Correct and unscored rows are excluded from error shares.
 
 This is an attribution heuristic. Equivalent paraphrases, ambiguous labels, conflicting passages and incomplete reference spans can affect it. It cannot isolate initial search from reranking. To add a new prompt layout, extend Evidence.locate and its tests. The supported layouts put evidence before the last blank line followed by the exact question, optionally prefixed with Question and a colon. Never use holdout results to tune a prompt.
+
+Retrieval and prompt calibration on Release 19
+
+Use the OVH environment and assets described above. All inference is local. Use fresh output directories. Run each block in a background shell with error checking enabled. Keep the 200 held-out questions outside selection. The following commands assume the 300 synthetic development questions and previous runs have already been created.
+
+r=../runs
+d=$r/bank04/dev
+python -m telco.candidates "$d/questions.csv" "$r/pool01"
+python -m telco.sweep "$d" "$r/pool01/pool.jsonl" "$r/grid01"
+python -m telco.ablation "$r/grid01"
+for mode in grounded precise lean trimmed direct
+do
+    run="$r/${mode}V1"
+    python -m telco.runner --labels --questions "$d/questions.csv" --profile "$r/grid01/profile.json" --pool "$r/pool01/pool.jsonl" --"$mode" --output "$run"
+    python -m telco.review "$d" "$run"
+done
+python -m telco.selection "$d" "$r/decision03" --grounded "$r/groundedV1" --precise "$r/preciseV1" --lean "$r/leanV1" --trimmed "$r/trimmedV1" --direct "$r/directV1"
+
+The search caches 20 dense and up to 20 BM25 results within a cited specification, merges equal chunk IDs and stores the OTel scores for the full union. Each grid point simulates shortlisting before the reranker and uses the same cached scores. A live run computes those scores only for shortlisted documents. GPU batching may change ties. Uncited questions and unavailable standards fall back to the original hybrid retriever. The new parser tracks explicit TS and TR references, multipart identifiers, clause numbers and table identifiers. It does not resolve every ambiguous cross-reference.
+
+A stable hash of each base specification splits development into 229 calibration questions and 71 internal checks. The latter are from the existing development bank. Do not treat them as new independent data. Select on exact evidence in the top five, then reciprocal rank and cost. The control in retrieval.json shares the new query parser and candidate pool. Its result need not equal the original pipeline. In score.json the hit rates require an identical source ID. In retrieval.json evidence may match another chunk by normalized text.
+
+The prompt selector maximizes correct answers on the calibration subset separately for each format, then minimizes tokens. Each variant is a separate run. No voting, second generation or access to labels during inference is involved. Precise and lean also change table compression. Trimmed removes only the preamble. Direct keeps the original evidence, preamble, question and options and shortens the last instruction. Each variant retains separate instructions for statements and multiple-choice questions.
+
+Live checks
+
+For live inference only, use the versioned profile and policy. This needs the official assets and question file, with neither pool nor labels. The labels switch chooses the constrained decoding engine. The file names identify earlier measurements. When repeating the checks choose new output directories.
+
+r=../runs
+d=$r/bank04/dev
+b=benchmarks/tuning
+python -m telco.runner --labels --profile "$b/profile.json" --grounded --questions "$d/questions.csv" --output "$r/liveV1"
+python -m telco.runner --labels --profile "$b/profile.json" --policy "$b/policy.json" --questions "$d/questions.csv" --output "$r/liveV2"
+for run in liveV1 liveV2
+do
+    python -m telco.review "$d" "$r/$run"
+    python -m telco.diagnose "$d" "$r/$run" --previous "$r/grounded300"
+done
+python -m telco.diagnose "$d" "$r/grounded300" --output "$r/diagnosedPrev"
+python -m telco.runner --labels --profile "$b/profile.json" --policy "$b/policy.json" --output "$r/smokeV1"
+python -m telco.runner --labels --profile "$b/profile.json" --tabular --output "$r/smokeV2"
+for run in smokeV1 smokeV2
+do
+    python -m telco.audit "$r/$run/validation.csv" "$r/$run"
+    python -m telco.evidence "$r/$run"
+done
+python -m telco.diagnose "$r/smokeV1/validation.csv" "$r/smokeV1" --labels "$r/smokeV1/answers.csv" --previous "$r/grounded10"
+python -m telco.diagnose "$r/smokeV2/validation.csv" "$r/smokeV2" --labels "$r/smokeV2/answers.csv" --previous "$r/smokeV1"
+python -m telco.runner --labels --profile "$b/profile.json" --policy "$b/policy.json" --questions ../data/Test.csv --output "$r/public03"
+python -m telco.audit ../data/Test.csv "$r/public03"
+python -m telco.diagnose ../data/Test.csv "$r/public03" --previous "$r/public02"
+
+The first live run used the initial selector with grounded prompts for both formats. Passing --grounded is equivalent. The second uses the policy from all five variants. For prompt retention only, the updated audit also accepts a lowercased initial English article within a longer sentence. The original source retrieval metric remains strict. previous.json is a new audit of grounded300 with the same retention rule. No historical run was relabelled.
+
+The server ran both live development jobs with two GPUs. The first smoke run and public03 each used a single visible GPU during concurrent work. The second smoke run used both devices. Timings and peak usage include concurrent activity and model startup. Cached runs are unsuitable for end-to-end speed comparisons. Each individual trace was checked against the call journal and CSV. Neither question texts nor generated submissions are versioned here.

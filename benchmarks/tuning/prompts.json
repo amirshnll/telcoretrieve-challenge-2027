@@ -1,0 +1,192 @@
+{
+  "grounded": {
+    "tuning": {
+      "mc": {
+        "n": 113,
+        "correct": 113,
+        "tokens": 18557
+      },
+      "tf": {
+        "n": 116,
+        "correct": 112,
+        "tokens": 16546
+      }
+    },
+    "check": {
+      "mc": {
+        "n": 37,
+        "correct": 36,
+        "tokens": 6226
+      },
+      "tf": {
+        "n": 34,
+        "correct": 34,
+        "tokens": 5245
+      }
+    },
+    "all": {
+      "mc": {
+        "n": 150,
+        "correct": 149,
+        "tokens": 24783
+      },
+      "tf": {
+        "n": 150,
+        "correct": 146,
+        "tokens": 21791
+      }
+    }
+  },
+  "precise": {
+    "tuning": {
+      "mc": {
+        "n": 113,
+        "correct": 112,
+        "tokens": 16855
+      },
+      "tf": {
+        "n": 116,
+        "correct": 110,
+        "tokens": 15408
+      }
+    },
+    "check": {
+      "mc": {
+        "n": 37,
+        "correct": 36,
+        "tokens": 5431
+      },
+      "tf": {
+        "n": 34,
+        "correct": 33,
+        "tokens": 4495
+      }
+    },
+    "all": {
+      "mc": {
+        "n": 150,
+        "correct": 148,
+        "tokens": 22286
+      },
+      "tf": {
+        "n": 150,
+        "correct": 143,
+        "tokens": 19903
+      }
+    }
+  },
+  "lean": {
+    "tuning": {
+      "mc": {
+        "n": 113,
+        "correct": 109,
+        "tokens": 13917
+      },
+      "tf": {
+        "n": 116,
+        "correct": 104,
+        "tokens": 13088
+      }
+    },
+    "check": {
+      "mc": {
+        "n": 37,
+        "correct": 36,
+        "tokens": 4469
+      },
+      "tf": {
+        "n": 34,
+        "correct": 32,
+        "tokens": 3815
+      }
+    },
+    "all": {
+      "mc": {
+        "n": 150,
+        "correct": 145,
+        "tokens": 18386
+      },
+      "tf": {
+        "n": 150,
+        "correct": 136,
+        "tokens": 16903
+      }
+    }
+  },
+  "direct": {
+    "tuning": {
+      "mc": {
+        "n": 113,
+        "correct": 113,
+        "tokens": 17653
+      },
+      "tf": {
+        "n": 116,
+        "correct": 112,
+        "tokens": 16198
+      }
+    },
+    "check": {
+      "mc": {
+        "n": 37,
+        "correct": 36,
+        "tokens": 5930
+      },
+      "tf": {
+        "n": 34,
+        "correct": 34,
+        "tokens": 5143
+      }
+    },
+    "all": {
+      "mc": {
+        "n": 150,
+        "correct": 149,
+        "tokens": 23583
+      },
+      "tf": {
+        "n": 150,
+        "correct": 146,
+        "tokens": 21341
+      }
+    }
+  },
+  "trimmed": {
+    "tuning": {
+      "mc": {
+        "n": 113,
+        "correct": 111,
+        "tokens": 17088
+      },
+      "tf": {
+        "n": 116,
+        "correct": 109,
+        "tokens": 15038
+      }
+    },
+    "check": {
+      "mc": {
+        "n": 37,
+        "correct": 36,
+        "tokens": 5745
+      },
+      "tf": {
+        "n": 34,
+        "correct": 33,
+        "tokens": 4803
+      }
+    },
+    "all": {
+      "mc": {
+        "n": 150,
+        "correct": 147,
+        "tokens": 22833
+      },
+      "tf": {
+        "n": 150,
+        "correct": 142,
+        "tokens": 19841
+      }
+    }
+  }
+}

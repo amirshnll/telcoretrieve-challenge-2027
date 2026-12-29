@@ -1,0 +1,19 @@
+Release 19 development results
+
+The selected weighted reciprocal rank fusion uses 0.65 dense and 0.35 BM25, a limit of five candidates and structural weight 1.0. These settings apply to cited searches. The 168 trials include single-branch controls. With the other settings held fixed on 229 calibration questions, equal weights and 0.65 dense both found the reference span in the top five 228 times. The chosen weight placed it first once more. Structural scoring was more important. Removing it reduced the top-five count to 222. The difference between nearby weights is too small to establish a universal optimum.
+
+The full candidate union contained a matching span in 299 of 300 questions, with 294 dense and 299 sparse hits. Count each question once per branch when any candidate has a nonzero branch rank and Evidence.contains accepts its text. The selected profile sent 1500 candidates to reranking across the development run, compared with 9199 in the full union. These counts do not measure total wall-clock savings.
+
+On the small ten-question set, a question about a named table column regressed with the direct prompt. Optional --tabular handles a single matching row by pairing header cells with row values and including the original row. It falls back to direct on missing or ambiguous matches. It recovered this one answer and saved 160 tokens across ten questions. This was a targeted development fix with no independent evidence of generalization. Applying the tabular builder to the saved hits and comparing input_prompt before generation gave identical prompts on all 300 directV1 and 100 public03 cases. The local candidate file was produced by direct without the optional table prompt.
+
+The public03 audit checked 100 rows and 100 generation calls. Compared with public02, 14 predictions changed and prompt cost rose from 32889 to 33469 tokens. There are no public reference answers. A leaderboard improvement cannot be inferred. No upload was made. Keep both versions.
+
+The live direct run matched the cached direct submission byte for byte. It scored 295 out of 300 against 293 previously, with 44924 tokens against 45828. The composite increased from 93.7965 to 94.3398. Treat these numbers as local synthetic results. No independent rerun or selection on the reserved 200 was performed.
+
+Fine-tuning decision
+
+Keep the original weights. Of the five wrong answers, all five had the reference span in the prompt according to the updated retention check. Four were statements and one was multiple choice. This suggests a generation or interpretation issue, including entity substitution and numerical comparisons. This attribution is a proxy. The presence of evidence alone does not establish an unambiguous label or a model defect. The few examples and strong lexical overlap do not support a reliable estimate of a fine-tuning benefit. No training was run.
+
+The official clarification in sections 3 and 6 allows generator or embedding adaptation on challenge data and synthetic material derived from it, and prohibits adapting the reranker. Never train on competition evaluation questions. Revisit only with a recurring failure on diverse, separately labelled development material and a predeclared comparison against frozen weights.
+
+https://zindi.world/competitions/telcoretrieve-challenge-unlocking-telco-knowledge/discussions/36156
