@@ -1,7 +1,7 @@
 import re
 from dataclasses import dataclass
 
-from open_telco_rag.challenge.prompt import Prompt
+from open_telco_rag.challenge.prompt import Prompt, build_prompt
 from open_telco_rag.challenge.questions import ChallengeQuestion
 from open_telco_rag.challenge.tokens import count_tokens
 from open_telco_rag.types import SearchResult
@@ -100,3 +100,22 @@ def compact_prompt(q: ChallengeQuestion, hits: list[SearchResult], cap: int) -> 
         raise ValueError(f"No evidence within the prompt limit for {q.id}")
     text = "\n".join(selected) + suffix
     return Prompt([{"role": "user", "content": text}], text, count_tokens(text), len(selected))
+
+
+def packed_prompt(q: ChallengeQuestion, hits: list[SearchResult], cap: int) -> Prompt:
+    selected: list[SearchResult] = []
+    seen: set[str] = set()
+    for hit in hits:
+        lines = [
+            line.strip() for line in hit.text.splitlines() if not re.fullmatch(r"[\s|:\-]+", line)
+        ]
+        text = "\n".join(lines).strip()
+        if not text or text in seen:
+            continue
+        selected.append(SearchResult(text, hit.distance, hit.metadata, hit.doc_id))
+        seen.add(text)
+        if len(selected) == 2:
+            break
+    if not selected:
+        raise ValueError(f"No usable evidence for {q.id}")
+    return build_prompt(q, selected, min(4096, cap))

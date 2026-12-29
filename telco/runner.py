@@ -17,7 +17,7 @@ from open_telco_rag.challenge.score import score_submission
 from open_telco_rag.challenge.seed import set_all_seeds
 from open_telco_rag.types import SearchResult
 
-from telco.compression import compact_prompt
+from telco.compression import compact_prompt, packed_prompt
 from telco.generation import Gemma, Generator, LabelGemma, OneCall
 from telco.monitor import Monitor, plot
 from telco.retrieval import Hardware, build_search
@@ -168,13 +168,15 @@ if __name__ == "__main__":
     parser.add_argument("--questions", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--labels", action="store_true")
-    parser.add_argument("--compact", action="store_true")
+    compression = parser.add_mutually_exclusive_group()
+    compression.add_argument("--compact", action="store_true")
+    compression.add_argument("--packed", action="store_true")
     parser.add_argument("--scoped", action="store_true")
     args = parser.parse_args()
     run(
         args.questions,
         args.output,
-        builder=compact_prompt if args.compact else build_prompt,
+        builder=packed_prompt if args.packed else compact_prompt if args.compact else build_prompt,
         engine=LabelGemma if args.labels else Gemma,
         scoped=args.scoped,
     )
