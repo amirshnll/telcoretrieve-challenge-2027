@@ -45,6 +45,7 @@ class Fact:
     stem: str
     value: str
     evidence: str
+    standard: str = "TS"
 
     @property
     def family(self) -> str:
@@ -55,12 +56,20 @@ class Fact:
         return " ".join(re.findall("[a-z0-9]+", self.stem.lower()))
 
 
-def extract(doc: str, text: str) -> Iterator[Fact]:
+def sentences(text: str) -> Iterator[str]:
+    for row in text.splitlines():
+        if row.startswith(("|", "**")) or ". " not in row:
+            yield row
+        elif any(t in row for t in (" shall ", " is ", " has ", " are ", " must ", " contains ")):
+            yield from re.split(r"(?<=\.)\s+(?=[A-Z])", row)
+
+
+def extract(doc: str, text: str, standard: str = "TS") -> Iterator[Fact]:
     match = DOCUMENT.fullmatch(doc)
     if not match:
         return
     spec = match[1] + "." + match[2] + (match[3] or "")
-    for raw in text.splitlines():
+    for raw in sentences(text):
         if not 42 <= len(raw) <= 235 or re.search(r"[\[\]{}$\\<>#]|\.{3}|https?:|[;]|\u2014", raw):
             continue
         line = raw.strip()
@@ -80,7 +89,7 @@ def extract(doc: str, text: str) -> Iterator[Fact]:
                 and dtype.lower() not in desc.lower()
                 and "*" not in desc
             ):
-                yield Fact(doc, spec, "field", f'{field} ("{desc}")', dtype, raw)
+                yield Fact(doc, spec, "field", f'{field} ("{desc}")', dtype, raw, standard)
             continue
         definition = re.fullmatch(
             r"\*\*([A-Za-z0-9][A-Za-z0-9 /()-]{3,48}):\*\* ([A-Za-z].{35,175})\.", line
@@ -88,13 +97,20 @@ def extract(doc: str, text: str) -> Iterator[Fact]:
         if (
             definition
             and " " in definition[1]
+            and definition[1][0].isalpha()
+            and len(definition[1].split()[0]) > 1
+            and definition[1].count("(") == definition[1].count(")")
+            and not definition[1].startswith(
+                ("REQ-", "API description", "Request URI", "Field length")
+            )
+            and not any(x in definition[2] for x in ("*", '"', ". "))
             and definition[1].lower() not in definition[2].lower()
         ):
             if not re.search(
-                r"(?i)\b(note|example|solution|step|figure|table|option|case|editor|scenario|issue|requirement)\b",
+                r"(?i)\b(note|example|solution|step|figure|table|option|case|editor|scenario|issue|requirement|enhancement|aspect|steps|parameters|request body|description|operation name|procedure name|mandatory|optional|precondition|input|output|use case|modifying|execution)\b",
                 definition[1],
             ):
-                yield Fact(doc, spec, "definition", definition[2], definition[1], raw)
+                yield Fact(doc, spec, "definition", definition[2], definition[1], raw, standard)
             continue
         if not line.endswith(".") or re.search(
             r"\. [A-Z]|[*|:]|\b(?:this|above|below|following|previous|step|figure|see|clause|table)\b",
@@ -104,21 +120,43 @@ def extract(doc: str, text: str) -> Iterator[Fact]:
             continue
         actor = re.fullmatch(r"The ([A-Z][A-Z0-9]{1,6}) shall ([a-z].{38,145})\.", line)
         if actor and not actor[2].startswith(("not ", "be ", "have ")) and actor[1] not in actor[2]:
-            yield Fact(doc, spec, "actor", actor[2], actor[1], raw)
+            yield Fact(doc, spec, "actor", actor[2], actor[1], raw, standard)
         numbers = NUMBER.findall(line)
         if (
             len(numbers) == 1
             and line[0].isupper()
+            and not line.startswith(
+                (
+                    "Otherwise ",
+                    "Thus ",
+                    "However ",
+                    "By default ",
+                    "It ",
+                    "They ",
+                    "These ",
+                    "For ",
+                    "In ",
+                    "If ",
+                    "When ",
+                    "As ",
+                    "Then ",
+                    "Its ",
+                    "An example",
+                )
+            )
             and len(line) < 175
+            and not any(x in line for x in ("`", chr(34)))
             and re.search(r"\b(?:shall|must|is|are|has|contains|equals)\b", line)
             and not re.search(
-                r"\b(?:example|approximately|between|either|or|range|typically|from|may)\b",
+                r"\b(?:class|these|those|then|example|approximately|between|either|or|range|typically|from|may)\b",
                 line,
                 re.IGNORECASE,
             )
-            and not re.search(r"\b\d", line.replace(numbers[0], ""))
+            and not re.search(r"\b\d+\s+(?:to|and)\b", line.replace(numbers[0], ""))
         ):
-            yield Fact(doc, spec, "quantity", line.replace(numbers[0], "____"), numbers[0], raw)
+            yield Fact(
+                doc, spec, "quantity", line.replace(numbers[0], "____"), numbers[0], raw, standard
+            )
 
 
 class Registry:
@@ -172,7 +210,7 @@ class Item:
 
 
 def compose(fact: Fact, label: str, wrong: list[str], rng: Random) -> Item:
-    spec = f" (According to 3GPP {'TR' if fact.spec[3] in '789' else 'TS'} {fact.spec})"
+    spec = f" (According to 3GPP {fact.standard} {fact.spec})"
     stem = fact.stem
     options: dict[str, str] = {}
     if label in ("TRUE", "FALSE"):
@@ -183,7 +221,7 @@ def compose(fact: Fact, label: str, wrong: list[str], rng: Random) -> Item:
             "field": f"The declared data type of {stem} is {value}.",
             "definition": f'The term "{value}" is defined as {stem}.',
             "actor": f"The {value} shall {stem}.",
-            "quantity": stem.replace("____", value),
+            "quantity": f'The value completing "{stem}" is {value}.',
         }[fact.kind]
     else:
         choices = wrong[:3]
