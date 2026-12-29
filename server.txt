@@ -1,5 +1,5 @@
 PRETTY_NAME="Ubuntu 26.04 LTS"
-7.0.0-28-generic x86_64
+7.0.0-48-generic x86_64
 CPU(s):                                  30
 Model name:                              Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz
 MemTotal:       90487544 kB
@@ -19,3 +19,5 @@ farbodtavakkoli/OTel-Reranker-0.6B df2d1fb24a29cc805d0c6eadaa8d2e075474be29
 google/gemma-3n-E4B-it pinned revision c1221e9c62e34a43ab7ffacd1be0ea71f126ef10
 Asset checksums before opening the index: assets.sha256
 Dependencies: requirements.txt and accelerator.txt
+NVIDIA NVreg_EnableMSI: 0
+Gemma shard checksums: gemma.sha256
