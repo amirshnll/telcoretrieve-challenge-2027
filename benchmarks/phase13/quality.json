@@ -1,0 +1,21 @@
+{
+  "size": 320,
+  "independent_evidence": 360,
+  "flagged": [],
+  "counts": {
+    "single": 20,
+    "quantity": 24,
+    "field": 56,
+    "definition": 56,
+    "actor": 40,
+    "tables": 20,
+    "force": 20,
+    "clauses": 20,
+    "choice": 20,
+    "double": 20,
+    "conversion": 24
+  },
+  "dev_family_overlap": 0,
+  "prior_facts": 2098,
+  "unique_specs": 313
+}

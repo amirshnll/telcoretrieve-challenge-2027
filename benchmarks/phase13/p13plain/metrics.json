@@ -1,0 +1,14 @@
+{
+  "count": 300,
+  "tokens": 27555,
+  "mean_tokens": 91.85,
+  "accuracy": null,
+  "overall": null,
+  "token_efficiency": 90.24791633487285,
+  "questions_sha256": "ac339880189bd7de9a19142220bbd3be888d155ee2c1c29a8b48271b97973b5b",
+  "empty_answers": 0,
+  "seconds": 42.87754386699817,
+  "seed": 1234,
+  "engine": "Meter",
+  "retriever": "Fixed phase twelve context"
+}

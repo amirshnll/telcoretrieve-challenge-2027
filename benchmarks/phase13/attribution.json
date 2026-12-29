@@ -1,0 +1,197 @@
+{
+  "generator_errors": 48,
+  "all_arms_wrong": 19,
+  "counts": {
+    "tf": 46,
+    "high": 25,
+    "fn": 26,
+    "fp": 20,
+    "fixed_p12ref12": 0,
+    "fixed_p13matched": 22,
+    "fixed_p13plain": 12,
+    "fixed_p13oracle": 13,
+    "mc": 2
+  },
+  "strata": {
+    "field": {
+      "errors": 15,
+      "persistent": 0
+    },
+    "definition": {
+      "errors": 11,
+      "persistent": 8
+    },
+    "quantity": {
+      "errors": 7,
+      "persistent": 4
+    },
+    "single": {
+      "errors": 3,
+      "persistent": 0
+    },
+    "double": {
+      "errors": 2,
+      "persistent": 2
+    },
+    "actor": {
+      "errors": 5,
+      "persistent": 1
+    },
+    "force": {
+      "errors": 4,
+      "persistent": 3
+    },
+    "choice": {
+      "errors": 1,
+      "persistent": 1
+    }
+  },
+  "full_panel": {
+    "p12ref12": {
+      "n": 300,
+      "correct": 245,
+      "tokens": 30724,
+      "accuracy": 81.66666666666667,
+      "efficiency": 89.24696560316949,
+      "score": 83.94075634761751,
+      "first": 258,
+      "five": 286,
+      "supported": 297,
+      "retained": 287,
+      "errors": {
+        "retrieval": 2,
+        "generator": 48,
+        "compression": 5
+      }
+    },
+    "p13matched": {
+      "n": 300,
+      "correct": 262,
+      "tokens": 30648,
+      "accuracy": 87.33333333333333,
+      "efficiency": 89.27071080490674,
+      "score": 87.91454657480534,
+      "first": 258,
+      "five": 286,
+      "supported": 297,
+      "retained": 289,
+      "errors": {
+        "retrieval": 1,
+        "generator": 33,
+        "compression": 4
+      }
+    },
+    "p13plain": {
+      "n": 300,
+      "correct": 235,
+      "tokens": 27555,
+      "accuracy": 78.33333333333333,
+      "efficiency": 90.24791633487285,
+      "score": 81.90770823379518,
+      "first": 258,
+      "five": 286,
+      "supported": 297,
+      "retained": 287,
+      "errors": {
+        "generator": 58,
+        "compression": 5,
+        "retrieval": 2
+      }
+    },
+    "p13oracle": {
+      "n": 300,
+      "correct": 226,
+      "tokens": 24910,
+      "accuracy": 75.33333333333333,
+      "efficiency": 91.10071094280305,
+      "score": 80.06354661617424,
+      "first": 300,
+      "five": 300,
+      "supported": 300,
+      "retained": 300,
+      "errors": {
+        "generator": 74
+      }
+    }
+  },
+  "neutral_vs_oracle": {
+    "old": {
+      "n": 300,
+      "correct": 235,
+      "tokens": 27555,
+      "accuracy": 78.33333333333333,
+      "efficiency": 90.24791633487285,
+      "score": 81.90770823379518,
+      "first": 258,
+      "five": 286,
+      "supported": 297,
+      "retained": 287,
+      "errors": {
+        "generator": 58,
+        "compression": 5,
+        "retrieval": 2
+      }
+    },
+    "new": {
+      "n": 300,
+      "correct": 226,
+      "tokens": 24910,
+      "accuracy": 75.33333333333333,
+      "efficiency": 91.10071094280305,
+      "score": 80.06354661617424,
+      "first": 300,
+      "five": 300,
+      "supported": 300,
+      "retained": 300,
+      "errors": {
+        "generator": 74
+      }
+    },
+    "gained": 7,
+    "lost": 16,
+    "changed": 23,
+    "accuracy_pp": -3.0,
+    "p_exact": 0.0931396484375
+  },
+  "matched_vs_twelve": {
+    "old": {
+      "n": 300,
+      "correct": 245,
+      "tokens": 30724,
+      "accuracy": 81.66666666666667,
+      "efficiency": 89.24696560316949,
+      "score": 83.94075634761751,
+      "first": 258,
+      "five": 286,
+      "supported": 297,
+      "retained": 287,
+      "errors": {
+        "retrieval": 2,
+        "generator": 48,
+        "compression": 5
+      }
+    },
+    "new": {
+      "n": 300,
+      "correct": 262,
+      "tokens": 30648,
+      "accuracy": 87.33333333333333,
+      "efficiency": 89.27071080490674,
+      "score": 87.91454657480534,
+      "first": 258,
+      "five": 286,
+      "supported": 297,
+      "retained": 289,
+      "errors": {
+        "retrieval": 1,
+        "generator": 33,
+        "compression": 4
+      }
+    },
+    "gained": 23,
+    "lost": 6,
+    "changed": 29,
+    "accuracy_pp": 5.666666666666667,
+    "p_exact": 0.002315700054168701
+  }
+}

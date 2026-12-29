@@ -1,0 +1,13 @@
+{
+  "row_correct": 38,
+  "with_header_correct": 39,
+  "transitions": {
+    "both": 36,
+    "neither": 9,
+    "lost": 2,
+    "gained": 3
+  },
+  "n": 50,
+  "p_exact_exploratory": 1.0,
+  "original_generator_errors_fixed": 6
+}

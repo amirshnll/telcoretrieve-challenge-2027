@@ -771,3 +771,75 @@ The synthetic primary set has 300 unique Rel-19 source chunks. It excludes previ
 Three compactness choices are compared on 80 general development tasks. The specialist enhancement is tested on 80 modal and 32 dual-source development tasks. Decision data are fixed before scoring the primary set. Each independent experiment uses exactly one label generation per question, with a unique prompt journal. Confidence uses the same forward pass over allowed labels. It is not a calibrated probability of correctness. Only aggregate outputs are tracked. The live comparison uses the original phase nine, ten and eleven retrieval paths plus phase twelve with phase nine retrieval and supplementary lookups. Historical checks use saved phase nine candidates and may append scoped search results. The dual-source panel is a development check. Descriptive error attribution uses the presence of canonical evidence. A conflict flag indicates a possible mismatch, not an adjudicated contradiction.
 
 Primary comparisons use paired exact McNemar tests with Holm correction across the three references. Intervals use 20000 paired specification-family bootstrap draws with seed 2027. The release guard uses point estimates. Subgroup tests are exploratory. Timing depends on background load, model initialization and scheduling. Phase twelve excludes initial generator loading in its timers. Telemetry peaks include both GPUs and concurrent work. The stored checksums verify code, selected configuration and inputs. Measurements can differ across devices.
+
+Phase thirteen comparison
+
+Use the OVH layout and archived runs from phases nine through twelve as described above. Run this sequence from the application directory as a background job with new phase thirteen outputs. Inference and policy selection are recorded in b635e2e. Diagnostic code added afterwards cannot modify the selection. The GPU allocation below preserves the two independent live retrieval queues. Exact scheduling of scoring jobs does not affect the results.
+
+set -eo pipefail
+source ../.venv/bin/activate
+export HF_HUB_OFFLINE=1 ANONYMIZED_TELEMETRY=False TOKENIZERS_PARALLELISM=false
+export MPLBACKEND=Agg TRANSFORMERS_VERBOSITY=error PYTHONHASHSEED=1234
+sha256sum -c benchmarks/phase12/release.sha256
+sha256sum -c benchmarks/phase12/locked.sha256
+sha256sum -c benchmarks/phase12/sealed.sha256
+sha256sum -c benchmarks/phase13/release.sha256
+ruff check tests telco
+mypy tests telco
+python -m pytest -q
+python -m telco.bank13 ../runs/p13blind
+sha256sum -c benchmarks/phase13/sealed.sha256
+(
+export CUDA_VISIBLE_DEVICES=0; python -m telco.balanced ../runs/p13blind/questions.csv ../runs/p13ref9
+export CUDA_VISIBLE_DEVICES=0; python -m telco.tenth ../runs/p13blind/questions.csv ../runs/p13ref10 --budget 42
+) &
+first_run=$!
+(
+export CUDA_VISIBLE_DEVICES=1; python -m telco.eleven ../runs/p13blind/questions.csv ../runs/p13ref11 neg
+) &
+second_run=$!
+export CUDA_VISIBLE_DEVICES=0; python -m telco.runner13 ../runs practice
+python -m telco.selection13 ../runs
+sha256sum -c benchmarks/phase13/locked.sha256
+(
+export CUDA_VISIBLE_DEVICES=1; python -m telco.runner13 ../runs history
+) &
+historical=$!
+(
+export CUDA_VISIBLE_DEVICES=0; for stage in matched plain oracle report; do python -m telco.attribution13 ../runs $stage; done
+export CUDA_VISIBLE_DEVICES=0; python -m telco.envelope13 ../runs
+) &
+diagnostics=$!
+python -m telco.integrity13 ../runs
+wait "$second_run"
+(
+export CUDA_VISIBLE_DEVICES=1; python -m telco.runner13 ../runs twelve
+export CUDA_VISIBLE_DEVICES=1
+python -m telco.runner13 ../runs primary
+) &
+third_run=$!
+wait "$first_run"
+for phase in 9 10 11
+do
+    python -m telco.review ../runs/p13blind ../runs/p13ref$phase
+done
+export CUDA_VISIBLE_DEVICES=0; python -m telco.runner13 ../runs official; python -m telco.audit ../data/Test.csv ../runs/p13public; python -m telco.diagnose ../data/Test.csv ../runs/p13public --previous ../runs/p12public
+wait "$historical"
+wait "$diagnostics"
+python -m telco.verification13 ../runs prev9 old120 old80 prev11 prev12 rewrite probes
+python -m telco.verification13 ../runs official
+wait "$third_run"
+python -m telco.verification13 ../runs primary
+python -m telco.phase13 ../runs ../runs/p13results
+python -m telco.review13 ../runs/p13results
+sha256sum -c benchmarks/phase13/locked.sha256
+sha256sum -c benchmarks/phase13/sealed.sha256
+sha256sum -c benchmarks/phase13/release.sha256
+
+This evaluation holds out new questions, evidence chunks and normalized fact keys from catalogued data, with no development family overlap. Of the 313 families only one was not represented in prior assessments. Templates, wordings and source distributions can differ from the official test. The 320 synthetic questions contain 200 general, 80 modal and 40 paired cases. Every pair contains two distinct sources. Final diagnostics require both exact evidence strings. The generic per-run score and diagnosis files track only the first reference for pairs. Use evaluation.json for the corrected dual evidence counts. Exact matching is a proxy for semantic support.
+
+All five primary runs use live retrieval. Historical phase thirteen checks use the stored ranked results of earlier phases with the recorded prefix rules. Prior measurements are matched by the audited output hashes. Each experiment has its own single-call journal. No answers are voted or combined. Selection uses the general development scores subject to no decline in correct count or increase in either binary error count. The confidence scale minimizes squared error over the matching development prompts. It affects diagnostic probabilities only. There is no trained confidence model or extra generation.
+
+The historical diagnostic compares phase twelve with phase thirteen on identical documents, a plain instruction with the old context, and the known source excerpt with that same plain instruction. Oracle evidence is restricted to that synthetic diagnostic. A supplemental control uses full source rows plus their headers and captions. This is separate from all scored live tests. The experiment does not compare any fine-tuned weights. No model parameters changed and there is no upload step.
+
+Primary inference uses paired exact McNemar tests with Holm correction across four comparisons. Intervals use 20000 paired bootstrap draws clustered by first-source specification family with seed 2027. The release guard uses point estimates. Subgroup and historical comparisons are descriptive. Phase twelve and thirteen timers exclude initial generator loading. Durations overlap and telemetry includes concurrent jobs. No accuracy or leaderboard score can be computed for Test.csv without its labels.

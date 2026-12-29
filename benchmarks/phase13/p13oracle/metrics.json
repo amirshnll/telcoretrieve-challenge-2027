@@ -1,0 +1,14 @@
+{
+  "count": 300,
+  "tokens": 24910,
+  "mean_tokens": 83.03333333333333,
+  "accuracy": null,
+  "overall": null,
+  "token_efficiency": 91.10071094280305,
+  "questions_sha256": "ac339880189bd7de9a19142220bbd3be888d155ee2c1c29a8b48271b97973b5b",
+  "empty_answers": 0,
+  "seconds": 38.92269270199904,
+  "seed": 1234,
+  "engine": "Meter",
+  "retriever": "Diagnostic oracle"
+}

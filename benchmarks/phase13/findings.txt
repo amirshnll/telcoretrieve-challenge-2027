@@ -1,0 +1,26 @@
+Phase thirteen findings
+
+The proposed policy did not meet the locked historical safeguards. Keep phase nine as the existing release. The phase thirteen output on Test.csv is byte identical to phases nine and eleven. All 100 questions took the phase eleven path. The synthetic performance differences do not establish any leaderboard improvement. No submission was made.
+
+Live primary evaluation on 320 synthetic questions
+
+Phase 9 recorded 247 correct, 77.1875 percent accuracy, 40351 tokens and 80.1557 local points.
+Phase 10 recorded 251 correct, 78.4375 percent accuracy, 38418 tokens and 81.1934 local points.
+Phase 11 recorded 273 correct, 85.3125 percent accuracy, 36636 tokens and 86.1577 local points.
+Phase 12 recorded 280 correct, 87.5000 percent accuracy, 37228 tokens and 87.6383 local points.
+Phase 13 recorded 294 correct, 91.8750 percent accuracy, 37813 tokens and 90.6510 local points.
+
+Phase thirteen compared with prior versions
+
+Against 9 it gained 50 and lost 3 correct answers. Accuracy changed by 14.6875 percentage points, 95 percent family bootstrap interval [10.6250, 18.9609], Holm adjusted exact paired p = 2.207834e-11.
+Against 10 it gained 46 and lost 3 correct answers. Accuracy changed by 13.4375 percentage points, 95 percent family bootstrap interval [9.4937, 17.5926], Holm adjusted exact paired p = 2.094325e-10.
+Against 11 it gained 22 and lost 1 correct answers. Accuracy changed by 6.5625 percentage points, 95 percent family bootstrap interval [3.8095, 9.4637], Holm adjusted exact paired p = 1.144409e-05.
+Against 12 it gained 15 and lost 1 correct answers. Accuracy changed by 4.3750 percentage points, 95 percent family bootstrap interval [2.1538, 6.9182], Holm adjusted exact paired p = 0.0005187988.
+
+The historical phase nine panel dropped from 186 to 185 correct relative to phase nine. The historical phase ten combined panel dropped from 174 to 167. The historical phase eleven panel reached 183 compared with 147. On the phase twelve panel the new policy achieved 262, including all 50 table values. False negatives fell from 29 to 15 relative to phase twelve. These are replay checks.
+
+On the phase twelve synthetic set, 46 of 48 likely generator errors were binary. On identical ranked evidence, the new policy corrected 22 of 48. A neutral instruction with existing context corrected 12. The reference excerpt alone with a neutral instruction corrected 13. Nineteen cases remained incorrect throughout the three controls. These counts overlap. A supplementary comparison using a source header and caption changed table accuracy from 38 to 39 of 50. Three answers improved and two regressed. The diagnostic controls do not establish that fine-tuning is necessary.
+
+Development calibration used 192 examples. On the new panel raw ECE was 0.055524 and scaled ECE was 0.031629. Raw and scaled Brier losses were 0.066455 and 0.064991. Scaling changes only reported confidence.
+
+These figures use the frozen configuration. All 360 evidence strings were checked against Rel-19 and independent source matching raised no flags. Only one of 313 families was new to past evaluations. Error labels depend on literal support and cannot by themselves identify causal mechanisms.

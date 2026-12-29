@@ -1,0 +1,125 @@
+{
+  "choice": "focus",
+  "candidates": {
+    "base": {
+      "correct": 72,
+      "score": 89.26395272488509,
+      "fp": 3,
+      "fn": 5,
+      "tokens": 9673
+    },
+    "source": {
+      "correct": 72,
+      "score": 89.3872720217307,
+      "fp": 3,
+      "fn": 5,
+      "tokens": 9310
+    },
+    "focus": {
+      "correct": 74,
+      "score": 91.1191945762186,
+      "fp": 2,
+      "fn": 4,
+      "tokens": 9363
+    },
+    "binary": {
+      "correct": 71,
+      "score": 88.5331088428329,
+      "fp": 3,
+      "fn": 6,
+      "tokens": 9249
+    }
+  },
+  "specialists": {
+    "p13devfocus": {
+      "correct": 74,
+      "score": 91.1191945762186,
+      "fp": 2,
+      "fn": 4,
+      "tokens": 9363
+    },
+    "p13verbs": {
+      "correct": 72,
+      "score": 90.25123231675549,
+      "fp": 3,
+      "fn": 3,
+      "tokens": 6859
+    },
+    "p13dual": {
+      "correct": 28,
+      "score": 85.50900050539583,
+      "fp": 1,
+      "fn": 3,
+      "tokens": 6437
+    }
+  },
+  "alpha": 0.919996223240991,
+  "calibration_dev_n": 192,
+  "raw": {
+    "count": 192,
+    "brier": 0.07980980291599815,
+    "ece": 0.059847783297300394,
+    "bins": {
+      "5": {
+        "count": 7,
+        "probability": 0.5460352386747088,
+        "accuracy": 0.7142857142857143
+      },
+      "6": {
+        "count": 6,
+        "probability": 0.6733341415723165,
+        "accuracy": 0.5
+      },
+      "7": {
+        "count": 10,
+        "probability": 0.7471449196338653,
+        "accuracy": 0.8
+      },
+      "8": {
+        "count": 9,
+        "probability": 0.8621677756309509,
+        "accuracy": 0.7777777777777778
+      },
+      "9": {
+        "count": 160,
+        "probability": 0.9936559714376927,
+        "accuracy": 0.94375
+      }
+    }
+  },
+  "adjusted": {
+    "count": 192,
+    "brier": 0.07785815198738445,
+    "ece": 0.012909392843118712,
+    "bins": {
+      "5": {
+        "count": 7,
+        "probability": 0.5423522457167297,
+        "accuracy": 0.7142857142857143
+      },
+      "6": {
+        "count": 8,
+        "probability": 0.6665566956181379,
+        "accuracy": 0.625
+      },
+      "7": {
+        "count": 10,
+        "probability": 0.7489611857612968,
+        "accuracy": 0.7
+      },
+      "8": {
+        "count": 11,
+        "probability": 0.858052982934007,
+        "accuracy": 0.8181818181818182
+      },
+      "9": {
+        "count": 156,
+        "probability": 0.9488103904555368,
+        "accuracy": 0.9487179487179487
+      }
+    }
+  },
+  "release": "At least the four primary accuracies and local scores, no more false negatives than phase eleven, no accuracy loss vs nine on the four historical panels.",
+  "tests": "Four exact paired McNemar tests with Holm correction. Family bootstrap 20000 draws. Other comparisons descriptive.",
+  "training": "Evaluate persistence on previous generator errors under matched retrieval and oracle evidence. Do not train without repeatable failures on an independent panel and evidence of necessity."
+}
