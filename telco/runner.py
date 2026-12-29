@@ -18,6 +18,7 @@ from open_telco_rag.challenge.seed import set_all_seeds
 from open_telco_rag.types import SearchResult
 
 from telco.adaptive import lean_prompt, precise_prompt
+from telco.budget import compression as budget_builder
 from telco.compression import compact_prompt, packed_prompt
 from telco.focus import direct_prompt, focused_prompt, grounded_prompt, trimmed_prompt
 from telco.generation import Gemma, Generator, LabelGemma, OneCall
@@ -212,12 +213,22 @@ def arguments(argv: list[str] | None = None) -> argparse.Namespace:
     compression.add_argument(
         "--tabular", action="store_const", const=tabular_prompt, dest="builder"
     )
+    compression.add_argument(
+        "--context-budget",
+        type=int,
+        metavar="TOKENS",
+        help="Adaptively select at most TOKENS of evidence",
+    )
     compression.add_argument("--policy", type=Path)
     retrieval = parser.add_mutually_exclusive_group()
     retrieval.add_argument("--scoped", action="store_true")
     retrieval.add_argument("--profile", type=Path)
     parser.add_argument("--pool", type=Path)
     args = parser.parse_args(argv)
+    if args.context_budget is not None:
+        if not 1 <= args.context_budget <= 4096:
+            parser.error("Evidence budget must be between 1 and 4096")
+        args.builder = budget_builder(args.context_budget)
     if args.policy:
         args.builder = policy(json.loads(args.policy.read_text()))
     if args.pool and (not args.profile or not args.questions):

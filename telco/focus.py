@@ -106,7 +106,19 @@ def trimmed_prompt(q: ChallengeQuestion, hits: list[SearchResult], cap: int) -> 
 def verified(
     q: ChallengeQuestion, hits: list[SearchResult], cap: int, preamble: str, *, direct: bool = False
 ) -> Prompt:
-    spans = select_context(q, hits)
+    return format_evidence(q, select_context(q, hits), cap, preamble, direct)
+
+
+def direct_evidence(q: ChallengeQuestion, spans: list[str], cap: int) -> Prompt:
+    return format_evidence(
+        q, spans, cap, "You answer 3GPP questions using only the supplied evidence.\n\n", True
+    )
+
+
+def format_evidence(
+    q: ChallengeQuestion, spans: list[str], cap: int, preamble: str, direct: bool
+) -> Prompt:
+    spans = list(spans)
     if q.options:
         options = "\n".join(f"{letter}. {text}" for letter, text in q.options.items())
         if direct:
