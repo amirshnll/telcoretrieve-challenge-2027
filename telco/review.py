@@ -12,6 +12,7 @@ from open_telco_rag.challenge.questions import load_questions
 
 from telco.audit import audit
 from telco.bank import validate
+from telco.diagnose import Dataset, diagnose
 from telco.runner import Report, metrics
 from telco.synthesis import Fact, Item, Registry
 
@@ -100,6 +101,7 @@ def review(data: Path, folder: Path) -> Report:
     report = metrics(source, predictions, data / "answers.csv")
     report.update(checked)
     report.update(compare(data, predictions, trace))
+    diagnose(Dataset.load(data), folder, folder / "diagnostics")
     (folder / "score.json").write_text(json.dumps(report, indent=2) + "\n")
     return report
 

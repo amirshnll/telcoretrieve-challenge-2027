@@ -96,6 +96,8 @@ class Experiment:
                 hits, search_time = pending.result()
                 if i + 1 < len(questions):
                     pending = pool.submit(self._retrieve, questions[i + 1])
+                retrieved_ids = [hit.doc_id for hit in hits]
+                retrieved_texts = [hit.text for hit in hits]
                 prompt = self.builder(question, hits, 4096)
                 start = perf_counter()
                 result = once.answer(question, prompt)
@@ -107,7 +109,8 @@ class Experiment:
                     asdict(result),
                     search_s=search_time,
                     generation_s=generation,
-                    evidence=[hit.doc_id for hit in hits],
+                    evidence=retrieved_ids,
+                    retrieved_texts=retrieved_texts,
                     passages=prompt.n_passages,
                 )
                 print(json.dumps(record), file=trace, flush=True)

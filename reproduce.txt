@@ -95,3 +95,22 @@ python -u -m telco.replay ../data/Test.csv ../runs/public01 ../runs/public02 --g
 python -m telco.audit ../data/Test.csv ../runs/public02
 
 Revision 9b0dc1f is the frozen pipeline. The comparison with shortened prompts used d75cf69. The earlier smoke experiment focus10 used e8cebad. The synthetic generation sources are recorded in 45787d2 and the independent checker is in 743a831. The metrics in benchmarks/release19 are local. Time and device peaks can reflect concurrent monitoring, tests or separate experiments. Never treat replay duration as end-to-end latency. The public file has no answer key. Official competition scores remain unknown.
+
+Reusable offline diagnostics
+
+From app on OVH, use the same environment as the original run. No model is loaded and no generator call is made. The normal labelled review also writes these reports. Use the independent command for existing runs or to compare two versions on the same input. Replace the run directory names as needed.
+
+nohup ../.venv/bin/python -m telco.diagnose ../runs/bank04/dev ../runs/grounded300 --previous ../runs/packed300 > ../logs/diagnose-dev.log 2>&1 < /dev/null &
+nohup ../.venv/bin/python -m telco.diagnose ../runs/bank04/holdout ../runs/independent200 > ../logs/diagnose-independent.log 2>&1 < /dev/null &
+nohup ../.venv/bin/python -m telco.diagnose ../data/Test.csv ../runs/public02 --previous ../runs/public01 > ../logs/diagnose-public.log 2>&1 < /dev/null &
+
+A dataset directory supplies questions.csv and optional answers.csv and provenance.jsonl. A direct CSV path uses no labels unless --labels and optionally --provenance are supplied. Evidence records carry ID, doc and evidence. Keep these records and labels outside inference. The run must contain the submission, trace and call journal. The tool checks the prompt audit and the question checksum when available. The previous run must use the same question file. For a new corpus path, pass --database pointing to the matching Chroma SQLite snapshot for historical traces. New traces preserve the ranked texts before the prompt builder runs.
+
+Results are written under the current run in diagnostics. Use --output with a new directory to preserve an earlier comparison. The file summary.json contains format metrics and optional paired changes. Confusion rows are true labels and columns are predictions. The chart is breakdown.png. The per-question file cases.jsonl contains sensitive dataset contents and belongs outside Git. Join its id to the corresponding trace for the exact submitted prompt and ranked IDs. Mean times are in seconds per question. Cached searches measure replay overhead. A null value means unavailable or undefined. Public runs without labels still measure token usage, predictions and answer changes by format.
+
+
+Interpret error shares within each format, using only incorrect answers as the denominator. The reference source rank is based on the exact chunk ID. Support also counts a copy of the exact evidence span in any ranked chunk after whitespace normalization. Rank zero means absent, while null means unverified. When a historical text is unavailable the original source ID serves as a fallback hit.
+
+A retrieval error means no matching evidence reached the final ranked list or prompt. Compression means evidence was retrieved but did not survive context selection. Generator means the reference span reached the model and the prediction was wrong. Unknown covers missing evidence or an unrecognized context boundary. Correct and unscored rows are excluded from error shares.
+
+This is an attribution heuristic. Equivalent paraphrases, ambiguous labels, conflicting passages and incomplete reference spans can affect it. It cannot isolate initial search from reranking. To add a new prompt layout, extend Evidence.locate and its tests. The supported layouts put evidence before the last blank line followed by the exact question, optionally prefixed with Question and a colon. Never use holdout results to tune a prompt.
