@@ -5,6 +5,8 @@ from open_telco_rag.challenge.embedder import build_custom_embedder
 from open_telco_rag.challenge.index import open_index
 from open_telco_rag.core.retrieval import execute_retrieval
 from open_telco_rag.embedders.reranker import OTelReranker
+from open_telco_rag.embedders.sentense_transformers import SentenceTransformerEmbedder
+from open_telco_rag.stores.chroma import ChromaStore
 from open_telco_rag.types import SearchResult
 
 COLLECTION = "otel-0.6b_text_baseline_b512_v256_full"
@@ -24,9 +26,9 @@ class Hardware:
 
 @dataclass(frozen=True)
 class HybridSearch:
-    store: object
-    embedder: object
-    reranker: object
+    store: ChromaStore
+    embedder: SentenceTransformerEmbedder
+    reranker: OTelReranker
 
     def __call__(self, query: str) -> list[SearchResult]:
         hits: list[SearchResult] = execute_retrieval(

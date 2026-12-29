@@ -21,6 +21,7 @@ from telco.compression import compact_prompt
 from telco.generation import Gemma, Generator, LabelGemma, OneCall
 from telco.monitor import Monitor, plot
 from telco.retrieval import Hardware, build_search
+from telco.scoped import ScopedSearch
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT.parent / "data"
@@ -124,7 +125,11 @@ class Experiment:
 
 
 def run(
-    source: Path | None, folder: Path, builder: Builder = build_prompt, engine: type[Gemma] = Gemma
+    source: Path | None,
+    folder: Path,
+    builder: Builder = build_prompt,
+    engine: type[Gemma] = Gemma,
+    scoped: bool = False,
 ) -> None:
     folder.mkdir(parents=True, exist_ok=False)
     start = perf_counter()
@@ -136,7 +141,8 @@ def run(
     with Monitor(folder):
         search = build_search(DATA, hardware, reserve_generator=True)
         generator = engine.load(DATA / "gemma", hardware.generation)
-        experiment = Experiment(search, generator, builder)
+        retriever = ScopedSearch(search, DATA / "db" / "chroma.sqlite3") if scoped else search
+        experiment = Experiment(retriever, generator, builder)
         report = experiment.evaluate(source, folder, labels)
     rows = [json.loads(row) for row in (folder / "trace.jsonl").read_text().splitlines()]
     tokens = [int(row["tokens"]) for row in rows]
@@ -145,6 +151,7 @@ def run(
         seconds=perf_counter() - start,
         seed=1234,
         engine=engine.__name__,
+        retriever=type(retriever).__name__,
         max_tokens=max(tokens),
         generation_s=sum(times),
         retrieval_s=sum(row["search_s"] for row in rows),
@@ -162,10 +169,12 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--labels", action="store_true")
     parser.add_argument("--compact", action="store_true")
+    parser.add_argument("--scoped", action="store_true")
     args = parser.parse_args()
     run(
         args.questions,
         args.output,
         builder=compact_prompt if args.compact else build_prompt,
         engine=LabelGemma if args.labels else Gemma,
+        scoped=args.scoped,
     )
