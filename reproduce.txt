@@ -1,0 +1,24 @@
+TelcoRetrieve reproduction
+
+Use a dedicated parent directory on the GPU host. Place this checkout in app. Run the following commands from app. Install uv and a working GPU driver first. Obtain access to google/gemma-3n-E4B-it and sign in to Hugging Face on this host. Keep credentials outside app. Only the preparation step uses the network. The official index and model snapshots live under ../data.
+
+mkdir -p ../logs ../runs
+nohup bash setup.sh cuda > ../logs/setup.log 2>&1 < /dev/null &
+
+Wait for the setup process to finish successfully and check the recorded checksums. On ROCm provide a Python 3.11 environment in ../.venv with a matching ROCm PyTorch build and pass rocm instead of cuda. The ROCm path has not been tested on AMD hardware. CUDA runtime pins are separate from the shared dependencies.
+
+Run the suite and the reference configuration
+
+nohup bash run.sh --output ../runs/base01 > ../logs/base01.log 2>&1 < /dev/null &
+
+The default dataset consists of ten manually written development questions. The numeric IDs point to rowids in the pinned GSMA fixed grid Release 19 BM25 index. These are smoke tests and do not estimate public or private leaderboard accuracy. Validation answers are used only by the scorer. For unlabelled data pass --questions ../data/Test.csv with a new output directory. Only the official platform can supply public accuracy.
+
+A single generator invocation receives the exact text saved in input_prompt. trace.jsonl records the rendered chat template, raw answer, retrieved IDs and timings. The calls directory reserves an ID before inference. Preserve interrupted runs for inspection. Each directory is exclusive. No automatic retries or submissions are performed.
+
+Use the reference code revision listed in server.txt. The baseline uses the challenge retrieval, prompt, parser, validation and score functions with a local greedy Transformers backend. The generator is the text component of the official checkpoint. The default profile keeps five reranked passages, caps input at 4096 cl100k_base tokens and generates at most eight tokens. Inference overlaps retrieval on device zero with generation on device one when available. Timings include model loading and exclude chart rendering. Stage totals overlap. GPU samples are taken approximately once per second and can miss brief peaks.
+
+Official sources
+https://github.com/Znbne/telco-retrieve
+https://huggingface.co/datasets/GSMA/telco-retrieve-chunks
+https://zindi.world/competitions/telcoretrieve-challenge-unlocking-telco-knowledge
+https://zindi.world/competitions/telcoretrieve-challenge-unlocking-telco-knowledge/discussions/36156
