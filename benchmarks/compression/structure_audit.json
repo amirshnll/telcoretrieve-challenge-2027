@@ -1,0 +1,32 @@
+{
+  "guard100": {
+    "n": 300,
+    "same_prompt": 300,
+    "structured_max": 100,
+    "guard_max": 100
+  },
+  "guard150": {
+    "n": 300,
+    "same_prompt": 300,
+    "structured_max": 150,
+    "guard_max": 150
+  },
+  "guard200": {
+    "n": 300,
+    "same_prompt": 300,
+    "structured_max": 195,
+    "guard_max": 195
+  },
+  "guard250": {
+    "n": 300,
+    "same_prompt": 300,
+    "structured_max": 203,
+    "guard_max": 203
+  },
+  "public04": {
+    "n": 100,
+    "same_prompt": 100,
+    "structured_max": 147,
+    "guard_max": 147
+  }
+}

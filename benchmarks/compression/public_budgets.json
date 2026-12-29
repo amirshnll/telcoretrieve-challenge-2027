@@ -1,0 +1,78 @@
+{
+  "mode": "prompt_only",
+  "source": "public03",
+  "runs": {
+    "direct": {
+      "n": 100,
+      "tokens": 33469,
+      "mean_tokens": 334.69,
+      "max_tokens": 616,
+      "mean_context": 233.44,
+      "max_context": 495
+    },
+    "context_100": {
+      "n": 100,
+      "tokens": 16395,
+      "mean_tokens": 163.95,
+      "max_tokens": 241,
+      "mean_context": 62.81,
+      "max_context": 100
+    },
+    "guarded_100": {
+      "n": 100,
+      "tokens": 15959,
+      "mean_tokens": 159.59,
+      "max_tokens": 241,
+      "mean_context": 58.45,
+      "max_context": 100
+    },
+    "context_150": {
+      "n": 100,
+      "tokens": 17788,
+      "mean_tokens": 177.88,
+      "max_tokens": 270,
+      "mean_context": 76.75,
+      "max_context": 150
+    },
+    "guarded_150": {
+      "n": 100,
+      "tokens": 17279,
+      "mean_tokens": 172.79,
+      "max_tokens": 266,
+      "mean_context": 71.64,
+      "max_context": 147
+    },
+    "context_200": {
+      "n": 100,
+      "tokens": 18277,
+      "mean_tokens": 182.77,
+      "max_tokens": 325,
+      "mean_context": 81.64,
+      "max_context": 197
+    },
+    "guarded_200": {
+      "n": 100,
+      "tokens": 17603,
+      "mean_tokens": 176.03,
+      "max_tokens": 308,
+      "mean_context": 74.87,
+      "max_context": 184
+    },
+    "context_250": {
+      "n": 100,
+      "tokens": 18462,
+      "mean_tokens": 184.62,
+      "max_tokens": 355,
+      "mean_context": 83.49,
+      "max_context": 241
+    },
+    "guarded_250": {
+      "n": 100,
+      "tokens": 18122,
+      "mean_tokens": 181.22,
+      "max_tokens": 353,
+      "mean_context": 80.05,
+      "max_context": 241
+    }
+  }
+}

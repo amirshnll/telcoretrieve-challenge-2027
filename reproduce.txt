@@ -169,3 +169,50 @@ python -m telco.diagnose ../data/Test.csv "$r/public03" --previous "$r/public02"
 The first live run used the initial selector with grounded prompts for both formats. Passing --grounded is equivalent. The second uses the policy from all five variants. For prompt retention only, the updated audit also accepts a lowercased initial English article within a longer sentence. The original source retrieval metric remains strict. previous.json is a new audit of grounded300 with the same retention rule. No historical run was relabelled.
 
 The server ran both live development jobs with two GPUs. The first smoke run and public03 each used a single visible GPU during concurrent work. The second smoke run used both devices. Timings and peak usage include concurrent activity and model startup. Cached runs are unsuitable for end-to-end speed comparisons. Each individual trace was checked against the call journal and CSV. Neither question texts nor generated submissions are versioned here.
+
+Adaptive evidence compression
+
+From the OVH checkout, use a background shell with the same offline environment, seed and pinned models. Wait for the full suite to pass before running experiments. Use fresh output directories. Recreate directV1 and the retrieval pool from the calibration instructions above. The budget counts only the text after the Passages heading and before the Question boundary. Each separator within that evidence is included. Measure the complete submitted prompt separately with the official token counter. No question, option or final instruction is shortened.
+
+r=../runs
+d=$r/bank04/dev
+profile=benchmarks/tuning/profile.json
+for size in 100 150 200 250
+do
+    for mode in context guarded
+    do
+        prefix=ctx
+        if test "$mode" = guarded
+        then
+            prefix=guard
+        fi
+        out="$r/$prefix$size"
+        python -m telco.runner --labels --questions "$d/questions.csv" --profile "$profile" --pool "$r/pool01/pool.jsonl" --"$mode"-budget "$size" --output "$out"
+        python -m telco.review "$d" "$out"
+        python -m telco.diagnose "$d" "$out" --previous "$r/liveV2"
+    done
+done
+python -m telco.context_report "$d" "$r/directV1" "$r/ctx" "$r/context01"
+python -m telco.context_report "$d" "$r/directV1" "$r/guard" "$r/context02"
+python -m telco.context_cost ../data/Test.csv "$r/public03" "$r/public_budgets.json"
+
+For each run the report checks the actual submitted text, generator journal, input IDs, reference IDs, full retrieved passages, order, question, instructions, answer options, passage counts and budget. It rebuilds prompts without generation. A different question file or different evidence invalidates the comparison. The report uses 0 to identify the uncapped Direct control. The local score is computed from all prompt tokens. The cost-only command produces no predictions. Timings on pool replay exclude live retrieval. The two GPUs each handled two budgets per mode. The frozen Direct replay and the earlier liveV2 run had identical retrieved texts and IDs on all 300 questions.
+
+The context strategy ranks sentences and table rows using evidence overlap, structured references, signed units, field matches and document rank. It selects one to four spans, suppresses repeated content and includes headers where available. Overlong rows can be projected to whole labelled cells. A single oversized passage may require an extractive window. The guarded strategy keeps a short existing selection when it has lexical support, no duplicate lines and no explicit table number. It also separates list introductions that would absorb previous sentences. The optional structured strategy additionally recognizes unique named rows and references to a table within a numbered clause. Some ambiguous headers, cross-chunk references and long qualifying clauses can still be lost.
+
+Select a setting on the tuning families only. The comparison requires no reduction in correct answers, fewer tokens and a higher score. The first strategy did not pass. The guarded version selected 150. Use the same offline environment and a fresh output directory to repeat each command.
+
+python -m telco.runner --labels --profile "$profile" --guarded-budget 150 --questions ../data/Test.csv --output "$r/public04"
+python -m telco.audit ../data/Test.csv "$r/public04"
+python -m telco.diagnose ../data/Test.csv "$r/public04" --previous "$r/public03"
+python -m telco.runner --labels --profile "$profile" --guarded-budget 150 --output "$r/contextSmoke"
+python -m telco.runner --labels --profile "$profile" --structured-budget 150 --output "$r/structureSmoke"
+for name in contextSmoke structureSmoke
+do
+    python -m telco.audit "$r/$name/validation.csv" "$r/$name"
+    python -m telco.evidence "$r/$name"
+done
+python -m telco.diagnose "$r/contextSmoke/validation.csv" "$r/contextSmoke" --labels "$r/contextSmoke/answers.csv" --previous "$r/smokeV1"
+python -m telco.diagnose "$r/structureSmoke/validation.csv" "$r/structureSmoke" --labels "$r/structureSmoke/answers.csv" --previous "$r/contextSmoke"
+
+The structured option is a targeted follow-up to the ten-question development check. To verify equivalence, rebuild each prompt from the trace using the same ordered retrieved texts, document IDs and question, call structured(limit) with cap 4096 and compare input_prompt with the recorded text. The structure_audit.json file records exact matches. The local candidate was generated using --guarded-budget 150. Neither the independent question bank nor any competition answers were used here.

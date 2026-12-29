@@ -1,0 +1,11 @@
+Adaptive compression results
+
+The first four runs (ctx) compressed every question. Each lost three correct answers against Direct. The next four runs (guard) kept concise evidence when possible. All eight use the same reranked texts and the same instruction template. Each budget is an upper bound on the evidence. Full prompt tokens determine the local score. The maximum measured evidence stayed within the cap in every run.
+
+The guarded 150-token setting won on the tuning families with 226 of 229 correct versus 225 for Direct. On the internal check it scored 69 of 71 versus 70. One gain and one loss cancelled on all 300. This is a token efficiency improvement with uncertain generalization. Development results are not an independent evaluation. The 200 reserved questions were not used.
+
+Guarded 150 retained a matching reference span in 292 prompts versus 294 for Direct. Its five errors had reference text available. It used one passage on 253 questions, two on 45 and three on two. The number of passages counts selected spans or fallback chunks. The control and guarded setting differ on 27 prompts. The guarded version used 39104 tokens versus 44924 and obtained 94.84454 versus 94.33979 locally.
+
+The optional structured variant restored two table-related responses in a ten-question development check, moving from 8 to 10 correct. This check informed its implementation. It produced identical prompt text to guarded on the four 300-question replays and on the 100 public questions at 150. It was not necessary to regenerate those answers.
+
+The public04 run used live hybrid retrieval and a single generation per question. Its 17279 tokens matched the frozen projection. Its 19 changed predictions include 12 multiple-choice answers and seven statements. Without labels we cannot measure public accuracy. No score was submitted. Resource peaks are host-wide and concurrent jobs can affect timings. See reproduce.txt for the commands.
