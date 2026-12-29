@@ -1,0 +1,21 @@
+PRETTY_NAME="Ubuntu 26.04 LTS"
+7.0.0-28-generic x86_64
+CPU(s):                                  30
+Model name:                              Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz
+MemTotal:       90487544 kB
+   1B-blocks Type Mounted on
+519537790976 ext4 /
+index, name, memory.total [MiB], driver_version, compute_cap
+0, Tesla V100S-PCIE-32GB, 32768 MiB, 580.196.11, 7.0
+1, Tesla V100S-PCIE-32GB, 32768 MiB, 580.196.11, 7.0
+CUDA Version: 13.0
+Python 3.11.18
+PyTorch 2.8.0+cu126 CUDA runtime 12.6 architectures ['sm_50', 'sm_60', 'sm_70', 'sm_75', 'sm_80', 'sm_86', 'sm_90']
+Engine: Transformers PyTorch FP16
+Reference: Znbne/telco-retrieve b1ff47a765018da2a70111c2dc134c9d40ec08db
+GSMA/telco-retrieve-chunks 2ec07608ee2a77a59a3f5995ca3c10e9cba4c976
+farbodtavakkoli/OTel-Embedding-600M f7755f8465599e0867a91a9c2d75a53d4f030ac8
+farbodtavakkoli/OTel-Reranker-0.6B df2d1fb24a29cc805d0c6eadaa8d2e075474be29
+google/gemma-3n-E4B-it pinned revision c1221e9c62e34a43ab7ffacd1be0ea71f126ef10
+Asset checksums before opening the index: assets.sha256
+Dependencies: requirements.txt and accelerator.txt
