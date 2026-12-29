@@ -1,0 +1,117 @@
+{
+  "bank04/dev": {
+    "old": {
+      "n": 300,
+      "correct": 295,
+      "tokens": 38780,
+      "accuracy": 98.33333333333333,
+      "efficiency": 86.79964599360065,
+      "score": 94.87322713141353,
+      "first": 266,
+      "five": 294,
+      "supported": 298,
+      "retained": 291,
+      "errors": {
+        "generator": 5
+      }
+    },
+    "new": {
+      "n": 300,
+      "correct": 295,
+      "tokens": 37529,
+      "accuracy": 98.33333333333333,
+      "efficiency": 87.17084460002256,
+      "score": 94.9845867133401,
+      "first": 266,
+      "five": 294,
+      "supported": 298,
+      "retained": 291,
+      "errors": {
+        "generator": 5
+      }
+    },
+    "gained": 0,
+    "lost": 0,
+    "changed": 0,
+    "accuracy_pp": 0.0,
+    "p_exact": 1.0
+  },
+  "p8bank3/practice": {
+    "old": {
+      "n": 80,
+      "correct": 77,
+      "tokens": 9318,
+      "accuracy": 96.25,
+      "efficiency": 87.94847254196952,
+      "score": 93.75954176259086,
+      "first": 77,
+      "five": 80,
+      "supported": 80,
+      "retained": 79,
+      "errors": {
+        "generator": 3
+      }
+    },
+    "new": {
+      "n": 80,
+      "correct": 77,
+      "tokens": 8652,
+      "accuracy": 96.25,
+      "efficiency": 88.71262328445442,
+      "score": 93.98878698533633,
+      "first": 77,
+      "five": 80,
+      "supported": 80,
+      "retained": 79,
+      "errors": {
+        "generator": 3
+      }
+    },
+    "gained": 0,
+    "lost": 0,
+    "changed": 0,
+    "accuracy_pp": 0.0,
+    "p_exact": 1.0
+  },
+  "p9set/practice": {
+    "old": {
+      "n": 80,
+      "correct": 73,
+      "tokens": 10337,
+      "accuracy": 91.25,
+      "efficiency": 86.80444745139589,
+      "score": 89.91633423541876,
+      "first": 69,
+      "five": 76,
+      "supported": 77,
+      "retained": 75,
+      "errors": {
+        "compression": 2,
+        "generator": 4,
+        "retrieval": 1
+      }
+    },
+    "new": {
+      "n": 80,
+      "correct": 74,
+      "tokens": 9737,
+      "accuracy": 92.5,
+      "efficiency": 87.47443302417125,
+      "score": 90.99232990725137,
+      "first": 69,
+      "five": 76,
+      "supported": 77,
+      "retained": 76,
+      "errors": {
+        "generator": 4,
+        "retrieval": 1,
+        "compression": 1
+      }
+    },
+    "gained": 1,
+    "lost": 0,
+    "changed": 1,
+    "accuracy_pp": 1.25,
+    "p_exact": 1.0
+  }
+}

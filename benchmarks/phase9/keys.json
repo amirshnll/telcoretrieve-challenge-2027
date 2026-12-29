@@ -1,0 +1,26 @@
+{
+  "practice": {
+    "verified": 80,
+    "families": 80,
+    "distribution": {
+      "FALSE": 20,
+      "A": 10,
+      "TRUE": 20,
+      "B": 10,
+      "D": 10,
+      "C": 10
+    }
+  },
+  "natural": {
+    "verified": 200,
+    "families": 186,
+    "distribution": {
+      "C": 25,
+      "TRUE": 50,
+      "FALSE": 50,
+      "A": 25,
+      "B": 25,
+      "D": 25
+    }
+  }
+}

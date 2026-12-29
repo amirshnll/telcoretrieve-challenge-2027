@@ -1,0 +1,34 @@
+{
+  "count": 200,
+  "flagged": 8,
+  "warnings": {
+    "context": 6,
+    "multiple_numbers": 2
+  },
+  "ids": {
+    "natural-019": [
+      "context"
+    ],
+    "natural-048": [
+      "multiple_numbers"
+    ],
+    "natural-059": [
+      "context"
+    ],
+    "natural-098": [
+      "context"
+    ],
+    "natural-107": [
+      "context"
+    ],
+    "natural-140": [
+      "multiple_numbers"
+    ],
+    "natural-167": [
+      "context"
+    ],
+    "natural-184": [
+      "context"
+    ]
+  }
+}

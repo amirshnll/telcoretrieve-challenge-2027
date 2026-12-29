@@ -1,0 +1,16 @@
+{
+  "count": 80,
+  "tokens": 7706,
+  "mean_tokens": 96.325,
+  "accuracy": null,
+  "overall": null,
+  "token_efficiency": 89.82115023908277,
+  "questions_sha256": "3c40512c530976782b2e8c6dc3c21481daf893447070c2d0787a9412a028df1a",
+  "empty_answers": 0,
+  "seconds": 17.9915177949988,
+  "engine": "LabelGemma",
+  "retriever": "Replay",
+  "seed": 1234,
+  "builder": "prompt",
+  "source_run": "p8trial"
+}

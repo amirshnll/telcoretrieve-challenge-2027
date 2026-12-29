@@ -1,0 +1,12 @@
+{
+  "count": 80,
+  "flagged": 1,
+  "warnings": {
+    "multiple_numbers": 1
+  },
+  "ids": {
+    "practice-076": [
+      "multiple_numbers"
+    ]
+  }
+}

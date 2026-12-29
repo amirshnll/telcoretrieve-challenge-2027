@@ -1,0 +1,46 @@
+{
+  "natural": {
+    "families": 186,
+    "labels": {
+      "C": 25,
+      "TRUE": 50,
+      "FALSE": 50,
+      "A": 25,
+      "B": 25,
+      "D": 25
+    },
+    "kinds": {
+      "definition": 80,
+      "field": 56,
+      "quantity": 24,
+      "actor": 40
+    },
+    "sha256": {
+      "answers.csv": "d9d506a7ce70e364608ed2c1bba365e0dea6eaea9326924bae3c6976dc5932e5",
+      "provenance.jsonl": "433b4ac92a6a1b213fb4bd5343990b5fdc00cce931efb1c6543465a3f3983350",
+      "questions.csv": "34a0549e84d48071a606f4cc7e022eb8603a04c74db5ad3d2969fa11a20d71c0"
+    }
+  },
+  "practice": {
+    "families": 80,
+    "labels": {
+      "FALSE": 20,
+      "A": 10,
+      "TRUE": 20,
+      "B": 10,
+      "D": 10,
+      "C": 10
+    },
+    "kinds": {
+      "actor": 16,
+      "field": 24,
+      "definition": 24,
+      "quantity": 16
+    },
+    "sha256": {
+      "answers.csv": "80b5df38929334e29a783dec5bbad621aec5ebe5e7edf08f9784c9cfdb6c7b16",
+      "provenance.jsonl": "34c2f5bcf0d3bd9fa73cf954fd8ca535e7afcb77df95817ef95f2ea8bffdd56d",
+      "questions.csv": "e5645f721657a96248a90d394c7c623e14e7ee45852815b7cfd0332cc1ecbf5c"
+    }
+  }
+}

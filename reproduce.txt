@@ -336,3 +336,82 @@ PY
 The phase eight candidate uses telco.conditional. The previous baseline on the new blind set and the first development trial were run concurrently. Blind scoring started after the new predictions were complete. Per-job visibility was restricted to one GPU to run two independent jobs in parallel on the two Tesla V100S cards. The listed commands can also be run in sequence. Reported timings include model initialization and may reflect concurrent CPU, GPU and disk use. The models were unchanged. The public dataset is used only for offline inference and audit. No command uploads a submission.
 
 The lock identifies code and configuration at the decision point. Added reconciliation and ambiguity diagnostics are post-freeze tools. The experiment uses seed 82027 for sampling, 1234 for inference and 2027 for 20000 paired bootstrap resamples of specification families. The 300-question replay held the phase seven ranked text fixed. The 80-question conditional replay used the exploratory phase eight retrieval trace, not a live router run. The two 200-question comparisons use live retrieval for the candidate. The earlier 200-question baseline and stress baselines were verified from their previous traces. The report compares answer changes and reconstructs both pipelines' prompts from the recorded text without additional inference.
+
+Phase nine comparison
+
+Use the OVH layout and caches from phase eight. Run the entire shell sequence under the background launcher from the application directory, with a fresh results directory populated through phase eight. Keep the prior artifacts unchanged. The inference snapshot is 9e1fffc. Additional modules check the labels, run diagnostic probes and summarize traces. The test scripts use Python 3.11. All inference is offline. No upload step is included.
+
+set -eo pipefail
+source ../.venv/bin/activate
+export HF_HUB_OFFLINE=1 ANONYMIZED_TELEMETRY=False TOKENIZERS_PARALLELISM=false
+export MPLBACKEND=Agg TRANSFORMERS_VERBOSITY=error PYTHONHASHSEED=1234
+ruff check tests telco
+mypy tests telco
+python -m pytest -q
+sha256sum -c benchmarks/phase9/release.sha256
+sha256sum -c benchmarks/phase9/locked.sha256
+r=../runs
+d=$r/p9set
+python -m telco.fresh "$d"
+sha256sum -c benchmarks/phase9/sealed.sha256
+for s in natural practice
+do
+    python -m telco.ambiguity "$d/$s" "$r/p9$s.audit.json" --strict
+done
+python -m telco.label_audit "$r" "$r/p9keys.json"
+export CUDA_VISIBLE_DEVICES=0
+python -m telco.conditional "$d/practice/questions.csv" "$r/p9practice8"
+python -m telco.review "$d/practice" "$r/p9practice8"
+python -m telco.conditional "$d/natural/questions.csv" "$r/p9natural8"
+replay_phase_nine() {
+    module=$1
+    stem=$2
+    shift 2
+    CUDA_VISIBLE_DEVICES=1 python -m telco.$module "$d/practice" "$r/$stem" --replay "$r/p9practice8" "$@"
+    CUDA_VISIBLE_DEVICES=1 python -m telco.$module "$r/p8bank3/practice" "$r/$stem"80 --replay "$r/p8trial" "$@"
+    CUDA_VISIBLE_DEVICES=0 python -m telco.$module "$r/bank04/dev" "$r/$stem"300 --replay "$r/guard150" "$@"
+}
+replay_phase_nine ninth p9draft
+replay_phase_nine selective p9sel
+replay_phase_nine balanced p9bal --unanchored
+replay_phase_nine balanced p9fix
+python -m telco.development_gate "$r" "$r/p9development.json"
+python -m telco.boundaries "$r/p7pairs/rewrite" "$r/p9limits"
+sha256sum -c benchmarks/phase9/limits.sha256
+(
+export CUDA_VISIBLE_DEVICES=0
+python -m telco.balanced ../runs/p9set/natural/questions.csv ../runs/p9natural9
+python -m telco.review ../runs/p9set/natural ../runs/p9natural9
+python -m telco.review ../runs/p9set/natural ../runs/p9natural8
+python -m telco.balanced ../runs/bank04/holdout/questions.csv ../runs/p9holdout
+python -m telco.review ../runs/bank04/holdout ../runs/p9holdout
+export CUDA_VISIBLE_DEVICES=0
+python -m telco.conditional ../runs/p9limits/questions.csv ../runs/p9limits8
+python -m telco.review ../runs/p9limits ../runs/p9limits8
+export CUDA_VISIBLE_DEVICES=0
+python -m telco.balanced ../runs/p9limits/questions.csv ../runs/p9limits9
+python -m telco.review ../runs/p9limits ../runs/p9limits9
+) &
+first_run=$!
+(
+export CUDA_VISIBLE_DEVICES=1
+python -m telco.balanced ../runs/p8bank3/blind/questions.csv ../runs/p9blind
+python -m telco.review ../runs/p8bank3/blind ../runs/p9blind
+python -m telco.balanced ../data/Test.csv ../runs/p9public
+python -m telco.audit ../data/Test.csv ../runs/p9public
+python -m telco.diagnose ../data/Test.csv ../runs/p9public --previous ../runs/p8public
+python -m telco.balanced ../runs/p7pairs/rewrite/questions.csv ../runs/p9rewrite
+python -m telco.review ../runs/p7pairs/rewrite ../runs/p9rewrite
+python -m telco.balanced ../runs/p7pairs/close/questions.csv ../runs/p9close
+python -m telco.review ../runs/p7pairs/close ../runs/p9close
+) &
+second_run=$!
+wait "$first_run"
+wait "$second_run"
+sha256sum -c benchmarks/phase9/sealed.sha256
+sha256sum -c benchmarks/phase9/locked.sha256
+python -m telco.phase9 "$r" "$r/p9assessment"
+python -m telco.effects "$r" "$r/p9effects.json"
+python -m telco.dashboard "$r" "$r/phase9-dashboard.html"
+
+The first cross-reference ablation p9final used telco/balanced.py at commit 068655b. To reproduce that optional discarded experiment in a separate OVH copy of the project, repeat replay_phase_nine balanced p9final at that revision using the same fixed hits. It handled explicit references but missed passive forms. p9fix supersedes it. The three development runs in each policy share retrieval with p9practice8, p8trial and guard150 respectively. p8cprac and p8cdev are the matched phase eight development controls. Test.csv was used to measure input length and final unlabelled output only. Labels for synthetic cases are opened by the evaluator. Inference reads only question text, choices and the allowed index. Monitoring covers the whole host, including other concurrent jobs. Runtime can vary with contention.

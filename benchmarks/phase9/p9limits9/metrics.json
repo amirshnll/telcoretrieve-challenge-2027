@@ -1,0 +1,20 @@
+{
+  "count": 24,
+  "tokens": 2349,
+  "mean_tokens": 97.875,
+  "accuracy": null,
+  "overall": null,
+  "token_efficiency": 89.67427139654491,
+  "questions_sha256": "6363fcda74a42a4777bc3bbcb4554ca404f94eb6b22c1e41aee8c7c45fe49394",
+  "empty_answers": 0,
+  "seconds": 115.01068756600034,
+  "seed": 1234,
+  "engine": "LabelGemma",
+  "retriever": "Assisted",
+  "profile": "{\"boost\": 1.0, \"dense\": 0.65, \"limit\": 5}",
+  "max_tokens": 138,
+  "generation_s": 4.056200319000709,
+  "retrieval_s": 99.46377419500459,
+  "dataset": "unlabelled",
+  "builder": "prompt"
+}
