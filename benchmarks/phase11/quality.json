@@ -1,0 +1,26 @@
+{
+  "practice": {
+    "n": 80,
+    "families": 80,
+    "strata": {
+      "double": 16,
+      "direct": 16,
+      "choice": 16,
+      "single": 16,
+      "force": 16
+    }
+  },
+  "blind": {
+    "n": 200,
+    "families": 147,
+    "strata": {
+      "force": 40,
+      "choice": 40,
+      "double": 40,
+      "direct": 40,
+      "single": 40
+    }
+  },
+  "unique_verified_chunks": 344,
+  "paired_tasks": 32
+}

@@ -1,0 +1,18 @@
+{
+  "count": 20,
+  "tokens": 2814,
+  "mean_tokens": 140.7,
+  "accuracy": null,
+  "overall": null,
+  "token_efficiency": 85.79792066215806,
+  "questions_sha256": "9c13b94bd4417563eb0e75189a84fbca63e3ab60381a834679ad8de323c41e01",
+  "empty_answers": 0,
+  "seconds": 11.47446146799848,
+  "source_run": "p10challenge9",
+  "retriever": "Replay",
+  "engine": "LabelGemma",
+  "builder": "__main__",
+  "rotation": 0,
+  "placement": 0,
+  "seed": 1234
+}

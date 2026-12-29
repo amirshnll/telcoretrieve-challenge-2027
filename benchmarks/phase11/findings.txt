@@ -1,0 +1,24 @@
+Phase eleven evaluation
+
+Keep phase nine. The frozen phase eleven policy passed the primary comparison. It failed the historical check on the 200 questions from phase ten. No predictions were submitted. All reported accuracy and scores are local. Identical SHA256 hashes for the phase nine and eleven official files confirm that all 100 answers and prompts were unchanged.
+
+Primary challenge
+The candidate was selected on development before scoring the primary panel. The panel covers 147 new standard families. Each has one or two observations. It tests distinctions among modal verbs, direct and negated statements, double negation and four-option completion. The balanced binary items contain 80 true and 80 false statements. Synthetic questions target wording and use a simplified convention for normative force. These are narrow tests of the model. The distribution of official questions is different.
+
+Across 200 new items phase nine, ten and eleven scored 147, 150 and 174 correct. Local scores were 77.8768, 79.1085 and 88.1119. Phase eleven gained 42 and lost 15 against phase nine. Against phase ten it gained 38 and lost 14. With 20000 family bootstrap draws, 95 percent intervals for the change in percentage points were 6.15 to 20.79 and 5.00 to 18.91. Holm-adjusted question-level exact paired p-values were 0.00092 and 0.00120. Within-family dependence warrants emphasis on the clustered intervals.
+
+Error analysis
+Phase eleven got 40 of 40 choice questions and 134 of 160 binary questions right. False positives decreased from 19 in phase nine to 4, while false negatives fell from 31 to 22. All 26 errors had literal evidence in the prompt. Evidence presence is a diagnostic proxy. The primary panel improved on direct statements, single negation, modal meaning and choices. Double negation regressed from 32 to 22 out of 40. By source verb, the candidate got 82 of 90 shall, 69 of 80 may, 14 of 20 should and 9 of 10 must cases correct.
+
+Transfer checks
+On the phase ten panel correct counts were 174, 169 and 162. Phase eleven produced 17 false positives versus four in phase nine. The six percentage point accuracy decline has a family bootstrap interval of -10.55 to -1.52. On the phase nine panel results were 186, 188 and 187. On 32 rewordings results were 29, 28 and 29. Phase eleven replayed ranked evidence on these panels. The stricter release rule requires nondecreasing accuracy compared with phase nine on every historical panel.
+
+Ablations
+On 80 matched prior development questions, dropping selected optional hits kept 70 correct. The additional negation prompt produced 72 correct there and transferred poorly to the older independent panel. For the new primary panel the number of cases with more than five retrieved passages fell from 19 to four. Official retrieval times were 169.26, 119.98 and 161.86 seconds with different concurrent loads. Official means were 126.45, 119.43 and 126.45. No speed guarantee follows from these individual runs.
+
+The isolated one-hop table policy solved 8 of 8 linked questions versus 3 previously on one pair of tables. The combined policy retained 8 of 8. Both-source retention for the new compound probes rose from 23 to 32 out of 32. Correct answers moved from 13 to 15 out of 16 table pairs, and remained at 10 of 16 clause pairs. A supplementary check of six exceptions asked twice remained perfect.
+
+The direct comparison instruction achieved 70 of 80 on development. Adding a second passage changed 15 answers and reduced correctness to 63. Reversing the evidence changed nine answers and achieved 66. In 79 cases evidence length and order could be varied. Across eight development variants only one supported generator error persisted. Ten errors in ten families persisted across the three primary versions. The two sets of trials have different interventions. Neither meets the full evidence rule for training. No training was performed. These results do not estimate the effect of fine-tuning.
+
+Exploratory double negation follow-up
+A separate evaluation was designed after observing the main weakness. The 72 questions use fresh evidence in development families with six templates and matched BM25 retrieval. The three prompts obtained 42, 42 and 49 correct. Explicitly separating source and proposed words after cancelling negations gave 63. Relative to the frozen candidate this corrected 15 and lost one with a 95 percent family bootstrap interval of 9.72 to 29.17 percentage points. The additional prompt used 6902 tokens versus 6259. It has not been validated as a complete replacement on new independent data. It did not affect the frozen policy or its official output.

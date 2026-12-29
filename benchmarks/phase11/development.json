@@ -1,0 +1,406 @@
+{
+  "mode": "neg",
+  "practical_rule": "Match or beat both controls in primary accuracy and score, clear 80 percent, no accuracy loss against phase nine on the previous two panels or rewordings.",
+  "tuning_rule": "Require persistent supported errors across at least ten development families with a clustered lower bound above five percent and independent confirmation before considering a training run.",
+  "trials": {
+    "dev9": {
+      "summary": {
+        "n": 80,
+        "correct": 51,
+        "tokens": 9177,
+        "accuracy": 63.75,
+        "efficiency": 88.10915169027042,
+        "score": 71.05774550708112,
+        "first": 63,
+        "five": 74,
+        "supported": 79,
+        "retained": 77,
+        "errors": {
+          "generator": 27,
+          "compression": 2
+        }
+      },
+      "binary": {
+        "tp": 13,
+        "tn": 24,
+        "fp": 8,
+        "fn": 19
+      }
+    },
+    "dev10": {
+      "summary": {
+        "n": 80,
+        "correct": 53,
+        "tokens": 8651,
+        "accuracy": 66.25,
+        "efficiency": 88.71378064213121,
+        "score": 72.98913419263937,
+        "first": 63,
+        "five": 74,
+        "supported": 79,
+        "retained": 77,
+        "errors": {
+          "generator": 25,
+          "compression": 2
+        }
+      },
+      "binary": {
+        "tp": 13,
+        "tn": 26,
+        "fp": 6,
+        "fn": 19
+      }
+    },
+    "short": {
+      "summary": {
+        "n": 80,
+        "correct": 54,
+        "tokens": 5640,
+        "accuracy": 67.5,
+        "efficiency": 92.34111895708854,
+        "score": 74.95233568712656,
+        "first": 63,
+        "five": 74,
+        "supported": 79,
+        "retained": 79,
+        "errors": {
+          "generator": 26
+        }
+      },
+      "binary": {
+        "tp": 16,
+        "tn": 25,
+        "fp": 7,
+        "fn": 16
+      }
+    },
+    "scope": {
+      "summary": {
+        "n": 80,
+        "correct": 51,
+        "tokens": 6200,
+        "accuracy": 63.75,
+        "efficiency": 91.64420485175202,
+        "score": 72.11826145552561,
+        "first": 63,
+        "five": 74,
+        "supported": 79,
+        "retained": 79,
+        "errors": {
+          "generator": 28,
+          "retrieval": 1
+        }
+      },
+      "binary": {
+        "tp": 18,
+        "tn": 20,
+        "fp": 12,
+        "fn": 14
+      }
+    },
+    "focus": {
+      "summary": {
+        "n": 80,
+        "correct": 70,
+        "tokens": 6693,
+        "accuracy": 87.5,
+        "efficiency": 91.03932095377077,
+        "score": 88.56179628613123,
+        "first": 63,
+        "five": 74,
+        "supported": 79,
+        "retained": 79,
+        "errors": {
+          "generator": 9,
+          "retrieval": 1
+        }
+      },
+      "binary": {
+        "tp": 27,
+        "tn": 29,
+        "fp": 3,
+        "fn": 5
+      }
+    },
+    "long": {
+      "summary": {
+        "n": 80,
+        "correct": 63,
+        "tokens": 9461,
+        "accuracy": 78.75,
+        "efficiency": 87.78611172073688,
+        "score": 81.46083351622107,
+        "first": 63,
+        "five": 74,
+        "supported": 79,
+        "retained": 79,
+        "errors": {
+          "generator": 16,
+          "retrieval": 1
+        }
+      },
+      "binary": {
+        "tp": 19,
+        "tn": 30,
+        "fp": 2,
+        "fn": 13
+      }
+    },
+    "reverse": {
+      "summary": {
+        "n": 80,
+        "correct": 66,
+        "tokens": 9462,
+        "accuracy": 82.5,
+        "efficiency": 87.78497844104206,
+        "score": 84.08549353231261,
+        "first": 63,
+        "five": 74,
+        "supported": 79,
+        "retained": 79,
+        "errors": {
+          "generator": 13,
+          "retrieval": 1
+        }
+      },
+      "binary": {
+        "tp": 24,
+        "tn": 29,
+        "fp": 3,
+        "fn": 8
+      }
+    },
+    "matrix": {
+      "summary": {
+        "n": 80,
+        "correct": 69,
+        "tokens": 6505,
+        "accuracy": 86.25,
+        "efficiency": 91.26904234615127,
+        "score": 87.75571270384538,
+        "first": 63,
+        "five": 74,
+        "supported": 79,
+        "retained": 78,
+        "errors": {
+          "generator": 10,
+          "retrieval": 1
+        }
+      },
+      "binary": {
+        "tp": 29,
+        "tn": 26,
+        "fp": 6,
+        "fn": 3
+      }
+    }
+  },
+  "length": {
+    "old": {
+      "n": 80,
+      "correct": 70,
+      "tokens": 6693,
+      "accuracy": 87.5,
+      "efficiency": 91.03932095377077,
+      "score": 88.56179628613123,
+      "first": 63,
+      "five": 74,
+      "supported": 79,
+      "retained": 79,
+      "errors": {
+        "generator": 9,
+        "retrieval": 1
+      }
+    },
+    "new": {
+      "n": 80,
+      "correct": 63,
+      "tokens": 9461,
+      "accuracy": 78.75,
+      "efficiency": 87.78611172073688,
+      "score": 81.46083351622107,
+      "first": 63,
+      "five": 74,
+      "supported": 79,
+      "retained": 79,
+      "errors": {
+        "generator": 16,
+        "retrieval": 1
+      }
+    },
+    "gained": 4,
+    "lost": 11,
+    "changed": 15,
+    "accuracy_pp": -8.75,
+    "p_exact": 0.11846923828125
+  },
+  "order": {
+    "old": {
+      "n": 80,
+      "correct": 63,
+      "tokens": 9461,
+      "accuracy": 78.75,
+      "efficiency": 87.78611172073688,
+      "score": 81.46083351622107,
+      "first": 63,
+      "five": 74,
+      "supported": 79,
+      "retained": 79,
+      "errors": {
+        "generator": 16,
+        "retrieval": 1
+      }
+    },
+    "new": {
+      "n": 80,
+      "correct": 66,
+      "tokens": 9462,
+      "accuracy": 82.5,
+      "efficiency": 87.78497844104206,
+      "score": 84.08549353231261,
+      "first": 63,
+      "five": 74,
+      "supported": 79,
+      "retained": 79,
+      "errors": {
+        "generator": 13,
+        "retrieval": 1
+      }
+    },
+    "gained": 6,
+    "lost": 3,
+    "changed": 9,
+    "accuracy_pp": 3.75,
+    "p_exact": 0.5078125
+  },
+  "expanded": 79,
+  "flipped": 79,
+  "retrieval": {
+    "old": {
+      "n": 80,
+      "correct": 70,
+      "tokens": 9668,
+      "accuracy": 87.5,
+      "efficiency": 87.55214502755318,
+      "score": 87.51564350826595,
+      "first": 73,
+      "five": 75,
+      "supported": 79,
+      "retained": 77,
+      "errors": {
+        "generator": 10
+      }
+    },
+    "new": {
+      "n": 80,
+      "correct": 70,
+      "tokens": 9668,
+      "accuracy": 87.5,
+      "efficiency": 87.55214502755318,
+      "score": 87.51564350826595,
+      "first": 73,
+      "five": 75,
+      "supported": 79,
+      "retained": 77,
+      "errors": {
+        "generator": 10
+      }
+    },
+    "gained": 0,
+    "lost": 0,
+    "changed": 0,
+    "accuracy_pp": 0.0,
+    "p_exact": 1.0
+  },
+  "negation": {
+    "old": {
+      "n": 80,
+      "correct": 70,
+      "tokens": 9668,
+      "accuracy": 87.5,
+      "efficiency": 87.55214502755318,
+      "score": 87.51564350826595,
+      "first": 73,
+      "five": 75,
+      "supported": 79,
+      "retained": 77,
+      "errors": {
+        "generator": 10
+      }
+    },
+    "new": {
+      "n": 80,
+      "correct": 72,
+      "tokens": 9673,
+      "accuracy": 90.0,
+      "efficiency": 87.54650908295032,
+      "score": 89.26395272488509,
+      "first": 73,
+      "five": 75,
+      "supported": 79,
+      "retained": 77,
+      "errors": {
+        "generator": 8
+      }
+    },
+    "gained": 4,
+    "lost": 2,
+    "changed": 6,
+    "accuracy_pp": 2.5,
+    "p_exact": 0.6875
+  },
+  "links": {
+    "old": {
+      "n": 20,
+      "correct": 15,
+      "tokens": 2688,
+      "accuracy": 75.0,
+      "efficiency": 86.34701340918326,
+      "score": 78.40410402275498,
+      "first": 8,
+      "five": 19,
+      "supported": 20,
+      "retained": 11,
+      "errors": {
+        "compression": 5
+      }
+    },
+    "new": {
+      "n": 20,
+      "correct": 20,
+      "tokens": 2814,
+      "accuracy": 100.0,
+      "efficiency": 85.79792066215806,
+      "score": 95.73937619864742,
+      "first": 8,
+      "five": 19,
+      "supported": 20,
+      "retained": 19,
+      "errors": {}
+    },
+    "gained": 5,
+    "lost": 0,
+    "changed": 5,
+    "accuracy_pp": 25.0,
+    "p_exact": 0.0625
+  },
+  "persistent": {
+    "persistent_generator": 1,
+    "families": 1,
+    "ceiling": {
+      "count": 1,
+      "rate_pct": 1.25,
+      "interval95": [
+        0.0,
+        3.75
+      ],
+      "max_score_gain": 0.875
+    },
+    "binary": {
+      "tp": 0,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1
+    }
+  }
+}

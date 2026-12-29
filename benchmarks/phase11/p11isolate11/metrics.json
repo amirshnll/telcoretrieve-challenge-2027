@@ -1,0 +1,15 @@
+{
+  "count": 72,
+  "tokens": 6259,
+  "mean_tokens": 86.93055555555556,
+  "accuracy": null,
+  "overall": null,
+  "token_efficiency": 90.7217717428364,
+  "questions_sha256": "4cd6ebcd61e70225deb625e6ff58f30e9c12dbc4c93be5d6f9986aac0fd9531b",
+  "empty_answers": 0,
+  "seconds": 8.904781730998366,
+  "seed": 1234,
+  "builder": "11",
+  "retriever": "FixedBM25",
+  "engine": "LabelGemma"
+}

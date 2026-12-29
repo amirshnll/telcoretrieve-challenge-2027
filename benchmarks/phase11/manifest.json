@@ -1,0 +1,38 @@
+{
+  "blind": {
+    "families": 147,
+    "peak_family": 2,
+    "operators": {
+      "may": 80,
+      "shall": 90,
+      "should": 20,
+      "must": 10
+    },
+    "labels": {
+      "TRUE": 80,
+      "C": 10,
+      "FALSE": 80,
+      "A": 10,
+      "D": 10,
+      "B": 10
+    }
+  },
+  "practice": {
+    "families": 80,
+    "peak_family": 1,
+    "operators": {
+      "may": 30,
+      "must": 10,
+      "shall": 30,
+      "should": 10
+    },
+    "labels": {
+      "TRUE": 32,
+      "FALSE": 32,
+      "B": 4,
+      "C": 4,
+      "A": 4,
+      "D": 4
+    }
+  }
+}
