@@ -1,0 +1,24 @@
+{
+  "counts": {
+    "quantity": 40,
+    "definition": 70,
+    "double": 40,
+    "field": 50,
+    "actor": 40,
+    "choice": 20,
+    "force": 20,
+    "single": 20
+  },
+  "labels": {
+    "TRUE": 90,
+    "C": 30,
+    "A": 30,
+    "FALSE": 90,
+    "B": 30,
+    "D": 30
+  },
+  "families": 293,
+  "peak": 3,
+  "new_families": 0,
+  "size": 300
+}

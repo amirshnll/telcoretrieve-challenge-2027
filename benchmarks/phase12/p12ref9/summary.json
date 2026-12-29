@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "run": "p12ref9",
+  "sha256": {
+    "questions": "ac339880189bd7de9a19142220bbd3be888d155ee2c1c29a8b48271b97973b5b",
+    "answers": "7da2815d8fb0e3fd4adfed19226567369081815ab73bd46cdcbc5c342bf52976",
+    "provenance": "0375be0fe18d0e33da8f7b5144298ca081a85020142b8a3bd6341ba350f62c6e"
+  },
+  "groups": {
+    "all": {
+      "count": 300,
+      "scored": 300,
+      "correct": 223,
+      "errors": 77,
+      "accuracy_pct": 74.33333333333333,
+      "confusion": {
+        "TRUE": {
+          "TRUE": 39,
+          "FALSE": 51
+        },
+        "C": {
+          "D": 2,
+          "C": 27,
+          "B": 1
+        },
+        "A": {
+          "A": 30
+        },
+        "FALSE": {
+          "FALSE": 69,
+          "TRUE": 21
+        },
+        "B": {
+          "B": 29,
+          "A": 1
+        },
+        "D": {
+          "D": 29,
+          "C": 1
+        }
+      },
+      "error_count": {
+        "retrieval": 3,
+        "compression": 5,
+        "generator": 69,
+        "unknown": 0
+      },
+      "error_share_pct": {
+        "retrieval": 3.896103896103896,
+        "compression": 6.4935064935064934,
+        "generator": 89.6103896103896,
+        "unknown": 0.0
+      },
+      "mean_tokens": 112.24333333333334,
+      "total_tokens": 33673,
+      "token_efficiency_pct": 88.33524437685547,
+      "mean_search_s": 1.2459520211935644,
+      "mean_generation_s": 0.19916226144312532,
+      "source_hit_at_1_pct": 86.0,
+      "source_hit_at_5_pct": 95.33333333333333,
+      "support_hit_pct": 98.0,
+      "retained_pct": 94.33333333333333,
+      "prediction_counts": {
+        "TRUE": 60,
+        "D": 31,
+        "A": 31,
+        "FALSE": 120,
+        "B": 30,
+        "C": 28
+      }
+    },
+    "mc": {
+      "count": 120,
+      "scored": 120,
+      "correct": 115,
+      "errors": 5,
+      "accuracy_pct": 95.83333333333333,
+      "confusion": {
+        "C": {
+          "D": 2,
+          "C": 27,
+          "B": 1
+        },
+        "A": {
+          "A": 30
+        },
+        "B": {
+          "B": 29,
+          "A": 1
+        },
+        "D": {
+          "D": 29,
+          "C": 1
+        }
+      },
+      "error_count": {
+        "retrieval": 2,
+        "compression": 0,
+        "generator": 3,
+        "unknown": 0
+      },
+      "error_share_pct": {
+        "retrieval": 40.0,
+        "compression": 0.0,
+        "generator": 60.0,
+        "unknown": 0.0
+      },
+      "mean_tokens": 116.80833333333334,
+      "total_tokens": 14017,
+      "token_efficiency_pct": 87.9181499263039,
+      "mean_search_s": 1.154229564408585,
+      "mean_generation_s": 0.20174986820814714,
+      "source_hit_at_1_pct": 89.16666666666667,
+      "source_hit_at_5_pct": 95.0,
+      "support_hit_pct": 98.33333333333333,
+      "retained_pct": 95.83333333333333,
+      "prediction_counts": {
+        "D": 31,
+        "A": 31,
+        "B": 30,
+        "C": 28
+      }
+    },
+    "tf": {
+      "count": 180,
+      "scored": 180,
+      "correct": 108,
+      "errors": 72,
+      "accuracy_pct": 60.0,
+      "confusion": {
+        "TRUE": {
+          "TRUE": 39,
+          "FALSE": 51
+        },
+        "FALSE": {
+          "FALSE": 69,
+          "TRUE": 21
+        }
+      },
+      "error_count": {
+        "retrieval": 1,
+        "compression": 5,
+        "generator": 66,
+        "unknown": 0
+      },
+      "error_share_pct": {
+        "retrieval": 1.3888888888888888,
+        "compression": 6.944444444444445,
+        "generator": 91.66666666666667,
+        "unknown": 0.0
+      },
+      "mean_tokens": 109.2,
+      "total_tokens": 19656,
+      "token_efficiency_pct": 88.61551292743954,
+      "mean_search_s": 1.3071003257168843,
+      "mean_generation_s": 0.1974371902664441,
+      "source_hit_at_1_pct": 83.88888888888889,
+      "source_hit_at_5_pct": 95.55555555555556,
+      "support_hit_pct": 97.77777777777777,
+      "retained_pct": 93.33333333333333,
+      "prediction_counts": {
+        "TRUE": 60,
+        "FALSE": 120
+      }
+    }
+  }
+}

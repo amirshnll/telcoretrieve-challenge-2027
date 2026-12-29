@@ -1,0 +1,31 @@
+{
+  "size": 300,
+  "families": 293,
+  "unique_evidence": 300,
+  "prior_facts_checked": 1798,
+  "development_families": 322,
+  "exact_test_overlap": 0,
+  "labels": {
+    "TRUE": 90,
+    "C": 30,
+    "A": 30,
+    "FALSE": 90,
+    "B": 30,
+    "D": 30
+  },
+  "strata": {
+    "quantity": 40,
+    "definition": 70,
+    "double": 40,
+    "field": 50,
+    "actor": 40,
+    "choice": 20,
+    "force": 20,
+    "single": 20
+  },
+  "modal_stress": {
+    "n": 100,
+    "detected": 100,
+    "duplicate_false_alarms": 0
+  }
+}

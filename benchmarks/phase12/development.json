@@ -1,0 +1,191 @@
+{
+  "choice": "lean",
+  "enhanced": true,
+  "refinement": {
+    "p11multi": {
+      "old": {
+        "n": 32,
+        "correct": 25,
+        "tokens": 5817,
+        "accuracy": 78.125,
+        "efficiency": 82.38180331344459,
+        "score": 79.40204099403337,
+        "first": 25,
+        "five": 32,
+        "supported": 32,
+        "retained": 30,
+        "errors": {
+          "generator": 7
+        }
+      },
+      "new": {
+        "n": 32,
+        "correct": 28,
+        "tokens": 6242,
+        "accuracy": 87.5,
+        "efficiency": 81.3348483942348,
+        "score": 85.65045451827044,
+        "first": 25,
+        "five": 32,
+        "supported": 32,
+        "retained": 30,
+        "errors": {
+          "generator": 4
+        }
+      },
+      "gained": 4,
+      "lost": 1,
+      "changed": 5,
+      "accuracy_pp": 9.375,
+      "p_exact": 0.375
+    },
+    "p11set/practice": {
+      "old": {
+        "n": 80,
+        "correct": 72,
+        "tokens": 6805,
+        "accuracy": 90.0,
+        "efficiency": 90.90301450437805,
+        "score": 90.2709043513134,
+        "first": 63,
+        "five": 74,
+        "supported": 79,
+        "retained": 79,
+        "errors": {
+          "generator": 7,
+          "retrieval": 1
+        }
+      },
+      "new": {
+        "n": 80,
+        "correct": 72,
+        "tokens": 6805,
+        "accuracy": 90.0,
+        "efficiency": 90.90301450437805,
+        "score": 90.2709043513134,
+        "first": 63,
+        "five": 74,
+        "supported": 79,
+        "retained": 79,
+        "errors": {
+          "generator": 7,
+          "retrieval": 1
+        }
+      },
+      "gained": 0,
+      "lost": 0,
+      "changed": 0,
+      "accuracy_pp": 0.0,
+      "p_exact": 1.0
+    }
+  },
+  "general_reference": {
+    "correct": 70,
+    "tokens": 9668,
+    "score": 87.51564350826595,
+    "fp": 5
+  },
+  "general_candidates": {
+    "guard": {
+      "correct": 70,
+      "tokens": 9668,
+      "score": 87.51564350826595,
+      "fp": 5
+    },
+    "safe": {
+      "correct": 70,
+      "tokens": 9476,
+      "score": 87.58073467912644,
+      "fp": 5
+    },
+    "lean": {
+      "correct": 70,
+      "tokens": 9356,
+      "score": 87.62158074357515,
+      "fp": 5
+    }
+  },
+  "frontier": [
+    "lean"
+  ],
+  "shared_specialists": {
+    "p11set/practice": {
+      "old": {
+        "n": 80,
+        "correct": 51,
+        "tokens": 9177,
+        "accuracy": 63.75,
+        "efficiency": 88.10915169027042,
+        "score": 71.05774550708112,
+        "first": 63,
+        "five": 74,
+        "supported": 79,
+        "retained": 77,
+        "errors": {
+          "generator": 27,
+          "compression": 2
+        }
+      },
+      "new": {
+        "n": 80,
+        "correct": 72,
+        "tokens": 6805,
+        "accuracy": 90.0,
+        "efficiency": 90.90301450437805,
+        "score": 90.2709043513134,
+        "first": 63,
+        "five": 74,
+        "supported": 79,
+        "retained": 79,
+        "errors": {
+          "generator": 7,
+          "retrieval": 1
+        }
+      },
+      "gained": 25,
+      "lost": 4,
+      "changed": 29,
+      "accuracy_pp": 26.25,
+      "p_exact": 0.00010371580719947815
+    },
+    "p11multi": {
+      "old": {
+        "n": 32,
+        "correct": 23,
+        "tokens": 6236,
+        "accuracy": 71.875,
+        "efficiency": 81.34944371336285,
+        "score": 74.71733311400885,
+        "first": 25,
+        "five": 32,
+        "supported": 32,
+        "retained": 28,
+        "errors": {
+          "generator": 9
+        }
+      },
+      "new": {
+        "n": 32,
+        "correct": 25,
+        "tokens": 5817,
+        "accuracy": 78.125,
+        "efficiency": 82.38180331344459,
+        "score": 79.40204099403337,
+        "first": 25,
+        "five": 32,
+        "supported": 32,
+        "retained": 30,
+        "errors": {
+          "generator": 7
+        }
+      },
+      "gained": 4,
+      "lost": 2,
+      "changed": 6,
+      "accuracy_pp": 6.25,
+      "p_exact": 0.6875
+    }
+  },
+  "release": "Match or beat all three on primary accuracy and local score. Match or beat nine on general accuracy and false positives and on accuracy for prior nine, ten combined, eleven and rewrite panels.",
+  "inference": "Exact McNemar tests with Holm adjustment over three primary comparisons. Paired 95% percentile intervals over 20000 family bootstrap draws. Other comparisons descriptive."
+}

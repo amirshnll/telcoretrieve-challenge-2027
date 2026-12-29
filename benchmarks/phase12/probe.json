@@ -1,0 +1,35 @@
+{
+  "double_vs_eleven": {
+    "all": {
+      "n": 40,
+      "old": 31,
+      "new": 38,
+      "gained": 7,
+      "lost": 0,
+      "p_exact_unadjusted": 0.015625
+    },
+    "same_ranked": {
+      "n": 37,
+      "old": 28,
+      "new": 35,
+      "gained": 7,
+      "lost": 0,
+      "p_exact_unadjusted": 0.015625
+    },
+    "same_prompt_evidence": {
+      "n": 0
+    },
+    "same_verbatim_source": {
+      "n": 40,
+      "old": 31,
+      "new": 38,
+      "gained": 7,
+      "lost": 0,
+      "p_exact_unadjusted": 0.015625
+    },
+    "same_ranked_and_prompt_evidence": {
+      "n": 0
+    }
+  },
+  "all_correctness_changes_vs_eleven": 34
+}

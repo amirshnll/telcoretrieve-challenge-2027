@@ -710,3 +710,64 @@ export CUDA_VISIBLE_DEVICES=0
 python -m telco.isolate11 ../runs/p11denial
 sha256sum -c benchmarks/phase11/denial.sha256
 python -m telco.review11 ../runs/p11results; grep -q "فاز یازدهم" ../runs/p11results/dashboard.html; wc -l ../runs/p11results/changes.csv
+
+Phase twelve comparison
+
+From the application directory on OVH use the Python 3.11 environment, the unchanged corpus, model snapshots, Test.csv and the previous runs up to phase eleven. Use a fresh output namespace for phase twelve. Run this entire sequence as a background job. There is no network inference, training or upload step. The production policy and selection criteria were fixed at 318e8cf. Later reporting code is included in release.sha256.
+
+set -eo pipefail
+source ../.venv/bin/activate
+export HF_HUB_OFFLINE=1 ANONYMIZED_TELEMETRY=False TOKENIZERS_PARALLELISM=false
+export MPLBACKEND=Agg TRANSFORMERS_VERBOSITY=error PYTHONHASHSEED=1234
+sha256sum -c benchmarks/phase12/release.sha256
+ruff check tests telco
+mypy tests telco
+python -m pytest -q
+python -m telco.bank12 ../runs/p12blind
+sha256sum -c benchmarks/phase12/sealed.sha256
+python -m telco.audit12 ../runs
+(
+export CUDA_VISIBLE_DEVICES=1; python -m telco.balanced ../runs/p12blind/questions.csv ../runs/p12ref9
+export CUDA_VISIBLE_DEVICES=1; python -m telco.eleven ../runs/p12blind/questions.csv ../runs/p12ref11 neg
+) &
+first_run=$!
+(
+export CUDA_VISIBLE_DEVICES=0; python -m telco.tenth ../runs/p12blind/questions.csv ../runs/p12ref10 --budget 42
+) &
+second_run=$!
+export CUDA_VISIBLE_DEVICES=0; python -m telco.measure12 ../runs practice
+python -m telco.measure12 ../runs refine
+python -m telco.tradeoff12 ../runs
+sha256sum -c benchmarks/phase12/locked.sha256
+python -m telco.isolation12 ../runs parity
+export CUDA_VISIBLE_DEVICES=1
+python -m telco.measure12 ../runs transfer
+wait "$second_run"
+(
+export CUDA_VISIBLE_DEVICES=0
+python -m telco.measure12 ../runs primary
+) &
+third_run=$!
+wait "$first_run"
+for phase in 9 10 11
+do
+    python -m telco.review ../runs/p12blind ../runs/p12ref$phase
+done
+export CUDA_VISIBLE_DEVICES=1
+python -m telco.measure12 ../runs official
+python -m telco.audit ../data/Test.csv ../runs/p12public
+python -m telco.diagnose ../data/Test.csv ../runs/p12public --previous ../runs/p9public
+wait "$third_run"
+python -m telco.contrast12 ../runs multi old120 old80 prev9 prev11 probes rewrite primary official
+python -m telco.isolation12 ../runs probe
+python -m telco.warnings12 ../runs
+python -m telco.phase12 ../runs ../runs/p12results
+python -m telco.review12 ../runs/p12results
+sha256sum -c benchmarks/phase12/locked.sha256
+sha256sum -c benchmarks/phase12/sealed.sha256
+
+The synthetic primary set has 300 unique Rel-19 source chunks. It excludes previously catalogued facts, evidence, keys and development families. All 293 specification families were seen in earlier evaluations. This is a new question and evidence holdout, not a new-family or official test score. The synthetic distribution includes 200 general and 100 modal questions. Under the controlled wording both must and shall indicate requirements. No test answers are known. Test.csv is used only for local inference, format validation and overlap checks.
+
+Three compactness choices are compared on 80 general development tasks. The specialist enhancement is tested on 80 modal and 32 dual-source development tasks. Decision data are fixed before scoring the primary set. Each independent experiment uses exactly one label generation per question, with a unique prompt journal. Confidence uses the same forward pass over allowed labels. It is not a calibrated probability of correctness. Only aggregate outputs are tracked. The live comparison uses the original phase nine, ten and eleven retrieval paths plus phase twelve with phase nine retrieval and supplementary lookups. Historical checks use saved phase nine candidates and may append scoped search results. The dual-source panel is a development check. Descriptive error attribution uses the presence of canonical evidence. A conflict flag indicates a possible mismatch, not an adjudicated contradiction.
+
+Primary comparisons use paired exact McNemar tests with Holm correction across the three references. Intervals use 20000 paired specification-family bootstrap draws with seed 2027. The release guard uses point estimates. Subgroup tests are exploratory. Timing depends on background load, model initialization and scheduling. Phase twelve excludes initial generator loading in its timers. Telemetry peaks include both GPUs and concurrent work. The stored checksums verify code, selected configuration and inputs. Measurements can differ across devices.
