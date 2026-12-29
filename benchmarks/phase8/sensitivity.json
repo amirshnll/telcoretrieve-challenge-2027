@@ -1,0 +1,167 @@
+{
+  "primary": {
+    "summary": {
+      "old": {
+        "n": 200,
+        "correct": 177,
+        "tokens": 27513,
+        "accuracy": 88.5,
+        "efficiency": 86.07028398130755,
+        "score": 87.77108519439226,
+        "first": 189,
+        "five": 198,
+        "supported": 199,
+        "retained": 188,
+        "errors": {
+          "generator": 19,
+          "compression": 4
+        }
+      },
+      "new": {
+        "n": 200,
+        "correct": 192,
+        "tokens": 24586,
+        "accuracy": 96.0,
+        "efficiency": 87.36496973060754,
+        "score": 93.40949091918225,
+        "first": 188,
+        "five": 198,
+        "supported": 199,
+        "retained": 192,
+        "errors": {
+          "compression": 2,
+          "generator": 6
+        }
+      },
+      "gained": 20,
+      "lost": 5,
+      "changed": 25,
+      "accuracy_pp": 7.5,
+      "p_exact": 0.004077315330505371
+    },
+    "bootstrap_95": {
+      "accuracy_pp": [
+        2.5510204081632653,
+        12.626262626262626
+      ],
+      "score": [
+        2.189200688276634,
+        9.22590210728464
+      ],
+      "token_savings_pct": [
+        8.192339979101298,
+        13.158826774761424
+      ]
+    }
+  },
+  "valid_decimal": {
+    "summary": {
+      "old": {
+        "n": 199,
+        "correct": 176,
+        "tokens": 27380,
+        "accuracy": 88.44221105527639,
+        "efficiency": 86.06828474024321,
+        "score": 87.73003316076642,
+        "first": 188,
+        "five": 197,
+        "supported": 198,
+        "retained": 187,
+        "errors": {
+          "generator": 19,
+          "compression": 4
+        }
+      },
+      "new": {
+        "n": 199,
+        "correct": 191,
+        "tokens": 24453,
+        "accuracy": 95.97989949748744,
+        "efficiency": 87.3695139021606,
+        "score": 93.39678381888938,
+        "first": 187,
+        "five": 197,
+        "supported": 198,
+        "retained": 191,
+        "errors": {
+          "compression": 2,
+          "generator": 6
+        }
+      },
+      "gained": 20,
+      "lost": 5,
+      "changed": 25,
+      "accuracy_pp": 7.5376884422110555,
+      "p_exact": 0.004077315330505371
+    },
+    "bootstrap_95": {
+      "accuracy_pp": [
+        2.64515455304929,
+        12.626262626262626
+      ],
+      "score": [
+        2.3174909735610996,
+        9.22746905050627
+      ],
+      "token_savings_pct": [
+        8.256903730723334,
+        13.22776152164687
+      ]
+    }
+  },
+  "unflagged": {
+    "summary": {
+      "old": {
+        "n": 190,
+        "correct": 170,
+        "tokens": 26138,
+        "accuracy": 89.47368421052632,
+        "efficiency": 86.06998582376704,
+        "score": 88.45257469449854,
+        "first": 180,
+        "five": 188,
+        "supported": 189,
+        "retained": 178,
+        "errors": {
+          "generator": 16,
+          "compression": 4
+        }
+      },
+      "new": {
+        "n": 190,
+        "correct": 182,
+        "tokens": 23305,
+        "accuracy": 95.78947368421052,
+        "efficiency": 87.38941045967371,
+        "score": 93.26945471684947,
+        "first": 179,
+        "five": 188,
+        "supported": 189,
+        "retained": 183,
+        "errors": {
+          "compression": 2,
+          "generator": 6
+        }
+      },
+      "gained": 17,
+      "lost": 5,
+      "changed": 22,
+      "accuracy_pp": 6.315789473684211,
+      "p_exact": 0.01690053939819336
+    },
+    "bootstrap_95": {
+      "accuracy_pp": [
+        1.5625,
+        11.34020618556701
+      ],
+      "score": [
+        1.467774784155556,
+        8.341954744022322
+      ],
+      "token_savings_pct": [
+        8.252119652364435,
+        13.482147659210229
+      ]
+    }
+  }
+}

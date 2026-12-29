@@ -1,0 +1,29 @@
+Phase eight | Conditional evidence and unit normalization
+
+Recommendation
+Keep telco.conditional as the local candidate. Against guarded 150, the locked comparison required a higher blind score with no loss of blind accuracy and no reduction in either accuracy or score on the earlier 200 cases. The candidate passed. The two stress samples are exploratory and show regressions. None of these synthetic results estimates a verified leaderboard score.
+
+Design
+The inference snapshot is ab440a5. Changes after that point affect audit and reporting only. Both 200-question comparisons have one recorded Gemma call per question per independent experiment. Retrieval expands selected phrases with terminology and acronyms. Original text is passed to the reranker. The normal five candidates expand to eight on tables and expanded queries. Explicit procedural references retain the earlier path. Exact table titles, column names, definitions, matching units and entities contribute to evidence selection. Adjacent exceptions can be preserved when space allows. Equivalent units are computed from retrieved values using decimal arithmetic and are included in the 150-token evidence budget. Conditional prompting keeps original instructions for direct matches and emphasizes equivalence on conversions and weak lexical matches.
+
+Development decisions
+The 80 extra development questions were drawn from 80 development families. With older retrieval held fixed, the initial prompt and selection changes raised correct answers from 71 to 77. Live exploratory retrieval yielded 77 as well. Moving conversions after the question fell to 75. Supplying only the original reference lines yielded 72, including 15 of 20 table items. A row alone can omit the header. These controls are diagnostic and do not establish an accuracy ceiling. On the original 300 development questions the universally shorter prompt and new selection lost nine net correct answers. The conditional policy restored all 295 correct answers on frozen retrieval with 324 fewer tokens. It also kept 77 correct on replay of the exploratory 80-question run.
+
+Blind comparison
+A previously unused set of 189 specification families supplied 200 new questions. They use the same generator templates as the extra practice set, with exact citations and substantial textual overlap. Effect sizes may be larger than on natural questions. The earlier 200 cases had already been tested and are separate regressions.
+Correct answers rose from 177 to 192. Twenty improved and five regressed. The exact two-sided McNemar p value was 0.00408. The 95 percent family bootstrap interval for accuracy change was +2.55 to +12.63 percentage points. The local score went from 87.7711 to 93.4095. The corresponding change interval was +2.19 to +9.23. Prompt tokens went from 27513 to 24586. Top-five source hits stayed at 198. Top-one hits fell from 189 to 188. Exact support retained rose from 188 to 192. Fourteen of the fifteen net gains came from numeric cases. Errors still include six cases with the exact reference available to Gemma and two cases with the reference retrieved but omitted. This attribution uses literal matching and cannot establish causation.
+
+Data quality
+The primary result retains every row and label. Ten rows triggered warnings. In 056 a comma decimal was split into an invalid blank. Both versions matched the recorded label. Removing that item gave 176 versus 191 correct out of 199. Case 093 has the same obligation for two actors, neither of them the actor named in the false statement. Excluding all flagged items gave 170 versus 182 of 190. These are secondary checks. The added strict audit rejects decimal fragments for future benchmarks.
+
+Regression and stress
+On the earlier 200, correct answers rose from 197 to 198. Question 128 gained a missing metadata heading. Cases 002 and 046 remain unresolved. The current pipeline retrieved the correct reference for 002 and missed the specified block length for 046.
+Close wording dropped from 31 to 30 while reworded cases rose from 25 to 26 out of the same 32 facts. Reworded true or false went from 10 to 13 of 16, multiple choice from 15 to 13. Improvements include locating the AMR delay, converting bits to octets and retaining entity context. Regressions 012, 026 and 027 lost the relevant interval or table row in compression. Close 015 conflated frame and subframe durations and close 031 omitted a coding row. No subsequent settings were fitted to those errors.
+
+Fine-tuning decision
+Keep all three original model snapshots. The prompt and context controls produced gains on development data without training. Evidence for an additional benefit from tuning Gemma or the embedder is insufficient. Residual failures warrant additional independent examples of negation, multiple quantities and cross-referenced tables. Reranker training is prohibited. Do not train on released questions or derivatives.
+https://zindi.world/competitions/telcoretrieve-challenge-unlocking-telco-knowledge/discussions/36156
+
+Reconciliation
+All 1128 recorded prompts across 564 paired cases, including 100 unlabelled official rows, were reconstructed without another generator call. On the blind set, identical ordered retrieval with different prompts accounted for 17 gains and one loss. Joint retrieval and prompt changes accounted for three gains and four losses. These strata are descriptive. No direct improvement in retrieval accuracy on this sample was established.
+On the official input file the total fell from 17279 to 15171 tokens and 17 answers changed. There were 100 recorded calls, zero empty answers and a maximum evidence length of 147 tokens. These questions have no local labels. No upload took place.

@@ -254,3 +254,85 @@ python -m telco.validation "$r" "$r/p7report"
 The previous benchmark is the historical scoped search with grounded instructions. The candidate uses the exact public04 policy. The direct control removes the guarded budget while retaining ranking and instructions. The earlier guard-free and current guard runs use five retrieved sources. The validator checks the IDs, full retrieved texts and prompt shell in the paired compression comparisons. Other comparisons permit different retrieval. Each run has one call per ID. The old and new stress experiments each saw one GPU while other experiments ran concurrently. Timing comparisons are descriptive. All diagnostics are local and no Zindi upload is part of these commands.
 
 The stress recipe contains row numbers in the pinned Release 19 BM25 index, evidence selectors, two authored phrasings and their common answer keys. It tests 32 new families excluded from both existing sets and the original ten-question development check. Labels and evidence were checked against the selected passages. The metric for wording overlap is the Jaccard similarity between sets of case-folded words, excluding the trailing citation and the options. Treat the two variants as pairs, never as 64 independent facts.
+
+Phase eight comparison
+
+Use the OVH background environment from the initial setup with the same models, index, GPU precision, seed and tokenizer cache. The test scripts use Python 3.11. The commands below run from the app directory. Start with a fresh runs directory containing the previous bank04, guard150, public04, p7guard150, p7pairs, p7newclose and p7newrewrite artifacts as described above. The archive is immutable. Use separate directories for repetitions. The older scoped independent200 run is not the phase seven baseline. The new comparison uses guarded 150 and the locked dense weight 0.65 with boost 1 and five candidates as the previous policy.
+
+set -eo pipefail
+source ../.venv/bin/activate
+export HF_HUB_OFFLINE=1 ANONYMIZED_TELEMETRY=False TOKENIZERS_PARALLELISM=false
+export MPLBACKEND=Agg TRANSFORMERS_VERBOSITY=error PYTHONHASHSEED=1234
+ruff check tests telco
+mypy tests telco
+python -m pytest -q
+sha256sum -c benchmarks/phase8/locked.sha256
+r=../runs
+p=benchmarks/tuning/profile.json
+python -m telco.review "$r/bank04"
+python -m telco.blind "$r/p8bank3"
+sha256sum -c benchmarks/phase8/sealed.sha256
+d=$r/p8bank3/practice
+b=$r/p8bank3/blind
+export CUDA_VISIBLE_DEVICES=0
+python -m telco.runner --labels --profile "$p" --guarded-budget 150 --questions "$d/questions.csv" --output "$r/p8beforepractice"
+python -m telco.review "$d" "$r/p8beforepractice"
+python -m telco.runner --labels --profile "$p" --guarded-budget 150 --questions "$b/questions.csv" --output "$r/p8beforeblind"
+export CUDA_VISIBLE_DEVICES=1
+python -m telco.eighth "$d/questions.csv" "$r/p8trial"
+python -m telco.review "$d" "$r/p8trial"
+python -m telco.probe "$d" "$r/p8oracle"
+python -m telco.probe "$d" "$r/p8fixed" --previous "$r/p8beforepractice"
+python -m telco.probe "$r/bank04/dev" "$r/p8dev" --previous "$r/guard150"
+python -m telco.calibrated "$d" "$r/p8caltest" --replay "$r/p8trial"
+python -m telco.conditional "$r/bank04/dev" "$r/p8cdev" --replay "$r/guard150"
+export CUDA_VISIBLE_DEVICES=0
+python -m telco.conditional "$d" "$r/p8cprac" --replay "$r/p8trial"
+python -m telco.conditional "$b/questions.csv" "$r/p8blindrun"
+python -m telco.review "$b" "$r/p8beforeblind"
+python -m telco.review "$b" "$r/p8blindrun"
+export CUDA_VISIBLE_DEVICES=1
+for s in holdout rewrite close
+do
+    t=$r/p7pairs/$s
+    if [ "$s" = holdout ]; then t=$r/bank04/holdout; fi
+    python -m telco.conditional "$t/questions.csv" "$r/p8$s"
+    python -m telco.review "$t" "$r/p8$s"
+done
+export CUDA_VISIBLE_DEVICES=0
+python -m telco.conditional ../data/Test.csv "$r/p8public"
+python -m telco.audit ../data/Test.csv "$r/p8public"
+python -m telco.diagnose ../data/Test.csv "$r/p8public" --previous "$r/public04"
+python -m telco.ambiguity "$b" "$r/p8quality.json"
+python -m telco.assessment "$r" "$r/p8assessment"
+python -m telco.reconcile "$r" "$r/p8assessment/rebuilt.json"
+
+The last quality command reproduces the original warning set using the latest auditor. For a future benchmark add --strict to telco.ambiguity before inference. It will refuse the malformed decimal fragment found in this archived dataset. Never change a historical key or use the resulting sensitivity subsets for tuning. To reproduce the two secondary estimates from the output of the quality command, run the following in the same background shell.
+
+python - <<'PY'
+from pathlib import Path
+import json
+from dataclasses import asdict
+from telco.diagnose import Dataset
+from telco.validation import read,compare,intervals
+root=Path("../runs")
+ds=Dataset.load(root/"p8bank3/blind")
+a=read(ds,root/"p8beforeblind")
+b=read(ds,root/"p8blindrun")
+flags=json.loads((root/"p8quality.json").read_text())["ids"]
+report:dict[str,object]={}
+for key,excluded in (("primary",set()),("valid_decimal",{k for k,v in flags.items() if "decimal_fragment" in v}),("unflagged",set(flags))):
+    old=[r for r in a if "blind-"+r.key not in excluded]
+    new=[r for r in b if "blind-"+r.key not in excluded]
+    p=compare(old,new)
+    ci=intervals(old,new)
+    print(key,p.old.n,p.old.correct,p.new.correct,p.gained,p.lost,p.p_exact,ci,p.old.score,p.new.score,p.new.errors)
+    report[key]={"summary":asdict(p),"bootstrap_95":ci}
+for x,y in zip(a,b,strict=True):
+    if x.correct!=y.correct:print(x.key,x.topic,x.kind,x.outcome,y.outcome)
+(root/"p8sensitivity.json").write_text(json.dumps(report,indent=2)+"\n")
+PY
+
+The phase eight candidate uses telco.conditional. The previous baseline on the new blind set and the first development trial were run concurrently. Blind scoring started after the new predictions were complete. Per-job visibility was restricted to one GPU to run two independent jobs in parallel on the two Tesla V100S cards. The listed commands can also be run in sequence. Reported timings include model initialization and may reflect concurrent CPU, GPU and disk use. The models were unchanged. The public dataset is used only for offline inference and audit. No command uploads a submission.
+
+The lock identifies code and configuration at the decision point. Added reconciliation and ambiguity diagnostics are post-freeze tools. The experiment uses seed 82027 for sampling, 1234 for inference and 2027 for 20000 paired bootstrap resamples of specification families. The 300-question replay held the phase seven ranked text fixed. The 80-question conditional replay used the exploratory phase eight retrieval trace, not a live router run. The two 200-question comparisons use live retrieval for the candidate. The earlier 200-question baseline and stress baselines were verified from their previous traces. The report compares answer changes and reconstructs both pipelines' prompts from the recorded text without additional inference.

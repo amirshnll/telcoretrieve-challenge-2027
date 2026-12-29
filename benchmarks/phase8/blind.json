@@ -1,0 +1,23 @@
+{
+  "size": 200,
+  "families": 189,
+  "kinds": {
+    "actor": 50,
+    "quantity": 50,
+    "definition": 50,
+    "field": 50
+  },
+  "labels": {
+    "D": 25,
+    "A": 25,
+    "TRUE": 50,
+    "FALSE": 50,
+    "B": 25,
+    "C": 25
+  },
+  "sha256": {
+    "answers.csv": "36f0a3c2107926e68eed144bd3a9f09a2b1040b460bdd1637dfbbbe9f555214f",
+    "provenance.jsonl": "ba492189f25d90e8c90eded9527b364e83693e0c757cb7c7b5a501aedd549afe",
+    "questions.csv": "0deb3ae5b5972fd90744419d2e412149da0b4dc9f7130f6ff2c41c94805ced02"
+  }
+}

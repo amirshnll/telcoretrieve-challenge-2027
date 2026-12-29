@@ -1,0 +1,44 @@
+{
+  "count": 200,
+  "flagged": 10,
+  "warnings": {
+    "multiple_numbers": 4,
+    "context": 4,
+    "decimal_fragment": 1,
+    "missing": 1,
+    "competing": 1
+  },
+  "ids": {
+    "blind-003": [
+      "multiple_numbers"
+    ],
+    "blind-009": [
+      "context"
+    ],
+    "blind-028": [
+      "context"
+    ],
+    "blind-031": [
+      "multiple_numbers"
+    ],
+    "blind-056": [
+      "decimal_fragment",
+      "missing"
+    ],
+    "blind-093": [
+      "competing"
+    ],
+    "blind-108": [
+      "multiple_numbers"
+    ],
+    "blind-140": [
+      "multiple_numbers"
+    ],
+    "blind-141": [
+      "context"
+    ],
+    "blind-155": [
+      "context"
+    ]
+  }
+}

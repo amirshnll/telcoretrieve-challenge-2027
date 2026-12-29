@@ -1,0 +1,119 @@
+{
+  "blind": {
+    "count": 200,
+    "reference_labels": 200,
+    "max_evidence": [
+      148,
+      148
+    ],
+    "routes": {
+      "retrieval_only": 50,
+      "prompt_only": 59,
+      "unchanged": 36,
+      "retrieval_and_prompt": 55
+    },
+    "changed": {
+      "prompt_only": 18,
+      "retrieval_and_prompt": 7
+    },
+    "gained": {
+      "prompt_only": 17,
+      "retrieval_and_prompt": 3
+    },
+    "lost": {
+      "retrieval_and_prompt": 4,
+      "prompt_only": 1
+    }
+  },
+  "regression": {
+    "count": 200,
+    "reference_labels": 200,
+    "max_evidence": [
+      149,
+      149
+    ],
+    "routes": {
+      "unchanged": 139,
+      "retrieval_only": 44,
+      "retrieval_and_prompt": 11,
+      "prompt_only": 6
+    },
+    "changed": {
+      "retrieval_and_prompt": 1
+    },
+    "gained": {
+      "retrieval_and_prompt": 1
+    },
+    "lost": {}
+  },
+  "close": {
+    "count": 32,
+    "reference_labels": 32,
+    "max_evidence": [
+      118,
+      113
+    ],
+    "routes": {
+      "unchanged": 16,
+      "prompt_only": 6,
+      "retrieval_only": 4,
+      "retrieval_and_prompt": 6
+    },
+    "changed": {
+      "prompt_only": 1,
+      "retrieval_and_prompt": 2
+    },
+    "gained": {
+      "retrieval_and_prompt": 1
+    },
+    "lost": {
+      "prompt_only": 1,
+      "retrieval_and_prompt": 1
+    }
+  },
+  "rewrite": {
+    "count": 32,
+    "reference_labels": 32,
+    "max_evidence": [
+      149,
+      140
+    ],
+    "routes": {
+      "prompt_only": 4,
+      "unchanged": 13,
+      "retrieval_and_prompt": 14,
+      "retrieval_only": 1
+    },
+    "changed": {
+      "retrieval_and_prompt": 6,
+      "prompt_only": 1
+    },
+    "gained": {
+      "retrieval_and_prompt": 3,
+      "prompt_only": 1
+    },
+    "lost": {
+      "retrieval_and_prompt": 3
+    }
+  },
+  "official": {
+    "count": 100,
+    "reference_labels": 0,
+    "max_evidence": [
+      147,
+      147
+    ],
+    "routes": {
+      "prompt_only": 50,
+      "retrieval_and_prompt": 14,
+      "unchanged": 31,
+      "retrieval_only": 5
+    },
+    "changed": {
+      "prompt_only": 13,
+      "retrieval_and_prompt": 4
+    },
+    "gained": {},
+    "lost": {}
+  }
+}
