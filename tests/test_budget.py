@@ -112,3 +112,35 @@ def test_long_row_projects_whole_cells_with_column_labels() -> None:
     assert "Attribute: rateInfo" in result[0] and "Cardinality: 0..1" in result[0]
     assert "Detailed" not in result[0] and count_tokens(result[0]) <= 100
     assert len(result[0].splitlines()) == 2
+
+
+def test_guard_keeps_short_evidence_and_respects_the_cap() -> None:
+    from telco.budget import guarded
+
+    q = ask("A UE shall activate the timer after RRC release.")
+    hits = [hit("### 4.2 UE timer\nA UE shall activate the timer after RRC release.")]
+    args = arguments(["--output", "run", "--guarded-budget", "100"])
+    assert args.builder(q, hits, 4096) == direct_prompt(q, hits, 4096)
+    assert args.builder(q, hits, 4096) == guarded(100)(q, hits, 4096)
+    table = ask("What is the cardinality of rateInfo in Table 2.4-1?")
+    data = [hit("| Attribute | Cardinality |\n| rateInfo | 1 |\n| amtInfo | 0..1 |")]
+    p = guarded(100)(table, data, 4096)
+    assert "amtInfo" not in p.input_prompt and "rateInfo | 1" in p.input_prompt
+    body = "Other details. " * 180 + "The UE shall activate the timer after RRC release."
+    p = guarded(100)(q, [hit(body)], 4096)
+    assert count_tokens(p.input_prompt.split("Passages:\n")[1].split("\n\nQuestion: ")[0]) <= 100
+    with pytest.raises(SystemExit):
+        arguments(["--output", "run", "--context-budget", "100", "--guarded-budget", "100"])
+
+
+def test_list_intro_does_not_swallow_previous_sentences() -> None:
+    from telco.budget import guarded
+
+    q = ask("At which interval does the receiver perform time averaging in clause 4.2?")
+    text = (
+        "2. The receiver shall perform time averaging at 10 ms intervals. For the other modes:\n- use 20 ms.\n"
+        + "Other text. " * 200
+    )
+    p = guarded(100)(q, [hit(text)], 4096)
+    assert "perform time averaging at 10 ms intervals." in p.input_prompt
+    assert "other modes" not in p.input_prompt

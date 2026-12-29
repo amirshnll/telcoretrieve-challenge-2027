@@ -7,9 +7,9 @@ from open_telco_rag.challenge.tokens import count_tokens
 from open_telco_rag.types import SearchResult
 
 from telco.compression import terms
-from telco.focus import direct_evidence
+from telco.focus import direct_evidence, select_context
 from telco.ranking import Signals, measurements
-from telco.spans import Span, cells, normalized, parse
+from telco.spans import SENTENCE, Span, cells, normalized, parse
 from telco.tabular import TABLE
 
 
@@ -237,4 +237,38 @@ def compression(limit: int) -> Callable[[ChallengeQuestion, list[SearchResult], 
         return direct_evidence(q, chunks, cap)
 
     build.__name__ = f"context_{limit}"
+    return build
+
+
+def separate_leads(text: str) -> str:
+    return "\n".join(
+        "\n".join(SENTENCE.split(line))
+        if line.endswith(":") and not line.startswith(("#", "|"))
+        else line
+        for line in text.splitlines()
+    )
+
+
+def guarded(limit: int) -> Callable[[ChallengeQuestion, list[SearchResult], int], Prompt]:
+    budget = ContextBudget(limit)
+
+    def build(q: ChallengeQuestion, hits: list[SearchResult], cap: int) -> Prompt:
+        prior = select_context(q, hits)
+        base = "\n".join(prior)
+        lines = [normalized(s) for s in base.splitlines() if s.strip()]
+        relevant = terms(q.question)
+        if (
+            prior
+            and count_tokens(base) <= limit
+            and not TABLE.search(q.question)
+            and len(lines) == len(set(lines))
+            and all(len(relevant & terms(s)) >= 3 for s in prior)
+        ):
+            return direct_evidence(q, prior, cap)
+        prepared = [
+            SearchResult(separate_leads(h.text), h.distance, h.metadata, h.doc_id) for h in hits
+        ]
+        return direct_evidence(q, budget.choose(q, prepared), cap)
+
+    build.__name__ = f"guarded_{limit}"
     return build

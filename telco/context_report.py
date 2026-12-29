@@ -8,7 +8,7 @@ from matplotlib import pyplot as plt
 from open_telco_rag.challenge.tokens import count_tokens
 from open_telco_rag.types import SearchResult
 
-from telco.budget import compression
+from telco.budget import compression, guarded
 from telco.diagnose import Dataset
 from telco.focus import direct_prompt
 from telco.sweep import is_check
@@ -149,7 +149,14 @@ def read(data: Dataset, run: Path, control: Path, limit: int) -> list[Entry]:
     base = (control / "trace.jsonl").read_text().splitlines()
     refs = (data.source.parent / "provenance.jsonl").read_text().splitlines()
     cases = data.cases(run, None)
-    build = compression(limit) if limit else direct_prompt
+    name = json.loads((run / "metrics.json").read_text())["builder"]
+    if limit and name not in (f"context_{limit}", f"guarded_{limit}"):
+        raise ValueError("Unexpected compression mode")
+    build = (
+        (guarded(limit) if name.startswith("guarded_") else compression(limit))
+        if limit
+        else direct_prompt
+    )
     rows = []
     for q, case, current, previous, source in zip(
         data.questions, cases, trace, base, refs, strict=True

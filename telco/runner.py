@@ -19,6 +19,7 @@ from open_telco_rag.types import SearchResult
 
 from telco.adaptive import lean_prompt, precise_prompt
 from telco.budget import compression as budget_builder
+from telco.budget import guarded
 from telco.compression import compact_prompt, packed_prompt
 from telco.focus import direct_prompt, focused_prompt, grounded_prompt, trimmed_prompt
 from telco.generation import Gemma, Generator, LabelGemma, OneCall
@@ -219,12 +220,22 @@ def arguments(argv: list[str] | None = None) -> argparse.Namespace:
         metavar="TOKENS",
         help="Adaptively select at most TOKENS of evidence",
     )
+    compression.add_argument(
+        "--guarded-budget",
+        type=int,
+        metavar="TOKENS",
+        help="Preserve short evidence and compress longer passages",
+    )
     compression.add_argument("--policy", type=Path)
     retrieval = parser.add_mutually_exclusive_group()
     retrieval.add_argument("--scoped", action="store_true")
     retrieval.add_argument("--profile", type=Path)
     parser.add_argument("--pool", type=Path)
     args = parser.parse_args(argv)
+    if args.guarded_budget is not None:
+        if not 1 <= args.guarded_budget <= 4096:
+            parser.error("Evidence budget must be between 1 and 4096")
+        args.builder = guarded(args.guarded_budget)
     if args.context_budget is not None:
         if not 1 <= args.context_budget <= 4096:
             parser.error("Evidence budget must be between 1 and 4096")
