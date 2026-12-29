@@ -26,6 +26,15 @@ class Evidence:
     def contains(self, body: str) -> bool:
         return " ".join(self.text.split()) in " ".join(body.split())
 
+    def preserved(self, context: str) -> bool:
+        if self.contains(context):
+            return True
+        text = " ".join(self.text.split())
+        first, space, rest = text.partition(" ")
+        if first not in {"The", "An", "A"} or not space:
+            return False
+        return f" {first.lower()} {rest}" in " " + " ".join(context.split())
+
     def locate(
         self, question: str, prompt: str, ids: list[str], texts: list[str | None]
     ) -> tuple[int, int | None, bool | None]:
@@ -41,7 +50,7 @@ class Evidence:
         for marker in ("\n\nQuestion: ", "\n\n"):
             context, sep, _ = prompt.rpartition(marker + question)
             if sep:
-                return source, support, self.contains(context)
+                return source, support, self.preserved(context)
         return source, support, None
 
 

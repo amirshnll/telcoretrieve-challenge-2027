@@ -95,3 +95,15 @@ def test_paired_runs_are_joined_by_id_and_checked() -> None:
         paired([a], [replace(a, label="FALSE")])
     public = replace(a, label=None)
     assert paired([public], [public])["tf"]["gained"] is None
+
+
+def test_embedded_sentence_preserves_case_sensitive_values() -> None:
+    def retained(body: str) -> bool | None:
+        return KEY.locate("Why?", body + "\n\nQuestion: Why?", [KEY.doc], [GOLD])[2]
+
+    assert retained("If available, the UE shall wait 10 ms.")
+    assert not retained("If available, the UE shall wait 10 Ms.")
+    assert not retained("If available, the ue shall wait 10 ms.")
+    assert not retained("Breathe UE shall wait 10 ms.")
+    assert not retained("If available, the UE shall wait 11 ms.")
+    assert not KEY.contains("If available, the UE shall wait 10 ms.")
