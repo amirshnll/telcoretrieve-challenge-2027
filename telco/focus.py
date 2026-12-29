@@ -90,6 +90,14 @@ def focused_prompt(q: ChallengeQuestion, hits: list[SearchResult], cap: int) -> 
 
 
 def grounded_prompt(q: ChallengeQuestion, hits: list[SearchResult], cap: int) -> Prompt:
+    return verified(q, hits, cap, "You answer 3GPP questions using only the supplied evidence.\n\n")
+
+
+def trimmed_prompt(q: ChallengeQuestion, hits: list[SearchResult], cap: int) -> Prompt:
+    return verified(q, hits, cap, "")
+
+
+def verified(q: ChallengeQuestion, hits: list[SearchResult], cap: int, preamble: str) -> Prompt:
     spans = select_context(q, hits)
     if q.options:
         options = "\n".join(f"{letter}. {text}" for letter, text in q.options.items())
@@ -98,7 +106,7 @@ def grounded_prompt(q: ChallengeQuestion, hits: list[SearchResult], cap: int) ->
         task = "Verify the entire statement. If the entity, action, condition or value differs from the passage, answer FALSE. Otherwise answer TRUE."
     while spans:
         evidence = "\n".join(spans)
-        text = f"You answer 3GPP questions using only the supplied evidence.\n\nPassages:\n{evidence}\n\nQuestion: {q.question}\n\n{task}"
+        text = f"{preamble}Passages:\n{evidence}\n\nQuestion: {q.question}\n\n{task}"
         tokens = count_tokens(text)
         if tokens <= min(cap, 4096):
             return Prompt([{"role": "user", "content": text}], text, tokens, len(spans))

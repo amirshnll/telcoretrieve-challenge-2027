@@ -9,7 +9,7 @@ from open_telco_rag.challenge.questions import ChallengeQuestion
 from open_telco_rag.types import SearchResult
 
 from telco.adaptive import lean_prompt, precise_prompt
-from telco.focus import grounded_prompt
+from telco.focus import grounded_prompt, trimmed_prompt
 from telco.sweep import is_check
 
 Builder = Callable[[ChallengeQuestion, list[SearchResult], int], Prompt]
@@ -17,6 +17,7 @@ BUILDERS: dict[str, Builder] = {
     "grounded": grounded_prompt,
     "precise": precise_prompt,
     "lean": lean_prompt,
+    "trimmed": trimmed_prompt,
 }
 FORMATS = ("mc", "tf")
 
@@ -107,9 +108,11 @@ if __name__ == "__main__":
     parser.add_argument("data", type=Path)
     parser.add_argument("out", type=Path)
     for name in BUILDERS:
-        parser.add_argument("--" + name, type=Path, required=True)
+        parser.add_argument("--" + name, type=Path, required=name != "trimmed")
     args = parser.parse_args()
-    choice, summary = decide({n: read(args.data, getattr(args, n)) for n in BUILDERS})
+    choice, summary = decide(
+        {n: read(args.data, getattr(args, n)) for n in BUILDERS if getattr(args, n)}
+    )
     args.out.mkdir()
     (args.out / "policy.json").write_text(json.dumps(choice, indent=2) + "\n")
     (args.out / "prompts.json").write_text(json.dumps(summary, default=asdict, indent=2) + "\n")

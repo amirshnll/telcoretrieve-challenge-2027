@@ -46,3 +46,20 @@ def test_dispatch_by_format_only(tmp_path: Path) -> None:
         assert build(q, hits, 512) == expected(q, hits, 512)
     with pytest.raises(ValueError):
         policy({"tf": "bad", "mc": "lean"})
+
+
+def test_trim_preserves_questions_options_and_verification() -> None:
+    from open_telco_rag.challenge.tokens import count_tokens
+
+    from telco.focus import trimmed_prompt
+
+    hits = [SearchResult("A requires B.", 0, {}, "Rel-19/file")]
+    assert arguments(["--output", "run", "--trimmed"]).builder is trimmed_prompt
+    for options in ({"A": "B", "B": "C"}, {}):
+        q = ChallengeQuestion("q", "A requires B.", options)
+        original = grounded_prompt(q, hits, 512)
+        short = trimmed_prompt(q, hits, 512)
+        assert original.input_prompt.endswith(short.input_prompt)
+        assert short.n_tokens == count_tokens(short.input_prompt) < original.n_tokens
+        assert short.input_prompt.startswith("Passages:")
+        assert policy({"mc": "trimmed", "tf": "trimmed"})(q, hits, 512) == short
