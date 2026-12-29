@@ -1,0 +1,67 @@
+{
+  "choice": "short",
+  "candidates": {
+    "9": {
+      "n": 100,
+      "correct": 94,
+      "tokens": 10420,
+      "accuracy": 94.0,
+      "efficiency": 89.07985747222804,
+      "score": 92.52395724166841,
+      "first": 86,
+      "five": 95,
+      "supported": 98,
+      "retained": 94,
+      "errors": {
+        "generator": 5,
+        "compression": 1
+      }
+    },
+    "matched": {
+      "n": 100,
+      "correct": 93,
+      "tokens": 9531,
+      "accuracy": 93.0,
+      "efficiency": 89.91759317049433,
+      "score": 92.0752779511483,
+      "first": 86,
+      "five": 95,
+      "supported": 98,
+      "retained": 98,
+      "errors": {
+        "generator": 7
+      }
+    },
+    "short": {
+      "n": 100,
+      "correct": 93,
+      "tokens": 9442,
+      "accuracy": 93.0,
+      "efficiency": 90.00232947205693,
+      "score": 92.10069884161707,
+      "first": 86,
+      "five": 95,
+      "supported": 99,
+      "retained": 99,
+      "errors": {
+        "generator": 7
+      }
+    },
+    "focused": {
+      "n": 100,
+      "correct": 92,
+      "tokens": 9940,
+      "accuracy": 92.0,
+      "efficiency": 89.53022961870656,
+      "score": 91.25906888561195,
+      "first": 86,
+      "five": 95,
+      "supported": 99,
+      "retained": 99,
+      "errors": {
+        "generator": 8
+      }
+    }
+  },
+  "criterion": "development correct then local score, matched is the no-expansion short control"
+}

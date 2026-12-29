@@ -1,0 +1,27 @@
+{
+  "n": 320,
+  "choices": {
+    "0": 200,
+    "4": 120
+  },
+  "intent": {
+    "normative": 98,
+    "numeric": 38,
+    "table": 86,
+    "definition": 52,
+    "entity": 12,
+    "general": 23,
+    "sequence": 8,
+    "condition": 3
+  },
+  "mean_stem_tokens": 37.121875,
+  "median_stem_tokens": 32.0,
+  "suffix": 320,
+  "legacy_suffix_retained": 0,
+  "quoted": 301,
+  "numbered_table": 71,
+  "gap": 148,
+  "unicode_changed": 0,
+  "specs": 313,
+  "mc": 120
+}

@@ -1,0 +1,14 @@
+{
+  "count": 320,
+  "tokens": 32969,
+  "mean_tokens": 103.028125,
+  "accuracy": null,
+  "overall": null,
+  "token_efficiency": 89.1893930202742,
+  "questions_sha256": "04a68842e2f3ec4cdd6d8af35f4fce186d29214264a295e3cf41e50113bcf0c5",
+  "empty_answers": 0,
+  "seconds": 44.47440936299972,
+  "seed": 1234,
+  "engine": "Meter",
+  "retriever": "Phase thirteen replay"
+}

@@ -1,0 +1,29 @@
+{
+  "n": 100,
+  "choices": {
+    "4": 25,
+    "5": 15,
+    "3": 10,
+    "0": 50
+  },
+  "intent": {
+    "entity": 18,
+    "table": 15,
+    "numeric": 19,
+    "normative": 14,
+    "sequence": 7,
+    "definition": 7,
+    "general": 17,
+    "condition": 3
+  },
+  "mean_stem_tokens": 24.93,
+  "median_stem_tokens": 23.5,
+  "suffix": 100,
+  "legacy_suffix_retained": 100,
+  "quoted": 15,
+  "numbered_table": 2,
+  "gap": 0,
+  "unicode_changed": 37,
+  "specs": 74,
+  "mc": 50
+}

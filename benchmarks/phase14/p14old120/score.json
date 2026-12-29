@@ -1,0 +1,22 @@
+{
+  "count": 120,
+  "tokens": 12442,
+  "mean_tokens": 103.68333333333334,
+  "accuracy": 87.5,
+  "overall": 87.98843518987783,
+  "token_efficiency": 89.1281172995928,
+  "questions_sha256": "6174c1c72b3c62861b7c53ac049b20d2c4c4f1f85d62432a698878fd7397867a",
+  "calls": 120,
+  "rows": 120,
+  "submission_sha256": "86f20e0118806fe14ce2b896bf8434a300d8bfc2a7d90c135991dc23a4edba1a",
+  "hit_at_1": 0.95,
+  "hit_at_5": 1.0,
+  "top": 114,
+  "five": 120,
+  "definition_count": 120,
+  "definition_correct": 105,
+  "mc_count": 60,
+  "mc_correct": 59,
+  "tf_count": 60,
+  "tf_correct": 46
+}

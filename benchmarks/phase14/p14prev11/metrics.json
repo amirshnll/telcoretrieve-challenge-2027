@@ -1,0 +1,19 @@
+{
+  "count": 200,
+  "tokens": 17738,
+  "mean_tokens": 88.69,
+  "accuracy": null,
+  "overall": null,
+  "token_efficiency": 90.55172634202985,
+  "questions_sha256": "6b726283cdf864b62f2a3d702ca4a378303b5027b1f72d32f32df864a1cb958b",
+  "empty_answers": 0,
+  "seconds": 25.090755164004804,
+  "seed": 1234,
+  "engine": "Meter",
+  "retriever": "Search",
+  "source_run": "p11blind11",
+  "mode": "short",
+  "generation_s": 24.57432551804959,
+  "retrieval_s": 0.3107713230565423,
+  "max_tokens": 146
+}

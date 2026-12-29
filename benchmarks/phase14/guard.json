@@ -1,0 +1,331 @@
+{
+  "dev": {
+    "diagnostic": {
+      "audit": {
+        "calls": 100,
+        "rows": 100,
+        "tokens": 9531,
+        "submission_sha256": "35957df4ccc89ea6c433bf82736045d522cc58f01fced6b81cd71180d30ac79b"
+      },
+      "metrics": {
+        "count": 100,
+        "tokens": 9531,
+        "mean_tokens": 95.31,
+        "accuracy": null,
+        "overall": null,
+        "token_efficiency": 89.91759317049433,
+        "questions_sha256": "c1f648d27f5fc1c23d04fcb690e014e702bdefcf3fa9fb0c8cecae33270add22",
+        "empty_answers": 0,
+        "seconds": 20.81677151400072,
+        "source_run": "p14dev9",
+        "retriever": "Replay",
+        "engine": "LabelGemma",
+        "builder": "__main__",
+        "rotation": 0,
+        "placement": 0,
+        "seed": 1234
+      },
+      "peaks": {
+        "cpu_pct": 45.5,
+        "ram_gib": 23.072982788085938,
+        "disk_gib": 37.757102966308594,
+        "gpu0_c": 54.0,
+        "gpu0_mib": 29576.0,
+        "gpu0_pct": 97.0,
+        "gpu1_c": 53.0,
+        "gpu1_mib": 29606.0,
+        "gpu1_pct": 90.0
+      },
+      "peak_context": 84
+    },
+    "vs9": {
+      "old": {
+        "n": 100,
+        "correct": 94,
+        "tokens": 10420,
+        "accuracy": 94.0,
+        "efficiency": 89.07985747222804,
+        "score": 92.52395724166841,
+        "first": 86,
+        "five": 95,
+        "supported": 98,
+        "retained": 94,
+        "errors": {
+          "generator": 5,
+          "compression": 1
+        }
+      },
+      "new": {
+        "n": 100,
+        "correct": 93,
+        "tokens": 9531,
+        "accuracy": 93.0,
+        "efficiency": 89.91759317049433,
+        "score": 92.0752779511483,
+        "first": 86,
+        "five": 95,
+        "supported": 98,
+        "retained": 98,
+        "errors": {
+          "generator": 7
+        }
+      },
+      "gained": 2,
+      "lost": 3,
+      "changed": 5,
+      "accuracy_pp": -1.0,
+      "p_exact": 1.0
+    },
+    "routes": {
+      "natural": 99,
+      "balanced": 1
+    }
+  },
+  "prev9": {
+    "diagnostic": {
+      "audit": {
+        "calls": 200,
+        "rows": 200,
+        "tokens": 20750,
+        "submission_sha256": "4902b9386e6217dec714aee9c2c463095fb8df427ec4194b8995549d290857d0"
+      },
+      "metrics": {
+        "count": 200,
+        "tokens": 20750,
+        "mean_tokens": 103.75,
+        "accuracy": null,
+        "overall": null,
+        "token_efficiency": 89.1218872870249,
+        "questions_sha256": "34a0549e84d48071a606f4cc7e022eb8603a04c74db5ad3d2969fa11a20d71c0",
+        "empty_answers": 0,
+        "seconds": 37.73420518400235,
+        "source_run": "p9natural9",
+        "retriever": "Replay",
+        "engine": "LabelGemma",
+        "builder": "__main__",
+        "rotation": 0,
+        "placement": 0,
+        "seed": 1234
+      },
+      "peaks": {
+        "cpu_pct": 47.6,
+        "ram_gib": 24.121501922607422,
+        "disk_gib": 37.784698486328125,
+        "gpu0_c": 53.0,
+        "gpu0_mib": 29576.0,
+        "gpu0_pct": 86.0,
+        "gpu1_c": 53.0,
+        "gpu1_mib": 29608.0,
+        "gpu1_pct": 96.0
+      },
+      "peak_context": 80
+    },
+    "vs9": {
+      "old": {
+        "n": 200,
+        "correct": 186,
+        "tokens": 22202,
+        "accuracy": 93.0,
+        "efficiency": 88.44861135680169,
+        "score": 91.63458340704051,
+        "first": 196,
+        "five": 200,
+        "supported": 200,
+        "retained": 197,
+        "errors": {
+          "generator": 14
+        }
+      },
+      "new": {
+        "n": 200,
+        "correct": 188,
+        "tokens": 20750,
+        "accuracy": 94.0,
+        "efficiency": 89.1218872870249,
+        "score": 92.53656618610746,
+        "first": 196,
+        "five": 200,
+        "supported": 200,
+        "retained": 198,
+        "errors": {
+          "generator": 12
+        }
+      },
+      "gained": 4,
+      "lost": 2,
+      "changed": 6,
+      "accuracy_pp": 1.0,
+      "p_exact": 0.6875
+    },
+    "routes": {
+      "natural": 78,
+      "balanced": 112,
+      "concise": 10
+    }
+  },
+  "old120": {
+    "diagnostic": {
+      "audit": {
+        "calls": 120,
+        "rows": 120,
+        "tokens": 12719,
+        "submission_sha256": "684c4eecea809da1a281aad5f9ddc25aafb4830020982e5ebe9c2f3fb02e04ad"
+      },
+      "metrics": {
+        "count": 120,
+        "tokens": 12719,
+        "mean_tokens": 105.99166666666666,
+        "accuracy": null,
+        "overall": null,
+        "token_efficiency": 88.91290893400395,
+        "questions_sha256": "6174c1c72b3c62861b7c53ac049b20d2c4c4f1f85d62432a698878fd7397867a",
+        "empty_answers": 0,
+        "seconds": 24.23195264199603,
+        "source_run": "p10oldblind",
+        "retriever": "Replay",
+        "engine": "LabelGemma",
+        "builder": "__main__",
+        "rotation": 0,
+        "placement": 0,
+        "seed": 1234
+      },
+      "peaks": {
+        "cpu_pct": 44.2,
+        "ram_gib": 22.47726058959961,
+        "disk_gib": 37.76476287841797,
+        "gpu0_c": 48.0,
+        "gpu0_mib": 15980.0,
+        "gpu0_pct": 47.0,
+        "gpu1_c": 53.0,
+        "gpu1_mib": 29610.0,
+        "gpu1_pct": 89.0
+      },
+      "peak_context": 91
+    },
+    "vs9": {
+      "old": {
+        "n": 120,
+        "correct": 105,
+        "tokens": 12719,
+        "accuracy": 87.5,
+        "efficiency": 88.91290893400395,
+        "score": 87.92387268020119,
+        "first": 114,
+        "five": 120,
+        "supported": 120,
+        "retained": 109,
+        "errors": {
+          "generator": 14,
+          "compression": 1
+        }
+      },
+      "new": {
+        "n": 120,
+        "correct": 105,
+        "tokens": 12719,
+        "accuracy": 87.5,
+        "efficiency": 88.91290893400395,
+        "score": 87.92387268020119,
+        "first": 114,
+        "five": 120,
+        "supported": 120,
+        "retained": 109,
+        "errors": {
+          "generator": 14,
+          "compression": 1
+        }
+      },
+      "gained": 0,
+      "lost": 0,
+      "changed": 0,
+      "accuracy_pp": 0.0,
+      "p_exact": 1.0
+    },
+    "routes": {
+      "balanced": 120
+    }
+  },
+  "old80": {
+    "diagnostic": {
+      "audit": {
+        "calls": 80,
+        "rows": 80,
+        "tokens": 8869,
+        "submission_sha256": "887f0add9c86ee8fcd84fad528ec774a1b64cb0a8bd68880920bcfb5c01f614f"
+      },
+      "metrics": {
+        "count": 80,
+        "tokens": 8869,
+        "mean_tokens": 110.8625,
+        "accuracy": null,
+        "overall": null,
+        "token_efficiency": 88.46218891880993,
+        "questions_sha256": "dfc8810f2aead63dab71358f26452d698a708abb938e580bfb3d95114ba35c66",
+        "empty_answers": 0,
+        "seconds": 18.587159709000844,
+        "source_run": "p10oldreserve",
+        "retriever": "Replay",
+        "engine": "LabelGemma",
+        "builder": "__main__",
+        "rotation": 0,
+        "placement": 0,
+        "seed": 1234
+      },
+      "peaks": {
+        "cpu_pct": 43.6,
+        "ram_gib": 23.15155029296875,
+        "disk_gib": 37.76472854614258,
+        "gpu0_c": 47.0,
+        "gpu0_mib": 15980.0,
+        "gpu0_pct": 28.0,
+        "gpu1_c": 51.0,
+        "gpu1_mib": 29610.0,
+        "gpu1_pct": 98.0
+      },
+      "peak_context": 145
+    },
+    "vs9": {
+      "old": {
+        "n": 80,
+        "correct": 69,
+        "tokens": 9065,
+        "accuracy": 86.25,
+        "efficiency": 88.23720236164277,
+        "score": 86.84616070849282,
+        "first": 70,
+        "five": 78,
+        "supported": 79,
+        "retained": 75,
+        "errors": {
+          "generator": 8,
+          "compression": 3
+        }
+      },
+      "new": {
+        "n": 80,
+        "correct": 69,
+        "tokens": 8869,
+        "accuracy": 86.25,
+        "efficiency": 88.46218891880993,
+        "score": 86.91365667564297,
+        "first": 70,
+        "five": 78,
+        "supported": 79,
+        "retained": 75,
+        "errors": {
+          "generator": 8,
+          "compression": 3
+        }
+      },
+      "gained": 0,
+      "lost": 0,
+      "changed": 0,
+      "accuracy_pp": 0.0,
+      "p_exact": 1.0
+    },
+    "routes": {
+      "natural": 9,
+      "balanced": 71
+    }
+  }
+}

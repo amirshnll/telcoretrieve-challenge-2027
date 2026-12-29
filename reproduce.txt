@@ -843,3 +843,71 @@ All five primary runs use live retrieval. Historical phase thirteen checks use t
 The historical diagnostic compares phase twelve with phase thirteen on identical documents, a plain instruction with the old context, and the known source excerpt with that same plain instruction. Oracle evidence is restricted to that synthetic diagnostic. A supplemental control uses full source rows plus their headers and captions. This is separate from all scored live tests. The experiment does not compare any fine-tuned weights. No model parameters changed and there is no upload step.
 
 Primary inference uses paired exact McNemar tests with Holm correction across four comparisons. Intervals use 20000 paired bootstrap draws clustered by first-source specification family with seed 2027. The release guard uses point estimates. Subgroup and historical comparisons are descriptive. Phase twelve and thirteen timers exclude initial generator loading. Durations overlap and telemetry includes concurrent jobs. No accuracy or leaderboard score can be computed for Test.csv without its labels.
+
+Phase fourteen comparison
+
+Use the OVH layout, pinned dependencies and archived phase nine through thirteen runs above. Execute in the background from the application directory with fresh phase fourteen output paths. The original model and inference code through commit 648ab23 were frozen before scoring the new comparison. Later analysis and the retrospective quoted claim guard do not change the primary model. The same calls are shown below with a simpler schedule. Budget extra time when running sequentially. The locked manifest refers only to the selection time subset of the release.
+
+set -eo pipefail
+source ../.venv/bin/activate
+export HF_HUB_OFFLINE=1 ANONYMIZED_TELEMETRY=False TOKENIZERS_PARALLELISM=false
+export MPLBACKEND=Agg TRANSFORMERS_VERBOSITY=error PYTHONHASHSEED=1234
+sha256sum -c benchmarks/phase13/release.sha256
+sha256sum -c benchmarks/phase14/release.sha256
+ruff check tests telco
+mypy tests telco
+python -m pytest -q
+python -m telco.language14 ../data/Test.csv ../runs/p14profile.json
+python -m telco.language14 ../runs/p13blind/questions.csv ../runs/p14prior.json
+python -u -m telco.bank14
+sha256sum -c benchmarks/phase14/sealed.sha256
+python -m telco.integrity14
+(
+export CUDA_VISIBLE_DEVICES=0; python -m telco.balanced ../runs/p14blind/questions.csv ../runs/p14ref9
+export CUDA_VISIBLE_DEVICES=0; python -m telco.tenth ../runs/p14blind/questions.csv ../runs/p14ref10 --budget 42
+) &
+left=$!
+(
+export CUDA_VISIBLE_DEVICES=1; python -m telco.balanced ../runs/p14dev/questions.csv ../runs/p14dev9; python -m telco.eleven ../runs/p14blind/questions.csv ../runs/p14ref11 neg
+) &
+right=$!
+wait "$right"
+wait "$left"
+export CUDA_VISIBLE_DEVICES=0
+python -m telco.runner14 dev
+sha256sum -c benchmarks/phase14/locked.sha256
+(
+export CUDA_VISIBLE_DEVICES=0
+python -m telco.runner14 thirteen
+python -m telco.runner14 ablation
+python -m telco.oracle14
+python -m telco.runner14 control
+python -m telco.runner14 rewrite
+) &
+controls=$!
+(
+export CUDA_VISIBLE_DEVICES=1
+python -m telco.runner14 twelve
+python -m telco.runner14 history
+python -m telco.runner14 primary
+python -m telco.runner14 official
+python -m telco.diagnose ../data/Test.csv ../runs/p14public --previous ../runs/p13public
+python -m telco.guard14
+) &
+candidate=$!
+for phase in 9 10 11
+do
+    python -m telco.review ../runs/p14blind ../runs/p14ref$phase
+done
+wait "$controls"
+wait "$candidate"
+python -m telco.verify14 prev9 old120 old80 prev11 prev12 prev13
+python -m telco.verify14 primary official
+python -m telco.audit ../data/Test.csv ../runs/p14public
+python -m telco.phase14
+python -m telco.review14
+sha256sum -c benchmarks/phase14/locked.sha256
+sha256sum -c benchmarks/phase14/sealed.sha256
+sha256sum -c benchmarks/phase14/release.sha256
+
+Phase fourteen writes local artifacts only. The oracle is a diagnostic on synthetic evidence and cannot be used for challenge predictions. Historical and paired comparisons use cached retrieval with freshly evaluated prompts. Wall times include concurrent activity and differ between runs. Calibration and oracle reports are for analysis only. Keep full question sets, labels, inference journals, traces and predictions outside Git.

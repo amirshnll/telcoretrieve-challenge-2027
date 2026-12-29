@@ -1,0 +1,18 @@
+{
+  "facts": 300,
+  "labels": 500,
+  "old_facts": 2458,
+  "family_overlap": 0,
+  "unique_test_families": 200,
+  "ambiguous_indices": [],
+  "official_exact_overlap": 0,
+  "max_token_jaccard_official": 0.3684210526315789,
+  "mean_token_jaccard_official": 0.1834079134724336,
+  "mean_rewrite_jaccard": 0.690652341264641,
+  "choice_counts": {
+    "0": 100,
+    "3": 20,
+    "4": 50,
+    "5": 30
+  }
+}

@@ -1,0 +1,46 @@
+Phase fourteen on OVH
+
+Decision
+Keep phase thirteen as the conservative reference. The frozen short variant is a lower token candidate. No submission was sent. No model parameters changed and no AMD measurements were attempted. The decision considers historical losses, paired stability and uncertainty, not the public input predictions.
+
+1. Input audit
+The 100 official questions had 50 binary cases and 10, 25 and 15 questions with three, four and five choices. All 100 included a release suffix. None had explicit gaps. Only 15 stems contained double quotes after normalization. The inspection used no answers.
+
+2. Inactive specialists
+The legacy parser kept the release suffix in all 100 stems. Phase thirteen sent all questions through its phase eleven fallback. Many prior paths required placeholders, multiple quoted values or paired references. New routing distinguished 92 open cases, 7 retained defaults and one explicit table match. The intent tag alone does not imply a different prompt. Only 18 official prompts and four answers changed relative to phase thirteen.
+
+3. Natural routing
+Normalize versioned citations and Unicode for evidence lookup while retaining the original question and choices in the journal. Keep the existing dense, BM25 and reranking backbone. Inspect definition, table, entity, unit, condition, sequence, normative and general cues. Require unambiguous evidence for direct extraction. Keep the existing specialized logic for modal and paired tasks.
+
+4. New evaluation
+100 development facts and 200 evaluation facts came from separate standard families. The evaluation covers 200 families and matches the official distribution of option counts. The program verified document evidence for all 300 facts and checked the 500 answer keys including the rewrites. There was no exact normalized official stem overlap. Previously used facts, keys and chunks were excluded. Previous historical evaluations can share specifications with this panel. The sample is synthetic and has no independent human adjudication.
+
+5. Naturalness
+No explicit gaps were used. Mean stem length was 25.05 tokens versus 24.93 on the official set. Short questions can still reuse wording from the source. Of 200 synthetic questions 42 mention numbered tables versus 2 of 100 official questions. Distractor plausibility, wording diversity and the distribution of complex reasoning do not fully match real questions. The 200 rewrites do not increase the effective sample size.
+
+6. Retrieval
+A scoped expansion adds at most three distinct passages using telecom synonyms and abbreviations. Against identical initial evidence, expansion changed zero predictions and cost 29 tokens in total. Evidence support reached 199 of 200, compared with 198 for phase thirteen. The retrieval change alone has no demonstrated accuracy advantage.
+
+7. Measurement reasoning
+Check unit dimensions and decimal round trips before showing a converted value. Exclude compound units and conflicting matches. Four of seven historical conversion errors were repaired, but accuracy on the new conversion stratum fell from 20 to 19 out of 22. Do not assume a general improvement.
+
+8. Definitions
+Require an unambiguous glossary description. One of seven historical definition errors was corrected. New definition accuracy was unchanged at 41 of 48.
+
+9. Earlier errors
+On the earlier 320 cases the candidate corrected 5 of 26 failures but introduced 15. Seventeen original failures remained wrong under both a neutral prompt with identical context and the candidate. Missing literal reference evidence is only a diagnostic proxy for retrieval or compression failure. The neutral control, direct source control and other configurations were separate offline experiments. None was used for voting or a second call during inference.
+
+10. Historical recovery
+The frozen variant recovered 2 of 3 losses versus phase nine on its own bank and 12 of 12 losses versus phase ten on its two banks. New regressions offset these gains. A separate retrospective quoted claim guard produced 188 of 200 on the ninth bank and 174 of 200 on the combined tenth bank. It was designed after observing the historical regressions and is excluded from official inference, the main comparison and selection.
+
+11. Prompt cost
+At 173 correct each, the new candidate used 19,209 prompt tokens versus 20,860 for phase thirteen. The mean paired savings were 7.91 percent with a family bootstrap interval of 5.93 to 9.98 percent. The official input savings were only 217 of 12,645 tokens. All 100 local records had exactly one logged call and an unmodified prompt copy. There are no official labels or leaderboard scores here.
+
+12. Rewording
+Agreement fell from 92 to 91 percent. Phase thirteen answered 166 pairs correctly on both forms versus 164 for phase fourteen. Rewrites varied syntax but retained the same facts, labels and choices. They are a limited stability check.
+
+13. Fine tuning
+Thirteen generator failures persisted across the main variant, prior variant, fixed retrieval, reference passage and both rewritten variants. Six concern definitions, six concern entities and one concerns a table. These are diagnostic examples, not training data. No tuning benefit was demonstrated. Keep the evaluation families out of future training. The phase fourteen system uses only the pinned Gemma, OTel embedder and OTel reranker.
+
+14. Statistics and runtime
+The accuracy difference versus phase thirteen was zero with six gains and six losses. The estimated local score difference was +0.233 with a 95 percent interval from -2.196 to +2.667. McNemar tests use exact paired discordances and Holm correction for five primary comparisons. Bootstrap intervals use 20,000 family resamples. Phase twelve and thirteen used recorded retrieval inputs from nine and eleven respectively for the primary panel. Generation was rerun for every phase. The candidate ran live in 235.55 seconds on 200 questions. Timings and peak hardware readings reflect concurrent work across the two GPUs.
