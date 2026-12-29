@@ -28,6 +28,7 @@ from telco.ranking import Profile, RankedSearch
 from telco.retrieval import Hardware, build_search
 from telco.scoped import ScopedSearch
 from telco.selection import policy
+from telco.structure import structured
 from telco.sweep import Pool
 from telco.tabular import tabular_prompt
 
@@ -226,12 +227,22 @@ def arguments(argv: list[str] | None = None) -> argparse.Namespace:
         metavar="TOKENS",
         help="Preserve short evidence and compress longer passages",
     )
+    compression.add_argument(
+        "--structured-budget",
+        type=int,
+        metavar="TOKENS",
+        help="Guard short contexts and align named table rows and references",
+    )
     compression.add_argument("--policy", type=Path)
     retrieval = parser.add_mutually_exclusive_group()
     retrieval.add_argument("--scoped", action="store_true")
     retrieval.add_argument("--profile", type=Path)
     parser.add_argument("--pool", type=Path)
     args = parser.parse_args(argv)
+    if args.structured_budget is not None:
+        if not 1 <= args.structured_budget <= 4096:
+            parser.error("Evidence budget must be between 1 and 4096")
+        args.builder = structured(args.structured_budget)
     if args.guarded_budget is not None:
         if not 1 <= args.guarded_budget <= 4096:
             parser.error("Evidence budget must be between 1 and 4096")
