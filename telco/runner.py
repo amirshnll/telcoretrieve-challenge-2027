@@ -17,12 +17,15 @@ from open_telco_rag.challenge.score import score_submission
 from open_telco_rag.challenge.seed import set_all_seeds
 from open_telco_rag.types import SearchResult
 
+from telco.adaptive import lean_prompt, precise_prompt
 from telco.compression import compact_prompt, packed_prompt
 from telco.focus import focused_prompt, grounded_prompt
 from telco.generation import Gemma, Generator, LabelGemma, OneCall
 from telco.monitor import Monitor, plot
+from telco.ranking import Profile, RankedSearch
 from telco.retrieval import Hardware, build_search
 from telco.scoped import ScopedSearch
+from telco.sweep import Pool
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT.parent / "data"
@@ -134,6 +137,8 @@ def run(
     builder: Builder = build_prompt,
     engine: type[Gemma] = Gemma,
     scoped: bool = False,
+    profile: Path | None = None,
+    pool: Path | None = None,
 ) -> None:
     folder.mkdir(parents=True, exist_ok=False)
     start = perf_counter()
@@ -143,9 +148,18 @@ def run(
         source, labels = validation(folder)
     hardware = Hardware.select(torch.cuda.device_count())
     with Monitor(folder):
-        search = build_search(DATA, hardware, reserve_generator=True)
+        retriever: Callable[[str], list[SearchResult]]
+        config = Profile.load(profile) if profile else None
+        if pool and config:
+            retriever = Pool.load(pool, source).replay(config)
+        else:
+            search = build_search(DATA, hardware, reserve_generator=True)
+            db = DATA / "db" / "chroma.sqlite3"
+            if config:
+                retriever = RankedSearch(search, db, config)
+            else:
+                retriever = ScopedSearch(search, db) if scoped else search
         generator = engine.load(DATA / "gemma", hardware.generation)
-        retriever = ScopedSearch(search, DATA / "db" / "chroma.sqlite3") if scoped else search
         experiment = Experiment(retriever, generator, builder)
         report = experiment.evaluate(source, folder, labels)
     rows = [json.loads(row) for row in (folder / "trace.jsonl").read_text().splitlines()]
@@ -155,7 +169,8 @@ def run(
         seconds=perf_counter() - start,
         seed=1234,
         engine=engine.__name__,
-        retriever=type(retriever).__name__,
+        retriever="PoolReplay" if pool else type(retriever).__name__,
+        profile=json.dumps(asdict(config), sort_keys=True) if config else None,
         max_tokens=max(tokens),
         generation_s=sum(times),
         retrieval_s=sum(row["search_s"] for row in rows),
@@ -184,8 +199,18 @@ def arguments(argv: list[str] | None = None) -> argparse.Namespace:
     compression.add_argument(
         "--grounded", action="store_const", const=grounded_prompt, dest="builder"
     )
-    parser.add_argument("--scoped", action="store_true")
-    return parser.parse_args(argv)
+    compression.add_argument(
+        "--precise", action="store_const", const=precise_prompt, dest="builder"
+    )
+    compression.add_argument("--lean", action="store_const", const=lean_prompt, dest="builder")
+    retrieval = parser.add_mutually_exclusive_group()
+    retrieval.add_argument("--scoped", action="store_true")
+    retrieval.add_argument("--profile", type=Path)
+    parser.add_argument("--pool", type=Path)
+    args = parser.parse_args(argv)
+    if args.pool and (not args.profile or not args.questions):
+        parser.error("--pool requires --questions and --profile")
+    return args
 
 
 if __name__ == "__main__":
@@ -196,4 +221,6 @@ if __name__ == "__main__":
         builder=args.builder,
         engine=LabelGemma if args.labels else Gemma,
         scoped=args.scoped,
+        profile=args.profile,
+        pool=args.pool,
     )
