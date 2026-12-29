@@ -63,3 +63,18 @@ def test_trim_preserves_questions_options_and_verification() -> None:
         assert short.n_tokens == count_tokens(short.input_prompt) < original.n_tokens
         assert short.input_prompt.startswith("Passages:")
         assert policy({"mc": "trimmed", "tf": "trimmed"})(q, hits, 512) == short
+
+
+def test_direct_prompt_keeps_scope_and_shortens_each_task() -> None:
+    from telco.focus import direct_prompt
+
+    hits = [SearchResult("A requires B.", 0, {}, "Rel-19/file")]
+    assert arguments(["--output", "run", "--direct"]).builder is direct_prompt
+    for options in ({"A": "B", "B": "C"}, {}):
+        q = ChallengeQuestion("q", "A requires B.", options)
+        original = grounded_prompt(q, hits, 512)
+        short = direct_prompt(q, hits, 512)
+        assert short.n_tokens < original.n_tokens
+        assert short.input_prompt.rsplit("\n\n", 1)[0] == original.input_prompt.rsplit("\n\n", 1)[0]
+        assert ("letter" if options else "FALSE") in short.input_prompt
+        assert policy({"mc": "direct", "tf": "direct"})(q, hits, 512) == short

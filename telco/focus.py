@@ -93,15 +93,30 @@ def grounded_prompt(q: ChallengeQuestion, hits: list[SearchResult], cap: int) ->
     return verified(q, hits, cap, "You answer 3GPP questions using only the supplied evidence.\n\n")
 
 
+def direct_prompt(q: ChallengeQuestion, hits: list[SearchResult], cap: int) -> Prompt:
+    return verified(
+        q, hits, cap, "You answer 3GPP questions using only the supplied evidence.\n\n", direct=True
+    )
+
+
 def trimmed_prompt(q: ChallengeQuestion, hits: list[SearchResult], cap: int) -> Prompt:
     return verified(q, hits, cap, "")
 
 
-def verified(q: ChallengeQuestion, hits: list[SearchResult], cap: int, preamble: str) -> Prompt:
+def verified(
+    q: ChallengeQuestion, hits: list[SearchResult], cap: int, preamble: str, *, direct: bool = False
+) -> Prompt:
     spans = select_context(q, hits)
     if q.options:
         options = "\n".join(f"{letter}. {text}" for letter, text in q.options.items())
-        task = f"Options:\n{options}\n\nMatch the exact value and units in the passage. Answer with only the letter of the correct option."
+        if direct:
+            task = (
+                f"Options:\n{options}\n\nMatch exact values and units. Answer with the letter only."
+            )
+        else:
+            task = f"Options:\n{options}\n\nMatch the exact value and units in the passage. Answer with only the letter of the correct option."
+    elif direct:
+        task = "Verify the entire statement. If any entity, action, condition or value differs, answer FALSE. Otherwise answer TRUE."
     else:
         task = "Verify the entire statement. If the entity, action, condition or value differs from the passage, answer FALSE. Otherwise answer TRUE."
     while spans:

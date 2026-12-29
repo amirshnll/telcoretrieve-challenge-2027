@@ -19,7 +19,7 @@ from open_telco_rag.types import SearchResult
 
 from telco.adaptive import lean_prompt, precise_prompt
 from telco.compression import compact_prompt, packed_prompt
-from telco.focus import focused_prompt, grounded_prompt, trimmed_prompt
+from telco.focus import direct_prompt, focused_prompt, grounded_prompt, trimmed_prompt
 from telco.generation import Gemma, Generator, LabelGemma, OneCall
 from telco.monitor import Monitor, plot
 from telco.ranking import Profile, RankedSearch
@@ -207,6 +207,7 @@ def arguments(argv: list[str] | None = None) -> argparse.Namespace:
     compression.add_argument(
         "--trimmed", action="store_const", const=trimmed_prompt, dest="builder"
     )
+    compression.add_argument("--direct", action="store_const", const=direct_prompt, dest="builder")
     compression.add_argument("--policy", type=Path)
     retrieval = parser.add_mutually_exclusive_group()
     retrieval.add_argument("--scoped", action="store_true")
