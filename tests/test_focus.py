@@ -1,0 +1,55 @@
+import pytest
+from open_telco_rag.challenge.questions import ChallengeQuestion
+from open_telco_rag.challenge.tokens import count_tokens
+from open_telco_rag.types import SearchResult
+
+from telco.focus import focused_prompt
+
+
+def hit(text: str) -> SearchResult:
+    return SearchResult(text, 0, {}, "Rel-19/file")
+
+
+def test_exact_support_keeps_negation_and_drops_noise() -> None:
+    q = ChallengeQuestion(
+        "q",
+        "The AMF shall send a notification to the serving node. (According to 3GPP TS 23.501)",
+        {},
+    )
+    claim = "The AMF shall not send a notification to the serving node."
+    prompt = focused_prompt(q, [hit("Other information. " + claim + " Unrelated noise.")], 4096)
+    assert claim in prompt.input_prompt and "noise" not in prompt.input_prompt
+    assert q.question in prompt.input_prompt and "FALSE" in prompt.input_prompt
+    assert prompt.n_tokens == count_tokens(prompt.input_prompt)
+
+
+def test_table_uses_header_and_exact_choices() -> None:
+    q = ChallengeQuestion(
+        "q", "What is the SNR for EPA 5 Hz in Mode B?", {"A": "-5 dB", "B": "0 dB"}
+    )
+    prompt = focused_prompt(
+        q, [hit("| Mode | Channel | SNR |\n|---|---|---|\n| B | EPA 5 Hz | -5 dB |")], 256
+    )
+    for value in (
+        "| Mode | Channel | SNR |",
+        "| B | EPA 5 Hz | -5 dB |",
+        q.question,
+        "A. -5 dB",
+        "B. 0 dB",
+    ):
+        assert value in prompt.input_prompt
+    assert prompt.input_prompt == prompt.messages[0]["content"]
+
+
+def test_fallback_keeps_multiple_passages_and_drops_duplicates() -> None:
+    q = ChallengeQuestion(
+        "q", "Which component forwards the packet to the serving network?", {"A": "UE", "B": "AMF"}
+    )
+    prompt = focused_prompt(
+        q, [hit("First passage."), hit("First passage."), hit("Another passage.")], 200
+    )
+    assert prompt.n_passages == 2 and prompt.input_prompt.count("First passage.") == 1
+    with pytest.raises(ValueError):
+        focused_prompt(q, [], 4096)
+    with pytest.raises(ValueError):
+        focused_prompt(q, [hit("First passage.")], 2)

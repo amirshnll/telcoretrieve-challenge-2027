@@ -54,3 +54,13 @@ def test_entry(tmp_path: Path) -> None:
         assert json.loads((output / "metrics.json").read_text())["count"] == 10
         with pytest.raises(FileExistsError):
             run(None, output)
+
+
+def test_focus_flag() -> None:
+    from telco.focus import focused_prompt
+    from telco.runner import arguments
+
+    assert arguments(["--output", "run", "--focused"]).builder is focused_prompt
+    assert arguments(["--output", "run"]).builder is build_prompt
+    with pytest.raises(SystemExit):
+        arguments(["--output", "run", "--packed", "--focused"])

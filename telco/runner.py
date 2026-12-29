@@ -18,6 +18,7 @@ from open_telco_rag.challenge.seed import set_all_seeds
 from open_telco_rag.types import SearchResult
 
 from telco.compression import compact_prompt, packed_prompt
+from telco.focus import focused_prompt
 from telco.generation import Gemma, Generator, LabelGemma, OneCall
 from telco.monitor import Monitor, plot
 from telco.retrieval import Hardware, build_search
@@ -163,20 +164,30 @@ def run(
     print(json.dumps(report), flush=True)
 
 
-if __name__ == "__main__":
+def arguments(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--questions", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--labels", action="store_true")
     compression = parser.add_mutually_exclusive_group()
-    compression.add_argument("--compact", action="store_true")
-    compression.add_argument("--packed", action="store_true")
+    parser.set_defaults(builder=build_prompt)
+    compression.add_argument(
+        "--compact", action="store_const", const=compact_prompt, dest="builder"
+    )
+    compression.add_argument("--packed", action="store_const", const=packed_prompt, dest="builder")
+    compression.add_argument(
+        "--focused", action="store_const", const=focused_prompt, dest="builder"
+    )
     parser.add_argument("--scoped", action="store_true")
-    args = parser.parse_args()
+    return parser.parse_args(argv)
+
+
+if __name__ == "__main__":
+    args = arguments()
     run(
         args.questions,
         args.output,
-        builder=packed_prompt if args.packed else compact_prompt if args.compact else build_prompt,
+        builder=args.builder,
         engine=LabelGemma if args.labels else Gemma,
         scoped=args.scoped,
     )
