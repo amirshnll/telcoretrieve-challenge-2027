@@ -16,7 +16,10 @@ def test_reject_ambiguous_exceptions_and_empty_conditions() -> None:
 
 def test_verify_both_tables_and_reject_wrong_link_or_duplicate_key() -> None:
     first = "**Table 7.4-1: payload**\n| subtype | values in Table 7.4-2. |"
-    second = "**Table 7.4-2: controls**\n| Value | Message Name |\n| 1 | SAME |\n| 2 | YES |\n| 3 | CANCEL |\n| 4 | DONE |"
+    second = (
+        "**Table 7.4-2: controls**\n| Value | Message Name |\n| 1 | SAME |\n| 2 | YES |\n| 3 |"
+        " CANCEL |\n| 4 | DONE |"
+    )
     rows = links(first, second)
     assert len(rows) == 8
     assert {r.answer for r in rows if r.options} == set("ABCD")

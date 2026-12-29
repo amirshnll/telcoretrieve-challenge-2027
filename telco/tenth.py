@@ -19,7 +19,9 @@ from telco.window import denied, make, route
 
 def shrink(stem: str, body: str) -> bool:
     return not (
-        re.search(r"____|\[value\]|\b(?:express|convert|data type|subclause|shall)\b", stem, re.IGNORECASE)
+        re.search(
+            r"____|\[value\]|\b(?:express|convert|data type|subclause|shall)\b", stem, re.IGNORECASE
+        )
         or " = " in body
     )
 

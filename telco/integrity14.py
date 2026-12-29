@@ -51,7 +51,7 @@ def inspect_label(item: Item) -> None:
     for i in range(3):
         prefix, tail = forms(f, "<value>", False, i)[0].split("<value>")
         if query.startswith(prefix) and query.endswith(tail):
-            proposed.add(query[len(prefix) : len(query) - len(tail)])
+            proposed.add(query[len(prefix):len(query) - len(tail)])
     if len(proposed) != 1 or item.answer != ("TRUE" if reading(proposed.pop(), f) else "FALSE"):
         raise ValueError("Mismatched assertion")
 

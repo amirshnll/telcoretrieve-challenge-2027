@@ -19,7 +19,10 @@ def test_independent_units_and_distractors() -> None:
 
 
 def test_table_is_self_contained() -> None:
-    text = "**Table 4.1-2: Client requests**\n| Action | Code |\n|---|---|\n| Login | 10 |\n| Write | 11 |\n| Send | 15 |\n| Read | 14 |"
+    text = (
+        "**Table 4.1-2: Client requests**\n| Action | Code |\n|---|---|\n| Login | 10 |\n| Write |"
+        " 11 |\n| Send | 15 |\n| Read | 14 |"
+    )
     found = list(rows("doc", "12.345", "TS", text))
     assert found[0][0].value == "10"
     assert set(found[0][1]) == {"11", "15", "14"}

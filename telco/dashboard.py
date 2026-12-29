@@ -59,18 +59,31 @@ def entry(a: Result, b: Result) -> str:
         if a.correct
         else ("خطای مشترک", "")
     )
-    return f'<tr><td><bdi>{escape(a.key)}</bdi></td><td><bdi>{escape(a.family)}</bdi></td><td>{NAMES[a.kind]}</td><td>{NAMES[a.topic]}</td><td class="{kind}">{status}</td><td>{STAGES[a.outcome]}</td><td>{STAGES[b.outcome]}</td><td>{number(a.tokens)}</td><td>{number(b.tokens)}</td></tr>'
+    return (
+        f"<tr><td><bdi>{escape(a.key)}</bdi></td><td><bdi>{escape(a.family)}</bdi></td><td>"
+        f"{NAMES[a.kind]}</td><td>{NAMES[a.topic]}</td><td"
+        f' class="{kind}">{status}</td><td>{STAGES[a.outcome]}</td><td>{STAGES[b.outcome]}</td>'
+        f"<td>{number(a.tokens)}</td><td>{number(b.tokens)}</td></tr>"
+    )
 
 
 def comparison(title: str, p: Paired) -> str:
     a, b = p.old, p.new
     sign = "good" if p.gained > p.lost else "bad" if p.gained < p.lost else ""
-    return f'<tr><td>{escape(title)}</td><td>{number(a.n)}</td><td>{metric(a.accuracy)}٪</td><td class="{sign}">{metric(b.accuracy)}٪</td><td>{metric(a.tokens / a.n)}</td><td>{metric(b.tokens / b.n)}</td><td>{metric(a.score)}</td><td>{metric(b.score)}</td></tr>'
+    return (
+        f"<tr><td>{escape(title)}</td><td>{number(a.n)}</td><td>{metric(a.accuracy)}٪</td><td"
+        f' class="{sign}">{metric(b.accuracy)}٪</td><td>{metric(a.tokens / a.n)}</td><td>'
+        f"{metric(b.tokens / b.n)}</td><td>{metric(a.score)}</td><td>{metric(b.score)}</td></tr>"
+    )
 
 
 def table(head: list[str], rows: str) -> str:
     titles = "".join(f"<th>{h}</th>" for h in head)
-    return f'<div class="scroll"><table><thead><tr>{titles}</tr></thead><tbody>{rows}</tbody></table></div>'
+    return (
+        "<div"
+        f' class="scroll"><table><thead><tr>{titles}</tr></thead><tbody>{rows}</tbody></table>'
+        "</div>"
+    )
 
 
 HEAD = ["گروه", "تعداد", "دقت ۸", "دقت ۹", "توکن ۸", "توکن ۹", "امتیاز ۸", "امتیاز ۹"]
@@ -102,25 +115,34 @@ def block(
         "توکن ۹",
     ]
     changes = table(header, details) if details else "در هیچ‌یک از دو نسخه خطایی ثبت نشد."
-    return f"<details><summary>{escape(title)} <small>{number(pair.gained)} اصلاح و {number(pair.lost)} افت</small></summary>{table(HEAD, rows)}<h3>سؤال‌هایی که دست‌کم یک نسخه اشتباه پاسخ داد</h3>{changes}</details>"
+    return (
+        f"<details><summary>{escape(title)} <small>{number(pair.gained)} اصلاح و"
+        f" {number(pair.lost)} افت</small></summary>{table(HEAD, rows)}<h3>سؤال‌هایی که دست‌کم یک"
+        f" نسخه اشتباه پاسخ داد</h3>{changes}</details>"
+    )
 
 
-STYLE = """
-body{font:15px/1.95 Tahoma,Arial,sans-serif;background:#f4f7f9;color:#16344b;margin:0}
-main{max-width:1080px;margin:36px auto;padding:0 16px}
-header,details,section{background:white;border:1px solid #dfe8ee;border-radius:16px;margin:14px 0;padding:16px 22px}
-header{background:#12344b;color:#f9ffff;padding:24px 28px}
-h1,h2,h3,p{margin:8px 0}h1{font-size:26px}h2{font-size:19px}h3{font-size:16px}
-small{font-size:13px;font-weight:400;margin-right:12px;color:#516c7a}
-header bdi{color:#7fe4cf;font-weight:700;letter-spacing:1px;font-size:13px}
-table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
-td,th{text-align:right;border-bottom:1px solid #e6ecf1;padding:8px 11px;font-size:14px}
-th{background:#ecf4f7;color:#33586e}tbody tr:hover{background:#f6fafb}
-summary{font-weight:bold;cursor:pointer}details[open] summary{margin-bottom:13px}
-.good{color:#007361;font-weight:bold}.bad{color:#ad3829;font-weight:bold}
-.scroll{overflow-x:auto}footer{font-size:13px;color:#425f71;padding:12px}
-@media(max-width:640px){header,details,section{padding:10px}h1{font-size:21px}main{margin:10px auto}}
-"""
+STYLE = (
+    "\n"
+    "body{font:15px/1.95 Tahoma,Arial,sans-serif;background:#f4f7f9;color:#16344b;margin:0}\n"
+    "main{max-width:1080px;margin:36px auto;padding:0 16px}\n"
+    "header,details,section{background:white;border:1px solid #dfe8ee;border-radius:16px;"
+    "margin:14px 0;padding:16px 22px}\n"
+    "header{background:#12344b;color:#f9ffff;padding:24px 28px}\n"
+    "h1,h2,h3,p{margin:8px 0}h1{font-size:26px}h2{font-size:19px}h3{font-size:16px}\n"
+    "small{font-size:13px;font-weight:400;margin-right:12px;color:#516c7a}\n"
+    "header bdi{color:#7fe4cf;font-weight:700;letter-spacing:1px;font-size:13px}\n"
+    "table{width:100%;border-collapse:collapse;white-space:nowrap;"
+    "font-variant-numeric:tabular-nums}\n"
+    "td,th{text-align:right;border-bottom:1px solid #e6ecf1;padding:8px 11px;"
+    "font-size:14px}\n"
+    "th{background:#ecf4f7;color:#33586e}tbody tr:hover{background:#f6fafb}\n"
+    "summary{font-weight:bold;cursor:pointer}details[open] summary{margin-bottom:13px}\n"
+    ".good{color:#007361;font-weight:bold}.bad{color:#ad3829;font-weight:bold}\n"
+    ".scroll{overflow-x:auto}footer{font-size:13px;color:#425f71;padding:12px}\n"
+    "@media(max-width:640px){header,details,section{padding:10px}h1{font-size:21px}main"
+    "{margin:10px auto}}\n"
+)
 
 
 def build(root: Path) -> str:
@@ -141,14 +163,27 @@ def build(root: Path) -> str:
         rows.append(comparison(TITLES[name], pair))
         blocks.append(block(TITLES[name], old, new, pair, slices(sample, old, new)))
     ci = data["natural"]["bootstrap_95"]["accuracy_pp"]
-    return f"""<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title}</title><style>{STYLE}</style><main>
-<header><bdi>TelcoRetrieve / Release 19</bdi><h1>{title}</h1>
-<p>روی ۲۰۰ سؤال تازه، بازهٔ اطمینان ۹۵٪ تغییر دقت از <bdi>{metric(ci[0])}</bdi> تا <bdi>{metric(ci[1])}</bdi> واحد درصد است. این بازه با ۲۰ هزار بار نمونه‌گیری مجدد از خانواده‌های استاندارد به دست آمده است.</p></header>
-<section><h2>مقایسهٔ محلی روی سؤال‌های مصنوعی</h2>{table(HEAD, "".join(rows))}
-<p>ستون‌های توکن، میانگین توکن پرامپت را نشان می‌دهند. دو مجموعهٔ ۳۲ سؤالی از شواهد یکسان استفاده می‌کنند. ۲۴ سؤال مرزی از چهار شاهد همین مجموعه‌ها ساخته شده‌اند. نتایج این ردیف‌ها را با هم جمع نکنید.</p></section>
-<section><h2>۱۰۰ سؤال رسمی بدون کلید پاسخ</h2><p>میانگین توکن از {first} به {last} رسید و {count} پاسخ تغییر کرد. دقت این پاسخ‌ها مشخص نیست. هیچ فایلی در Zindi ثبت نشد.</p></section>
-<h2>بررسی جفتی خطاها</h2><p>برای مشاهدهٔ جزئیات، هر مجموعه را باز کنید. زیرگروه‌های موضوعی می‌توانند هم‌پوشانی داشته باشند.</p>{"".join(blocks)}
-<footer>در تشخیص مرحلهٔ خطا، حضور متن شاهد در اسناد بازیابی‌شده و در پرامپت ملاک است. ممکن است شاهد معادل با واژه‌هایی متفاوت وجود داشته باشد. شناسه‌ها به فایل خروجی همان مجموعه اشاره می‌کنند.</footer></main></html>"""
+    return (
+        '<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta '
+        f'name="viewport" content="width=device-width, initial-scale=1"><title>{title}'
+        f"</title><style>{STYLE}</style><main>\n"
+        f"<header><bdi>TelcoRetrieve / Release 19</bdi><h1>{title}</h1>\n"
+        f"<p>روی ۲۰۰ سؤال تازه، بازهٔ اطمینان ۹۵٪ تغییر دقت از <bdi>{metric(ci[0])}</bdi> تا "
+        f"<bdi>{metric(ci[1])}</bdi> واحد درصد است. این بازه با ۲۰ هزار بار نمونه‌گیری مجدد "
+        "از خانواده‌های استاندارد به دست آمده است.</p></header>\n"
+        f'<section><h2>مقایسهٔ محلی روی سؤال‌های مصنوعی</h2>{table(HEAD, "".join(rows))}\n'
+        "<p>ستون‌های توکن، میانگین توکن پرامپت را نشان می‌دهند. دو مجموعهٔ ۳۲ سؤالی از "
+        "شواهد یکسان استفاده می‌کنند. ۲۴ سؤال مرزی از چهار شاهد همین مجموعه‌ها ساخته "
+        "شده‌اند. نتایج این ردیف‌ها را با هم جمع نکنید.</p></section>\n"
+        f"<section><h2>۱۰۰ سؤال رسمی بدون کلید پاسخ</h2><p>میانگین توکن از {first} به {last} "
+        f"رسید و {count} پاسخ تغییر کرد. دقت این پاسخ‌ها مشخص نیست. هیچ فایلی در Zindi ثبت "
+        "نشد.</p></section>\n"
+        "<h2>بررسی جفتی خطاها</h2><p>برای مشاهدهٔ جزئیات، هر مجموعه را باز کنید. "
+        f'زیرگروه‌های موضوعی می‌توانند هم‌پوشانی داشته باشند.</p>{"".join(blocks)}\n'
+        "<footer>در تشخیص مرحلهٔ خطا، حضور متن شاهد در اسناد بازیابی‌شده و در پرامپت ملاک "
+        "است. ممکن است شاهد معادل با واژه‌هایی متفاوت وجود داشته باشد. شناسه‌ها به فایل "
+        "خروجی همان مجموعه اشاره می‌کنند.</footer></main></html>"
+    )
 
 
 if __name__ == "__main__":

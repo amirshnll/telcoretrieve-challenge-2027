@@ -10,12 +10,18 @@ from telco.replay import Replay
 def test_replay_preserves_the_original_ranking(tmp_path: Path) -> None:
     db = tmp_path / "chroma.sqlite3"
     with sqlite3.connect(db) as conn:
-        conn.executescript("""
-        CREATE TABLE embeddings(id INTEGER, embedding_id TEXT, segment_id TEXT);
-        CREATE TABLE embedding_metadata(id INTEGER, key TEXT, string_value TEXT);
-        INSERT INTO embeddings VALUES(1,'Rel-19/file1','first'),(2,'Rel-19/file2','first');
-        INSERT INTO embedding_metadata VALUES(1,'chroma:document','First.'),(2,'chroma:document','Second.');
-        """)
+        conn.executescript(
+            "\n"
+            "        CREATE TABLE embeddings(id INTEGER, embedding_id TEXT, segment_id TEXT);"
+            "\n"
+            "        CREATE TABLE embedding_metadata(id INTEGER, key TEXT, string_value "
+            "TEXT);\n"
+            "        INSERT INTO embeddings VALUES(1,'Rel-19/file1','first'),(2,"
+            "'Rel-19/file2','first');\n"
+            "        INSERT INTO embedding_metadata VALUES(1,'chroma:document','First.'),(2,"
+            "'chroma:document','Second.');\n"
+            "        "
+        )
     trace = tmp_path / "trace.jsonl"
     trace.write_text(json.dumps({"id": "q", "evidence": ["Rel-19/file2", "Rel-19/file1"]}) + "\n")
     src = tmp_path / "questions.csv"

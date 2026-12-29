@@ -19,7 +19,8 @@ class Pair:
 
 
 UNSAFE = re.compile(
-    r"\b(?:not|except|unless|never|neither|incorrect|false|cannot|instead|without|or|but|if|otherwise|only)\b",
+    r"\b(?:not|except|unless|never|neither|incorrect|false|cannot|instead|without|or|but|if|"
+    r"otherwise|only)\b",
     re.IGNORECASE,
 )
 
@@ -45,7 +46,10 @@ def match(stem: str, e: Evidence) -> str:
         if len(desc.split()) < 4:
             return ""
         for pattern in (
-            r"(?:The term |By definition, )?(.+?) (?:refers to|means|denotes|is defined as|is the term for) ",
+            (
+                r"(?:The term |By definition, )?(.+?) (?:refers to|means|denotes|is defined as|is"
+                r" the term for) "
+            ),
             r"(?:The specification defines |3GPP defines )(.+?) as ",
             r"The definition of (.+?) is ",
         ):
@@ -57,8 +61,8 @@ def match(stem: str, e: Evidence) -> str:
         if not predicate:
             return ""
         m = re.fullmatch(
-            r"(?:The |It is the )?([A-Z][A-Z0-9-]{1,14}) (?:that )?(?:shall|must|is required to|is responsible for the following action:|has to) "
-            + re.escape(predicate),
+            r"(?:The |It is the )?([A-Z][A-Z0-9-]{1,14}) (?:that )?(?:shall|must|is required to|is"
+            r" responsible for the following action:|has to) " + re.escape(predicate),
             text,
         )
         if m:
@@ -82,7 +86,7 @@ def units(stem: str, hits: list[SearchResult]) -> Pair | None:
         return None
     m = parts[0]
     proposed = Measure.parse(m[1], m[2])
-    query = stem[: m.start()] + "@" + stem[m.end() :]
+    query = stem[: m.start()] + "@" + stem[m.end():]
     query = (
         re.sub(
             r"^(?:As specified, |The specification states that |Under the specified conditions, )",
@@ -97,7 +101,9 @@ def units(stem: str, hits: list[SearchResult]) -> Pair | None:
         len(query) < 14
         or UNSAFE.search(query)
         or re.search(
-            r"[@][/+-]|(?:less|more|at least|at most|up to|minimum|maximum|between)\b", query, re.IGNORECASE
+            r"[@][/+-]|(?:less|more|at least|at most|up to|minimum|maximum|between)\b",
+            query,
+            re.IGNORECASE,
         )
     ):
         return None
@@ -108,7 +114,7 @@ def units(stem: str, hits: list[SearchResult]) -> Pair | None:
             if len(values) != 1 or not bound(line):
                 continue
             val = values[0]
-            key = normalized(line[: val.start()] + "@" + line[val.end() :]).strip().rstrip(".")
+            key = normalized(line[: val.start()] + "@" + line[val.end():]).strip().rstrip(".")
             if key.casefold() != query.casefold():
                 continue
             original = Measure.parse(val[1], val[2])

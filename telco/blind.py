@@ -39,20 +39,24 @@ def numeric_facts(doc: str, spec: str, standard: str, text: str) -> Iterator[Fac
         if not 44 <= len(line) <= 215 or not line.endswith(".") or not line[0].isupper():
             continue
         if re.search(
-            r'[*|<>;{}$\\#"\[\]\u2014]|\.\.\.|\b(?:this|those|these|either|previous|here|below|above|thereof|following|it|otherwise|they|example|each of|such)\b',
+            r'[*|<>;{}$\\#"\[\]\u2014]|\.\.\.|\b(?:this|those|these|either|previous|here|below|'
+            r"above|thereof|following|it|otherwise|they|example|each"
+            r" of|such)\b",
             line,
             re.IGNORECASE,
         ):
             continue
         if not re.search(
-            r"\b(?:shall|be|must|is|are|has|contains|equals|length|duration|maximum|minimum|delay|time|set)\b",
+            r"\b(?:shall|be|must|is|are|has|contains|equals|length|duration|maximum|minimum|"
+            r"delay|time|set)\b",
             line,
             re.IGNORECASE,
         ):
             continue
         m = list(
             re.finditer(
-                r"(?<![\w.+/,\-\u2212])\d+(?:\.\d+)?\s*(?:ms|bits|octets|MHz|seconds|bytes|kHz|s|Hz|minutes|hours|km)\b(?!/)",
+                r"(?<![\w.+/,\-\u2212])\d+(?:\.\d+)?\s*(?:ms|bits|octets|MHz|seconds|bytes|kHz|s|"
+                r"Hz|minutes|hours|km)\b(?!/)",
                 line,
             )
         )

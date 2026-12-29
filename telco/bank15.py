@@ -79,7 +79,7 @@ def assertion(row: Item) -> str:
     for i in range(3):
         prefix, suffix = template(row.fact, i).split("@")
         if txt.startswith(prefix) and txt.endswith(suffix):
-            matches.add(txt[len(prefix) : -len(suffix)])
+            matches.add(txt[len(prefix):-len(suffix)])
     if len(matches) != 1:
         raise ValueError("Unclear claim")
     return matches.pop()
@@ -195,7 +195,8 @@ def build(root: Path) -> None:
                 if kind == "definition" and (
                     len(f.stem.split()) < 6
                     or re.search(
-                        r"\b(?:shall|requirement|test case|test purpose|P?REQ-|note\b|example\b|step\b)",
+                        r"\b(?:shall|requirement|test case|test"
+                        r" purpose|P?REQ-|note\b|example\b|step\b)",
                         f.value + " " + f.stem,
                         re.IGNORECASE,
                     )
@@ -214,9 +215,11 @@ def build(root: Path) -> None:
                 try:
                     a, b = construct(
                         x,
-                        list(x.local)
-                        if kind == "field"
-                        else rng.sample(values, min(400, len(values))),
+                        (
+                            list(x.local)
+                            if kind == "field"
+                            else rng.sample(values, min(400, len(values)))
+                        ),
                         n,
                         label,
                         kind == "conversion",

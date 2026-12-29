@@ -32,7 +32,8 @@ def denied(q: str) -> bool:
         and len(NEG.findall(stem)) == 1
         and bool(
             re.search(
-                r'\b(?:it is incorrect to|(?:is|are|does|do) not (?:"|define|denote|match|mean|equal|\d))',
+                r"\b(?:it is incorrect to|(?:is|are|does|do) not"
+                r' (?:"|define|denote|match|mean|equal|\d))',
                 stem,
                 re.IGNORECASE,
             )
@@ -46,7 +47,9 @@ def excerpt(q: ChallengeQuestion, body: str, budget: int) -> str:
         or "|" in body
         or NEG.search(body)
         or EXCEPT.search(body)
-        or re.search(r"\b(?:however|otherwise|but|instead|if|except|unless)\b| = ", body, re.IGNORECASE)
+        or re.search(
+            r"\b(?:however|otherwise|but|instead|if|except|unless)\b| = ", body, re.IGNORECASE
+        )
     ):
         return body
     words = list(re.finditer(r"\S+", body))
@@ -58,11 +61,11 @@ def excerpt(q: ChallengeQuestion, body: str, budget: int) -> str:
     end = 0
     for start, m in enumerate(words):
         end = max(start, end)
-        while end < len(words) and count_tokens(body[m.start() : words[end].end()]) <= budget:
+        while end < len(words) and count_tokens(body[m.start():words[end].end()]) <= budget:
             end += 1
         if start == end:
             continue
-        piece = body[m.start() : words[end - 1].end()]
+        piece = body[m.start():words[end - 1].end()]
         if amounts and not amounts <= measures(piece):
             continue
         score = len(target & features(piece)) + 0.7 * sum(o in piece.casefold() for o in opts)
@@ -91,7 +94,9 @@ def make(budget: int, style: str = "compare") -> Builder:
         negative = denied(stem) and not q.options
         protected = bool(
             re.search(
-                r"____|\[value\]|\b(?:express|convert|data type|subclause|shall)\b", stem, re.IGNORECASE
+                r"____|\[value\]|\b(?:express|convert|data type|subclause|shall)\b",
+                stem,
+                re.IGNORECASE,
             )
             or " = " in old
         )

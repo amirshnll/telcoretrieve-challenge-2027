@@ -18,7 +18,8 @@ from telco.scoped import Citation, Standard
 
 SPEC_ID = re.compile(r"\b(?:TS|TR)\s*(\d{2})\s*\.\s*(\d{3})(?:\s*-\s*(\d+))?(?!\d)", re.IGNORECASE)
 ANCHOR = re.compile(
-    r"\b(?:subclause|clause|section|table|figure|annex)\s+([A-Z]|\d+)(?:\.[\dA-Z]+)*(?:-[\dA-Z]+)?\b",
+    r"\b(?:subclause|clause|section|table|figure|annex)\s+([A-Z]|"
+    r"\d+)(?:\.[\dA-Z]+)*(?:-[\dA-Z]+)?\b",
     re.IGNORECASE,
 )
 

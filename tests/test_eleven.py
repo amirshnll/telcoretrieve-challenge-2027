@@ -12,7 +12,10 @@ def test_retrieval_and_table_switches_are_independent() -> None:
         'Which code applies to "Release" in Table 1?',
         dict(zip("ABCD", ("12", "13", "14", "15"), strict=True)),
     )
-    table = "Table 1: Rules\n| Procedure | Reference |\n|---|---|\n| Release | Table 4 |\nTable 4: Codes\n| Procedure | Code |\n|---|---|\n| Release | 12 |\n| Other | 13 |"
+    table = (
+        "Table 1: Rules\n| Procedure | Reference |\n|---|---|\n| Release | Table 4 |\nTable 4:"
+        " Codes\n| Procedure | Code |\n|---|---|\n| Release | 12 |\n| Other | 13 |"
+    )
     hits = [SearchResult(table, 0, {}, "Rel-19/file::1")]
     assert policy("cost")(q, hits, 4096) == prompt(q, hits, 4096)
     assert "| Release | 12 |" in policy("link")(q, hits, 4096).input_prompt

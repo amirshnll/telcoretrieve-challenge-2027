@@ -95,7 +95,7 @@ def control(root: Path, oracle: bool, model: Meter) -> None:
         retriever="Diagnostic oracle" if oracle else "Fixed phase twelve context",
     )
     (out / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
-    lines = [json.loads(l) for l in (out / "trace.jsonl").read_text().splitlines()]
+    lines = [json.loads(json_line) for json_line in (out / "trace.jsonl").read_text().splitlines()]
     plot(out, [x["tokens"] for x in lines], [x["generation_s"] for x in lines])
     if len(records(out)) != len(lines):
         raise ValueError("Bad journal")

@@ -15,7 +15,8 @@ from telco.spans import cells
 def classify(stem: str, sections: list[str]) -> str:
     target = re.findall(r'"([^"]+)", column "([^"]+)"', stem)
     target.extend(
-        (key, column) for column, key in re.findall(r'"([^"]+)" entry for "([^"]+)"', stem, re.IGNORECASE)
+        (key, column)
+        for column, key in re.findall(r'"([^"]+)" entry for "([^"]+)"', stem, re.IGNORECASE)
     )
     if len(target) != 1 or len(sections) < 2:
         return "unresolved"

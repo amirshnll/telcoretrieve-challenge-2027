@@ -39,13 +39,15 @@ DEN = {
     "thousandth": 1000,
 }
 NEG = re.compile(
-    r"\b(?:not|no|never|cannot|except|unless|neither|without|only|prohibited|forbidden|(?:at (?:least|most))|(?:less|more|greater|lower|longer|shorter|higher|fewer) than)\b|[<>]=?",
+    r"\b(?:not|no|never|cannot|except|unless|neither|without|only|prohibited|forbidden|(?:at"
+    r" (?:least|most))|(?:less|more|greater|lower|longer|shorter|higher|fewer) than)\b|[<>]=?",
     re.IGNORECASE,
 )
 FRAME = re.compile(r"\b(sub[\s-]?frame|frame)s?\b", re.IGNORECASE)
 AMOUNT = r"(\d+(?:\.\d+)?)\s*(ms|us|µs|ns|s|milliseconds?|seconds?)"
 METRIC = re.compile(
-    r"\b(?:upper|lower|limit|time|duration|length|size|minimum|maximum|latency|delay|rate|bound|how many|how long|interval|intervals|milliseconds?)\b",
+    r"\b(?:upper|lower|limit|time|duration|length|size|minimum|maximum|latency|delay|rate|bound|how"
+    r" many|how long|interval|intervals|milliseconds?)\b",
     re.IGNORECASE,
 )
 

@@ -37,7 +37,10 @@ def test_numeric_anchor_and_different_frame_roles() -> None:
 
 
 def test_second_pass_uses_relevant_measurement_and_keeps_exception() -> None:
-    target = "The uplink and downlink transmission time interval shall be at least 20 ms for enhanced DCH unless disabled."
+    target = (
+        "The uplink and downlink transmission time interval shall be at least 20 ms for enhanced"
+        " DCH unless disabled."
+    )
     hits = [
         SearchResult("Enhanced DCH options are listed.", 0, {}, "1"),
         SearchResult(target, 0, {}, "2"),

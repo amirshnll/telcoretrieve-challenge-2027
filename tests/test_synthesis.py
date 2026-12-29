@@ -17,7 +17,9 @@ def test_grounded_extraction() -> None:
     items = list(
         extract(
             DOC,
-            f"{LINE}\n**Serving network:** the network that provides the user with access to local services.\nThe maximum size of the tracking area identity field shall be 12 bits.\n| sessionId | StringId | M | 1 | Identifier assigned to the active media session. |",
+            f"{LINE}\n**Serving network:** the network that provides the user with access to local"
+            " services.\nThe maximum size of the tracking area identity field shall be 12 bits.\n|"
+            " sessionId | StringId | M | 1 | Identifier assigned to the active media session. |",
         )
     )
     assert [(f.kind, f.value) for f in items] == [
@@ -88,11 +90,20 @@ def test_preserve_complete_sentence_inside_paragraph() -> None:
 
 def test_reject_headings_and_incomplete_context() -> None:
     for text in (
-        "**Enhancement Aspect 2:** Add a description of how to identify PLMN by using PLMNId as the value of jobid.",
+        (
+            "**Enhancement Aspect 2:** Add a description of how to identify PLMN by using PLMNId as"
+            " the value of jobid."
+        ),
         "**Input parameters (Required):** Subscription information provided by the service user.",
         "**23) Close CDR:** a function that closes the current charging record.",
-        "The BER of the class 2 bits at the output of the receiver shall be assessed using suitable test equipment.",
-        "Otherwise the default 5 ms packetisation time shall be used for PCM encoded speech over Nb.",
+        (
+            "The BER of the class 2 bits at the output of the receiver shall be assessed using"
+            " suitable test equipment."
+        ),
+        (
+            "Otherwise the default 5 ms packetisation time shall be used for PCM encoded speech"
+            " over Nb."
+        ),
     ):
         assert not list(extract(DOC, text))
 

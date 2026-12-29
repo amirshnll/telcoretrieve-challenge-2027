@@ -8,7 +8,8 @@ from telco.conditional import conditional, reference_only
 def test_do_not_confuse_reference_with_applicable_scope() -> None:
     q = ChallengeQuestion(
         "q",
-        "The UE shall send packets to the gateway as specified in subclause 5.3.2. (According to 3GPP TS 24.101)",
+        "The UE shall send packets to the gateway as specified in subclause 5.3.2. (According to"
+        " 3GPP TS 24.101)",
         {},
     )
     docs = [

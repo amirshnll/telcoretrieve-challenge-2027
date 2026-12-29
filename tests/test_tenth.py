@@ -33,6 +33,9 @@ def test_quota_and_qualifier_protection() -> None:
 
 def test_follow_column_alignment_in_protected_table() -> None:
     q = ChallengeQuestion("q", "What is the offset at 16 kHz in Table A.2?", {"A": "4", "B": "9"})
-    t = "Table A.2: Delay\n| Rate | 8000 Hz | 16000 Hz |\n|---|---|---|\n| Offset (samples) | 4 | 9 |"
+    t = (
+        "Table A.2: Delay\n| Rate | 8000 Hz | 16000 Hz |\n|---|---|---|\n| Offset (samples) | 4"
+        " | 9 |"
+    )
     h = [SearchResult(t, 0, {}, "Rel-19/file::1")]
     assert "16000 Hz" in select(30)(q, h, 4096).input_prompt

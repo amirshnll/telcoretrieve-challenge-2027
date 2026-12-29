@@ -17,7 +17,8 @@ from telco.scoped import Standard
 from telco.tabular import TABLE
 
 ANCHOR = re.compile(
-    r"\b(?:table|(?:sub)?clause|section)\s+(?:[A-Z]|\d+)(?:\.\d+)*(?:-\d+)?\b(?![.-]\w)", re.IGNORECASE
+    r"\b(?:table|(?:sub)?clause|section)\s+(?:[A-Z]|\d+)(?:\.\d+)*(?:-\d+)?\b(?![.-]\w)",
+    re.IGNORECASE,
 )
 
 
@@ -28,10 +29,12 @@ def parts(stem: str) -> list[str]:
         return []
     first, second = anchors
     if not re.search(
-        r"\b(?:and|or|versus|with)\s*$|[,;]\s*$", outside[first.end() : second.start()], re.IGNORECASE
+        r"\b(?:and|or|versus|with)\s*$|[,;]\s*$",
+        outside[first.end():second.start()],
+        re.IGNORECASE,
     ):
         return []
-    return [stem[first.start() : second.start()].strip(), stem[second.start() :]]
+    return [stem[first.start():second.start()].strip(), stem[second.start():]]
 
 
 def include(fragment: str, texts: list[str]) -> bool:
@@ -63,7 +66,7 @@ def linked(stem: str, hits: list[SearchResult]) -> str:
         if len(ids) != 1:
             continue
         joined = table(stem, same)
-        if joined.startswith(base + "\n") and ids[0].lower() in joined[len(base) :].lower():
+        if joined.startswith(base + "\n") and ids[0].lower() in joined[len(base):].lower():
             choices.add(joined)
     return next(iter(choices)) if len(choices) == 1 else ""
 

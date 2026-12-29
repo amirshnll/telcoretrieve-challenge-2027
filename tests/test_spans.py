@@ -2,7 +2,10 @@ from telco.spans import cells, near, parse
 
 
 def test_captions_headers_partial_chunks_and_embedded_pipes() -> None:
-    text = "**Table 2.4-1: Traffic**\n| Name | Type | Notes |\n|:--|--:|---|\n| dlVolume | Int | a\\|b |\n| ulVolume | Float | other |\n\nNext paragraph."
+    text = (
+        "**Table 2.4-1: Traffic**\n| Name | Type | Notes |\n|:--|--:|---|\n| dlVolume | Int | a\\|b"
+        " |\n| ulVolume | Float | other |\n\nNext paragraph."
+    )
     parts = list(parse(text))
     assert len(parts) == 3
     assert parts[0].caption == "**Table 2.4-1: Traffic**"
@@ -25,7 +28,8 @@ def test_known_header_without_divider_and_mismatched_columns() -> None:
 def test_preserve_clause_and_numbers_and_list_scope() -> None:
     parts = list(
         parse(
-            "### 4.2.1 Access\nIf active, the UE shall:\n- wait for 2.5 ms.\n- check the RRC state.\nThe node follows TS 23.501. Other text."
+            "### 4.2.1 Access\nIf active, the UE shall:\n- wait for 2.5 ms.\n- check the RRC"
+            " state.\nThe node follows TS 23.501. Other text."
         )
     )
     assert len(parts) == 4

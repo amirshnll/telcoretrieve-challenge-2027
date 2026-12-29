@@ -74,8 +74,14 @@ def tabular_prompt(q: ChallengeQuestion, hits: list[SearchResult], cap: int) -> 
     task = "Check the named column. Reply TRUE or FALSE."
     if q.options:
         options = "\n".join(f"{letter}. {value}" for letter, value in q.options.items())
-        task = f"Options:\n{options}\n\nRead the named column and match its exact value. Answer with only the letter of the correct option."
-    prompt = f"Use only this table row and its column values.\n\n{text}\n\nQuestion: {q.question}\n\n{task}"
+        task = (
+            f"Options:\n{options}\n\nRead the named column and match its exact value. Answer with"
+            " only the letter of the correct option."
+        )
+    prompt = (
+        f"Use only this table row and its column values.\n\n{text}\n\nQuestion:"
+        f" {q.question}\n\n{task}"
+    )
     tokens = count_tokens(prompt)
     if tokens > min(cap, 4096):
         return direct_prompt(q, hits, cap)

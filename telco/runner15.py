@@ -116,7 +116,10 @@ def decide(root: Path) -> None:
         "totals": scores,
         "order": ["correct", "binary correct", "fewest tokens"],
         "control": "base",
-        "release": "require positive lower score interval versus phases 13 and 14, no lower accuracy on either format or historical sets and no fewer robust pairs",
+        "release": (
+            "require positive lower score interval versus phases 13 and 14, no lower accuracy on"
+            " either format or historical sets and no fewer robust pairs"
+        ),
     }
     with (root / "p15decision.json").open("x") as stream:
         stream.write(json.dumps(obj, indent=2) + "\n")

@@ -128,7 +128,8 @@ def plot(rows: dict[int, Metrics], path: Path) -> None:
     fig.text(
         0.04,
         0.79,
-        f"{rows[0].n} development questions   /   Identical retrieval and instructions   /   Budgets apply to evidence",
+        f"{rows[0].n} development questions   /   Identical retrieval and instructions   /  "
+        " Budgets apply to evidence",
         size=11,
         color=navy,
     )
@@ -154,7 +155,8 @@ def plot(rows: dict[int, Metrics], path: Path) -> None:
     fig.text(
         0.04,
         0.08,
-        "Each run uses one generation per question. Full prompt tokens include the question, options and instructions.",
+        "Each run uses one generation per question. Full prompt tokens include the question,"
+        " options and instructions.",
         color=navy,
         size=10,
     )

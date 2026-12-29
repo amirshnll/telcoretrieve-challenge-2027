@@ -65,7 +65,8 @@ class Tradeoff:
         fig.text(
             0.035,
             0.78,
-            f"{self.base.count} synthetic development questions     •     Same five retrieved passages per question",
+            f"{self.base.count} synthetic development questions     •     Same five retrieved"
+            " passages per question",
             color=navy,
         )
         for ax, metric, values in zip(
@@ -95,7 +96,8 @@ class Tradeoff:
         fig.text(
             0.035,
             0.045,
-            "Scores use the competition formula. These questions are synthetic and share the same construction rules.",
+            "Scores use the competition formula. These questions are synthetic and share the same"
+            " construction rules.",
             color=navy,
             fontsize=9,
         )

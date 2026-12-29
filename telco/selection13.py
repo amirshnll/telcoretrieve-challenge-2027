@@ -124,9 +124,19 @@ def freeze(root: Path) -> None:
         "calibration_dev_n": len(logs),
         "raw": calibrate(logs, labels),
         "adjusted": calibrate(adjusted(logs, selected, scale), labels),
-        "release": "At least the four primary accuracies and local scores, no more false negatives than phase eleven, no accuracy loss vs nine on the four historical panels.",
-        "tests": "Four exact paired McNemar tests with Holm correction. Family bootstrap 20000 draws. Other comparisons descriptive.",
-        "training": "Evaluate persistence on previous generator errors under matched retrieval and oracle evidence. Do not train without repeatable failures on an independent panel and evidence of necessity.",
+        "release": (
+            "At least the four primary accuracies and local scores, no more false negatives than"
+            " phase eleven, no accuracy loss vs nine on the four historical panels."
+        ),
+        "tests": (
+            "Four exact paired McNemar tests with Holm correction. Family bootstrap 20000 draws."
+            " Other comparisons descriptive."
+        ),
+        "training": (
+            "Evaluate persistence on previous generator errors under matched retrieval and oracle"
+            " evidence. Do not train without repeatable failures on an independent panel and"
+            " evidence of necessity."
+        ),
     }
     with (root / "p13decision.json").open("x") as f:
         print(json.dumps(decision, default=asdict, indent=2), file=f)

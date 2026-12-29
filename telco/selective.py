@@ -28,7 +28,9 @@ def boundary(text: str) -> str:
     }
     pattern = "|".join(f"({v})" for v in comparisons.values())
     matches = list(re.finditer(r"\b(?:" + pattern + r")\b", text.lower()))
-    if len(matches) != 1 or re.search(r"\b(?:not|never|no)\s*$", text[: matches[0].start()], re.IGNORECASE):
+    if len(matches) != 1 or re.search(
+        r"\b(?:not|never|no)\s*$", text[: matches[0].start()], re.IGNORECASE
+    ):
         return ""
     return next(k for k, g in zip(comparisons, matches[0].groups(), strict=True) if g)
 

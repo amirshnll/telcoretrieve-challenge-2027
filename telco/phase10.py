@@ -81,7 +81,8 @@ def figure(groups: dict[str, Paired], out: Path) -> None:
     fig.text(
         0.04,
         0.05,
-        "Rows 1 and 2 form the new 200. Rows 3 to 5 reuse ranked evidence. The final three diagnostics share facts.",
+        "Rows 1 and 2 form the new 200. Rows 3 to 5 reuse ranked evidence. The final three"
+        " diagnostics share facts.",
         color=navy,
     )
     fig.savefig(out, dpi=150)
@@ -151,7 +152,23 @@ def report(root: Path, out: Path) -> None:
     with (out / "changes.csv").open("x", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow(
-            ["sample", "id", "family", "topic", "kind", "correct9", "correct10", "tokens9", "tokens10", "stage9", "stage10", "retained9", "retained10", "support9", "support10"]
+            [
+                "sample",
+                "id",
+                "family",
+                "topic",
+                "kind",
+                "correct9",
+                "correct10",
+                "tokens9",
+                "tokens10",
+                "stage9",
+                "stage10",
+                "retained9",
+                "retained10",
+                "support9",
+                "support10",
+            ]
         )
         for name, (bank, left, right) in PAIRS.items():
             dataset = Dataset.load(root / bank)

@@ -47,7 +47,10 @@ def test_complementary_sources_and_competing_values() -> None:
 
 def test_select_exact_key_and_header_and_exclude_wrong_table() -> None:
     q = ask("What is the cardinality of DCMediaUpdateReq in Table 2.4-1?")
-    text = "**Table 2.4-1: Body**\n| Data type | P | Cardinality |\n| DCMediaUpdateReqId | M | 2 |\n| DCMediaUpdateReq | M | 1 |"
+    text = (
+        "**Table 2.4-1: Body**\n| Data type | P | Cardinality |\n| DCMediaUpdateReqId | M | 2 |\n|"
+        " DCMediaUpdateReq | M | 1 |"
+    )
     data = [hit(text.replace("2.4-1", "2.4-10").replace("1 |", "4 |")), hit(text)]
     result = ContextBudget(100).choose(q, data)
     assert len(result) == 1
@@ -138,8 +141,8 @@ def test_list_intro_does_not_swallow_previous_sentences() -> None:
 
     q = ask("At which interval does the receiver perform time averaging in clause 4.2?")
     text = (
-        "2. The receiver shall perform time averaging at 10 ms intervals. For the other modes:\n- use 20 ms.\n"
-        + "Other text. " * 200
+        "2. The receiver shall perform time averaging at 10 ms intervals. For the other modes:\n-"
+        " use 20 ms.\n" + "Other text. " * 200
     )
     p = guarded(100)(q, [hit(text)], 4096)
     assert "perform time averaging at 10 ms intervals." in p.input_prompt

@@ -109,8 +109,16 @@ def freeze(root: Path) -> None:
         "general_candidates": scores,
         "frontier": frontier(scores),
         "shared_specialists": extra,
-        "release": "Match or beat all three on primary accuracy and local score. Match or beat nine on general accuracy and false positives and on accuracy for prior nine, ten combined, eleven and rewrite panels.",
-        "inference": "Exact McNemar tests with Holm adjustment over three primary comparisons. Paired 95% percentile intervals over 20000 family bootstrap draws. Other comparisons descriptive.",
+        "release": (
+            "Match or beat all three on primary accuracy and local score. Match or beat nine on"
+            " general accuracy and false positives and on accuracy for prior nine, ten combined,"
+            " eleven and rewrite panels."
+        ),
+        "inference": (
+            "Exact McNemar tests with Holm adjustment over three primary comparisons. Paired 95%"
+            " percentile intervals over 20000 family bootstrap draws. Other comparisons"
+            " descriptive."
+        ),
     }
     with (root / "p12decision.json").open("x") as stream:
         print(json.dumps(result, default=asdict, indent=2), file=stream)

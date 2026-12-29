@@ -42,7 +42,8 @@ class Comparison:
         fig.text(
             0.025,
             0.82,
-            f"{rows[0]['count']} development questions     •     Same model weights across all runs",
+            f"{rows[0]['count']} development questions     •     Same model weights across all"
+            " runs",
             fontsize=11,
             color=navy,
         )
@@ -77,7 +78,8 @@ class Comparison:
         fig.text(
             0.025,
             0.065,
-            "Two passages combines first-token selection, search within the cited standard and two complete excerpts.",
+            "Two passages combines first-token selection, search within the cited standard and two"
+            " complete excerpts.",
             fontsize=10,
             color=green,
         )

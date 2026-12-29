@@ -35,7 +35,8 @@ def plot(groups: Groups, selected: Profile, target: Path) -> None:
     fig.text(
         0.055,
         0.806,
-        f"Exact evidence in the first five passages   /   {n} synthetic tuning questions   /   One setting varies per panel",
+        f"Exact evidence in the first five passages   /   {n} synthetic tuning questions   /   One"
+        " setting varies per panel",
         color=navy,
         fontsize=11,
     )
@@ -58,7 +59,8 @@ def plot(groups: Groups, selected: Profile, target: Path) -> None:
     fig.text(
         0.055,
         0.05,
-        "Bars show missed questions. Lower is better. Teal marks the selected configuration. Ties use reciprocal rank, then cost.",
+        "Bars show missed questions. Lower is better. Teal marks the selected configuration. Ties"
+        " use reciprocal rank, then cost.",
         color=navy,
         fontsize=10,
     )

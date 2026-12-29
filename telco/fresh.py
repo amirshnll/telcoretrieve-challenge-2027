@@ -67,25 +67,27 @@ def tabular(doc: str, text: str, standard: str, spec: str) -> Iterator[Example]:
         for i, col in enumerate(labels[1:], 1):
             if labels.count(col) != 1 or not re.fullmatch(r"[a-zA-Z][\w ./()-]{0,36}", col):
                 continue
-            entries = [(cells(l)[0], cells(l)[i], l) for l in lines]
+            entries = [(cells(row_text)[0], cells(row_text)[i], row_text) for row_text in lines]
             valid = [
-                (k, v, l)
-                for k, v, l in entries
+                (k, v, row_text)
+                for k, v, row_text in entries
                 if 1 <= len(k) <= 55
                 and 1 <= len(v) <= 60
-                and len(l) < 210
-                and not re.search(r'[*\\<>{}"$;]|\u2014|reserved|n/a|note\b|\.{3}', k + v, re.IGNORECASE)
+                and len(row_text) < 210
+                and not re.search(
+                    r'[*\\<>{}"$;]|\u2014|reserved|n/a|note\b|\.{3}', k + v, re.IGNORECASE
+                )
                 and re.search(r"\w", v)
                 and re.search(r"\w", k)
             ]
-            for k, v, l in valid:
+            for k, v, row_text in valid:
                 if k.casefold() == v.casefold():
                     continue
                 choices = sorted({w for _, w, _ in valid if w.casefold() != v.casefold()})
                 if not choices:
                     continue
                 stem = f'{heading.strip("*# ")}, {labels[0]} "{k}", column "{col}"'
-                yield Example(Fact(doc, spec, "field", stem, v, l, standard), tuple(choices))
+                yield Example(Fact(doc, spec, "field", stem, v, row_text, standard), tuple(choices))
 
 
 def pool_text(doc: str, text: str, standard: str, spec: str) -> Iterator[Example]:
@@ -97,7 +99,8 @@ def pool_text(doc: str, text: str, standard: str, spec: str) -> Iterator[Example
         if f.kind not in {"definition", "quantity"} or reject(f) or flags(f, {f.value}):
             continue
         if re.search(
-            r"\b(?:such|otherwise|thereof|this|above|below|they|its|these|shall not be used as|etc|e\.g|i\.e)\b|\d,\d|[~\u2014]",
+            r"\b(?:such|otherwise|thereof|this|above|below|they|its|these|shall not be used"
+            r" as|etc|e\.g|i\.e)\b|\d,\d|[~\u2014]",
             f.stem,
             re.IGNORECASE,
         ):
@@ -106,7 +109,9 @@ def pool_text(doc: str, text: str, standard: str, spec: str) -> Iterator[Example
             not f.value.split()[0].replace(".", "").isdigit()
             or Decimal(f.value.split()[0]) <= 0
             or not re.fullmatch(
-                r"[\d.]+ (?:bits|octets|bytes|ms|seconds|s|minutes|hours|MHz|kHz|Hz|km|frames|slots|symbols)",
+                r"[\d.]+"
+                r" (?:bits|octets|bytes|ms|seconds|s|minutes|hours|MHz|kHz|Hz|km|frames|slots|"
+                r"symbols)",
                 f.value,
             )
         ):
@@ -117,7 +122,8 @@ def pool_text(doc: str, text: str, standard: str, spec: str) -> Iterator[Example
     for line in sentences(text):
         a = re.fullmatch(r"The ([A-Z][A-Z0-9-]{1,14}) shall ([a-z].{19,145})\.", line.strip())
         if not a or re.search(
-            r"\b(?:he|it|this|above|below|these|following|that case|such|previous|step|etc|e\.g|i\.e)\b|[*|<>;{}$\\#\[\]\u2014]",
+            r"\b(?:he|it|this|above|below|these|following|that"
+            r" case|such|previous|step|etc|e\.g|i\.e)\b|[*|<>;{}$\\#\[\]\u2014]",
             a[2],
             re.IGNORECASE,
         ):

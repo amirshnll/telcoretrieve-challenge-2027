@@ -78,8 +78,10 @@ def verify(root: Path) -> dict[str, int]:
 
 
 def compare_retrieval(left: Path, right: Path) -> None:
-    for l, r in zip(left.read_text().splitlines(), right.read_text().splitlines(), strict=True):
-        a, b = json.loads(l), json.loads(r)
+    for left_line, right_line in zip(
+        left.read_text().splitlines(), right.read_text().splitlines(), strict=True
+    ):
+        a, b = json.loads(left_line), json.loads(right_line)
         if any(a[k] != b[k] for k in ("id", "evidence", "retrieved_texts")):
             raise ValueError("Replay drift")
 
@@ -136,7 +138,8 @@ def figure(charts: dict[str, Paired], path: Path) -> None:
     fig.text(
         0.04,
         0.05,
-        "Blind is the primary comparison. Close and reworded use the same 32 facts. No leaderboard submission.",
+        "Blind is the primary comparison. Close and reworded use the same 32 facts. No leaderboard"
+        " submission.",
         color=navy,
     )
     fig.savefig(path, dpi=150)

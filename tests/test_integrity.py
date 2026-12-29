@@ -19,13 +19,15 @@ def test_value_audit_checks_context_and_contradictions() -> None:
     assert not flags(f, {"10 ms"})
     assert valid_statement(
         f,
-        'The value completing "The UE waits ____ before paging." is 5 ms. (According to 3GPP TS 12.345)',
+        'The value completing "The UE waits ____ before paging." is 5 ms. (According to 3GPP TS'
+        " 12.345)",
         "FALSE",
     )
     assert not valid_statement(f, "An unrelated question.", "FALSE")
     assert not valid_statement(
         f,
-        'The value completing "The UE waits ____ before paging." is 10 ms. (According to 3GPP TS 12.345)',
+        'The value completing "The UE waits ____ before paging." is 10 ms. (According to 3GPP TS'
+        " 12.345)",
         "FALSE",
     )
 

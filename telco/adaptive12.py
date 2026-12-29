@@ -89,7 +89,10 @@ class Router:
                 task = (
                     "Letter only."
                     if q.options
-                    else "Compare each claim with its own source in order. One mismatch means FALSE. Both exact means TRUE. TRUE or FALSE?"
+                    else (
+                        "Compare each claim with its own source in order. One mismatch means FALSE."
+                        " Both exact means TRUE. TRUE or FALSE?"
+                    )
                 )
                 return "pair", emit(q, pair, task, cap)
             return "default", prompt(q, hits, cap)

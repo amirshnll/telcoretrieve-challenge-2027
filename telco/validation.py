@@ -177,7 +177,8 @@ def chart(groups: dict[str, Paired], path: Path) -> None:
     fig.text(
         0.04,
         0.065,
-        "Close and reworded questions share the same 32 facts. These two tests are separate from the 200-question holdout.",
+        "Close and reworded questions share the same 32 facts. These two tests are separate from"
+        " the 200-question holdout.",
         color=navy,
         fontsize=10,
     )

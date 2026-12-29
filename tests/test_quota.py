@@ -24,5 +24,8 @@ def test_numeric_source_with_qualifier() -> None:
 def test_table_later_column() -> None:
     from telco.blind import rows
 
-    text = "**Table 2: Codes**\n| Key | Mode | Value |\n|---|---|---|\n| AA | X | 1 |\n| BB | X | 2 |\n| CC | X | 3 |\n| DD | X | 4 |"
+    text = (
+        "**Table 2: Codes**\n| Key | Mode | Value |\n|---|---|---|\n| AA | X | 1 |\n| BB | X | 2"
+        " |\n| CC | X | 3 |\n| DD | X | 4 |"
+    )
     assert len(list(rows("a", "12.345", "TS", text))) == 4

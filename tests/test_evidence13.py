@@ -41,7 +41,10 @@ def test_numeric_binding() -> None:
 
 
 def test_joint_sources() -> None:
-    s = 'Both entries are exact: Table 1, Key "Release", column "Code" reads "110" and Table 2, Key "Attach", column "Code" reads "120".'
+    s = (
+        'Both entries are exact: Table 1, Key "Release", column "Code" reads "110" and Table 2, Key'
+        ' "Attach", column "Code" reads "120".'
+    )
     a = hit(t)
     other = t.replace("Table 1", "Table 2").replace("Release", "Attach").replace("110", "120")
     assert pair_context(s, [a, hit(other)])

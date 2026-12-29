@@ -21,7 +21,8 @@ def test_avoid_table_of_contents_and_match_the_exact_clause() -> None:
         hit("| 5.2.3 | Required resource limits ..... | 37 |"),
         hit("## 5.2.30 Resource limits\nFor resource limits use Table 5.2.30-1."),
         hit(
-            "## 5.2.3 Resource limits\nThe resource limits are specified in Table 5.2.3-2. See Annex B."
+            "## 5.2.3 Resource limits\nThe resource limits are specified in Table 5.2.3-2. See"
+            " Annex B."
         ),
     ]
     p = arguments(["--output", "run", "--structured-budget", "100"]).builder(q, docs, 4096)
@@ -30,7 +31,10 @@ def test_avoid_table_of_contents_and_match_the_exact_clause() -> None:
 
 
 def test_project_a_unique_row_and_fallback_for_unrelated_questions() -> None:
-    table = "| Attribute | Type | Cardinality |\n| requestBody | JSON | 1 |\n| otherData | Binary | 0..1 |"
+    table = (
+        "| Attribute | Type | Cardinality |\n| requestBody | JSON | 1 |\n| otherData | Binary |"
+        " 0..1 |"
+    )
     q = ChallengeQuestion(
         "q", "What is the cardinality of requestBody in Table 3.2-1?", {"A": "1", "B": "0..1"}
     )

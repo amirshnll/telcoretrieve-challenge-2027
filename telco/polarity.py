@@ -19,14 +19,16 @@ from telco.spans import parse
 MODAL = re.compile(r"\b(?:shall|should|may|must)\b", re.IGNORECASE)
 QUOTED = re.compile(r'"([^"]+)"')
 FORCE = re.compile(
-    r"\b(?:requirement|permission|recommendation|obligation|mandatory|permitted|optional)\b", re.IGNORECASE
+    r"\b(?:requirement|permission|recommendation|obligation|mandatory|permitted|optional)\b",
+    re.IGNORECASE,
 )
 
 
 def scope(text: str) -> int | None:
     outer = QUOTED.sub('""', text).casefold()
     if EXCEPT.search(outer) or re.search(
-        r"\b(?:impossible|unless|neither|cannot|without|never|no|except)\b|\b(?:shall|must|may|should)\s+not\b",
+        r"\b(?:impossible|unless|neither|cannot|without|never|no|except)\b|\b(?:shall|must|may|"
+        r"should)\s+not\b",
         outer,
     ):
         return None

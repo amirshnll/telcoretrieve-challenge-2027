@@ -33,8 +33,24 @@ def table(headers: list[str], rows: list[list[str]]) -> str:
 
 
 def page(title: str, body: str, image: str) -> str:
-    style = """body{font:16px/1.95 Tahoma,sans-serif;background:#f2f6f7;color:#122d44;margin:0}main{max-width:1020px;margin:auto;padding:3vw}h1{font-size:1.75rem}h2{font-size:1.2rem;margin-top:2rem;color:#006d68}p{max-width:90ch}img{width:100%;margin-top:1.6rem;border-radius:12px}div{overflow:auto;background:white;border-radius:12px}table{width:100%;white-space:nowrap;border-collapse:collapse;font-variant-numeric:tabular-nums}th{background:#173652;color:white}td,th{padding:.52rem .9rem;text-align:center;border-bottom:1px solid #e6edef}td{direction:ltr}tr:last-child{background:#dcf4ed}b{color:#006d68}@media print{body{background:white}div,img{break-inside:avoid}h2{break-after:avoid}}"""
-    return f'<!doctype html><html dir="rtl" lang="fa"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title><style>{style}</style><main><h1>{escape(title)}</h1>{body}<img alt="مقایسه دقت و مصرف" src="data:image/png;base64,{image}"></main></html>'
+    style = (
+        "body{font:16px/1.95 Tahoma,sans-serif;background:#f2f6f7;color:#122d44;margin:0}main"
+        "{max-width:1020px;margin:auto;padding:3vw}h1{font-size:1.75rem}h2{font-size:1.2rem;"
+        "margin-top:2rem;color:#006d68}p{max-width:90ch}img{width:100%;margin-top:1.6rem;"
+        "border-radius:12px}div{overflow:auto;background:white;border-radius:12px}table"
+        "{width:100%;white-space:nowrap;border-collapse:collapse;"
+        "font-variant-numeric:tabular-nums}th{background:#173652;color:white}td,th"
+        "{padding:.52rem .9rem;text-align:center;border-bottom:1px solid #e6edef}td"
+        "{direction:ltr}tr:last-child{background:#dcf4ed}b{color:#006d68}@media print{body"
+        "{background:white}div,img{break-inside:avoid}h2{break-after:avoid}}"
+    )
+    return (
+        '<!doctype html><html dir="rtl" lang="fa"><meta charset="utf-8"><meta name="viewport"'
+        ' content="width=device-width,'
+        f' initial-scale=1"><title>{escape(title)}</title><style>{style}</style><main><h1>'
+        f"{escape(title)}</h1>{body}<img"
+        f' alt="مقایسه دقت و مصرف" src="data:image/png;base64,{image}"></main></html>'
+    )
 
 
 def draw(rows: list[Row], history: list[tuple[str, float, float]], out: Path) -> None:
@@ -44,7 +60,8 @@ def draw(rows: list[Row], history: list[tuple[str, float, float]], out: Path) ->
     fig.text(
         0.055,
         0.85,
-        "Synthetic evaluation   •   200 new questions   •   200 standard families   •   Local scores only",
+        "Synthetic evaluation   •   200 new questions   •   200 standard families   •   Local"
+        " scores only",
         color=muted,
         fontsize=12,
     )
@@ -112,7 +129,8 @@ def draw(rows: list[Row], history: list[tuple[str, float, float]], out: Path) ->
     fig.text(
         0.055,
         0.075,
-        "P09 to P13 are historical checks. P14 is the new evaluation. Each point compares the same questions.",
+        "P09 to P13 are historical checks. P14 is the new evaluation. Each point compares the same"
+        " questions.",
         color=muted,
         fontsize=11,
     )
@@ -143,9 +161,16 @@ def report(out: Path) -> None:
     low, high = s["ci95"]["score"]
     mc, tf = main["formats"]["mc"], main["formats"]["tf"]
     status = "حفظ فاز ۱۳" if d["recommendation"] == "retain" else "بررسی فاز ۱۴"
-    content = f"""<p><b>پیشنهاد فعلی، {status}</b>. در ۲۰۰ سؤال تازه، فاز ۱۴ توانست {x["fixed"]} خطای فاز ۱۳ را اصلاح کند و {x["introduced"]} پاسخ درست را از دست داد. صرفه‌جویی میانگین توکن {x["token_savings_pct"]:.2f}٪ بود.</p>
-    <p>اختلاف امتیاز محلی <bdi>{x["score_delta"]:+.3f}</bdi> با بازهٔ ۹۵ درصدی <bdi>[{low:.3f}, {high:.3f}]</bdi> است. آزمون مک‌نمار با اصلاح هولم برای دقت <bdi>p = {s["holm"]:.3f}</bdi> داد. بازه‌ها از ۲۰ هزار بازنمونه‌گیری بر حسب خانوادهٔ استاندارد به دست آمده‌اند.</p>
-    <h2>شش نسخه روی یک مجموعهٔ ثابت</h2>"""
+    content = (
+        f'<p><b>پیشنهاد فعلی، {status}</b>. در ۲۰۰ سؤال تازه، فاز ۱۴ توانست {x["fixed"]} '
+        f'خطای فاز ۱۳ را اصلاح کند و {x["introduced"]} پاسخ درست را از دست داد. صرفه‌جویی '
+        f'میانگین توکن {x["token_savings_pct"]:.2f}٪ بود.</p>\n'
+        f'    <p>اختلاف امتیاز محلی <bdi>{x["score_delta"]:+.3f}</bdi> با بازهٔ ۹۵ درصدی '
+        f"<bdi>[{low:.3f}, {high:.3f}]</bdi> است. آزمون مک‌نمار با اصلاح هولم برای دقت <bdi>"
+        f'p = {s["holm"]:.3f}</bdi> داد. بازه‌ها از ۲۰ هزار بازنمونه‌گیری بر حسب خانوادهٔ '
+        "استاندارد به دست آمده‌اند.</p>\n"
+        "    <h2>شش نسخه روی یک مجموعهٔ ثابت</h2>"
+    )
     content += table(
         ["فاز", "درست از ۲۰۰", "چندگزینه‌ای از ۱۰۰", "درست/غلط از ۱۰۰", "توکن کل", "امتیاز محلی"],
         [
@@ -188,7 +213,12 @@ def report(out: Path) -> None:
         ],
     )
     e = d["history"]["original_errors"]
-    content += f"""<p>از ۲۶ خطای تولید فاز ۱۳، تعداد {e["fixed"]} مورد رفع شد. تعداد {e["persistent"]} خطا در هر سه اجرا، شامل پرامپت خنثی با همان متن مرجع، باقی ماند. آزمایش محافظ نقل‌قول پس از مشاهدهٔ افت، جدا از نسخهٔ ثابت انجام شد و در جدول بالا وارد نشده است.</p><h2>پایداری در برابر بازنویسی</h2>"""
+    content += (
+        f'<p>از ۲۶ خطای تولید فاز ۱۳، تعداد {e["fixed"]} مورد رفع شد. تعداد '
+        f'{e["persistent"]} خطا در هر سه اجرا، شامل پرامپت خنثی با همان متن مرجع، باقی ماند. '
+        "آزمایش محافظ نقل‌قول پس از مشاهدهٔ افت، جدا از نسخهٔ ثابت انجام شد و در جدول بالا "
+        "وارد نشده است.</p><h2>پایداری در برابر بازنویسی</h2>"
+    )
     content += table(
         ["فاز", "پاسخ تغییرکرده", "هر دو درست", "دقت بازنویسی", "توافق"],
         [
@@ -203,7 +233,15 @@ def report(out: Path) -> None:
         ],
     )
     a = main["summary"]["14"]["errors"]
-    content += f"""<h2>منشأ خطا و تصمیم آموزش</h2><p>از خطاهای فاز ۱۴، تعداد {a.get("generator", 0)} مورد با وجود شاهد در پرامپت، {a.get("compression", 0)} مورد با حذف شاهد و {a.get("retrieval", 0)} مورد با نبود شاهد در نتایج بازیابی ثبت شد. این دسته‌بندی بر حضور لفظی شاهد تکیه دارد. در {d["tuning"]["wrong_all_controls_and_rewrites"]} مورد، پاسخ با وجود شاهد در پرامپت اصلی و در تمام کنترل‌ها و بازنویسی‌ها اشتباه بود. این نمونه‌ها برای اثبات سود آموزش کافی نیستند. وزن‌ها ثابت ماندند.</p><h2>۱۰۰ سؤال رسمی بدون برچسب</h2>"""
+    content += (
+        f'<h2>منشأ خطا و تصمیم آموزش</h2><p>از خطاهای فاز ۱۴، تعداد {a.get("generator", 0)} '
+        f'مورد با وجود شاهد در پرامپت، {a.get("compression", 0)} مورد با حذف شاهد و '
+        f'{a.get("retrieval", 0)} مورد با نبود شاهد در نتایج بازیابی ثبت شد. این دسته‌بندی '
+        f'بر حضور لفظی شاهد تکیه دارد. در {d["tuning"]["wrong_all_controls_and_rewrites"]} '
+        "مورد، پاسخ با وجود شاهد در پرامپت اصلی و در تمام کنترل‌ها و بازنویسی‌ها اشتباه "
+        "بود. این نمونه‌ها برای اثبات سود آموزش کافی نیستند. وزن‌ها ثابت ماندند.</p><h2>۱۰۰ "
+        "سؤال رسمی بدون برچسب</h2>"
+    )
     content += table(
         ["فاز", "تعداد فراخوانی", "توکن کل", "بیشترین توکن متن شاهد"],
         [
@@ -211,7 +249,12 @@ def report(out: Path) -> None:
             for k, v in d["official"]["runs"].items()
         ],
     )
-    content += "<p>این گزارش هیچ امتیاز رسمی یا رتبه‌ای را پیش‌بینی نمی‌کند. توزیع تعداد گزینه‌ها با مسابقه یکسان است. سؤال‌های تولیدی از متن اسناد گرفته شده‌اند و تنوع زبانی و موضوعی محدودتری دارند. بازنویسی‌ها واقعیت‌های تکراری‌اند. زمان بازپخش شواهد با اجرای کامل قابل مقایسه نیست. هیچ فایلی در زین‌دی ثبت نشد.</p>"
+    content += (
+        "<p>این گزارش هیچ امتیاز رسمی یا رتبه‌ای را پیش‌بینی نمی‌کند. توزیع تعداد گزینه‌ها با"
+        " مسابقه یکسان است. سؤال‌های تولیدی از متن اسناد گرفته شده‌اند و تنوع زبانی و موضوعی"
+        " محدودتری دارند. بازنویسی‌ها واقعیت‌های تکراری‌اند. زمان بازپخش شواهد با اجرای کامل قابل"
+        " مقایسه نیست. هیچ فایلی در زین‌دی ثبت نشد.</p>"
+    )
     (out / "dashboard.html").write_text(
         page("گزارش فاز ۱۴ | TelcoRetrieve", content, base64.b64encode(image.read_bytes()).decode())
     )

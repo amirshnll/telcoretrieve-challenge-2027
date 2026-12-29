@@ -8,7 +8,10 @@ def hit(text: str) -> SearchResult:
 
 
 def test_transposed_frequency_and_ambiguity() -> None:
-    t = "Table B.2: Sample count\n| Sampling rate | 8000 Hz | 16000 Hz |\n| --- | --- | --- |\n| Offset (samples) | 5 | 12 |"
+    t = (
+        "Table B.2: Sample count\n| Sampling rate | 8000 Hz | 16000 Hz |\n| --- | --- | --- |\n|"
+        " Offset (samples) | 5 | 12 |"
+    )
     q = "What is the offset in samples at 16 kHz according to Table B.2?"
     assert "16000 Hz" in table(q, [hit(t)]) and "12" in table(q, [hit(t)])
     assert not table(q, [hit(t), hit(t.replace("12", "13"))])
@@ -16,7 +19,10 @@ def test_transposed_frequency_and_ambiguity() -> None:
 
 
 def test_follow_one_explicit_link_only() -> None:
-    s = "Table 1: Rules\n| Procedure | Reference |\n|---|---|\n| Release | Table 4 |\nTable 4: Codes\n| Procedure | Code |\n|---|---|\n| Release | 110 |\n| Other | 101 |"
+    s = (
+        "Table 1: Rules\n| Procedure | Reference |\n|---|---|\n| Release | Table 4 |\nTable 4:"
+        " Codes\n| Procedure | Code |\n|---|---|\n| Release | 110 |\n| Other | 101 |"
+    )
     body = table('Which code applies to "Release" in Table 1?', [hit(s)])
     assert "110" in body and "Table 4" in body and "101" not in body
     assert "110" not in table(

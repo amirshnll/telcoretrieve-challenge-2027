@@ -54,8 +54,11 @@ class Assisted:
             updated = " ".join(
                 [*TABLE.findall(stem), *re.findall(r'"([^"]+)"', stem), updated, "table"]
             )
-        elif not weak and updated == stem or not weak and len(content(stem) & features(first[0].text)) >= 0.68 * max(
-            1, len(content(stem))
+        elif (
+            not weak
+            and updated == stem
+            or not weak
+            and len(content(stem) & features(first[0].text)) >= 0.68 * max(1, len(content(stem)))
         ):
             return first
         elif updated == stem:
@@ -75,7 +78,9 @@ def concise(stem: str, body: str) -> str:
     lines = [line for line in body.splitlines() if line.strip()]
     if any(
         re.match(
-            r"^(?:#|\*\*|however|unless|except|otherwise|in that case|provided that|but\b)", s, re.IGNORECASE
+            r"^(?:#|\*\*|however|unless|except|otherwise|in that case|provided that|but\b)",
+            s,
+            re.IGNORECASE,
         )
         for s in lines
     ):

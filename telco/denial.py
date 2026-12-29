@@ -53,7 +53,8 @@ def normalize(q: ChallengeQuestion, hits: list[SearchResult], cap: int) -> Promp
         return emit(
             q,
             body,
-            f"The two negatives cancel.\nSource word: {words[0]}\nProposed word: {proposed}\nAre these words the same? TRUE or FALSE?",
+            f"The two negatives cancel.\nSource word: {words[0]}\nProposed word: {proposed}\nAre"
+            " these words the same? TRUE or FALSE?",
             cap,
         )
     return policy("neg")(q, hits, cap)

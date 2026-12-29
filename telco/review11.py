@@ -87,7 +87,11 @@ def diagnostic_row(phase: str, counts: dict[str, int]) -> str:
     tp, tn, fp, fn = [counts[k] for k in ("tp", "tn", "fp", "fn")]
     if min(tp + fn, tn + fp) <= 0:
         raise ValueError("Undefined rate")
-    return f"<tr><td>{phase}</td><td>{number(fp)}</td><td>{metric(100 * fp / (fp + tn))}٪</td><td>{number(fn)}</td><td>{metric(100 * fn / (fn + tp))}٪</td><td>{number(tp)}</td><td>{number(tn)}</td></tr>"
+    return (
+        f"<tr><td>{phase}</td><td>{number(fp)}</td><td>{metric(100 * fp / (fp + tn))}٪</td><td>"
+        f"{number(fn)}</td><td>{metric(100 * fn / (fn + tp))}٪</td><td>{number(tp)}</td><td>"
+        f"{number(tn)}</td></tr>"
+    )
 
 
 def chart(series: list[list[Summary]], out: Path) -> None:
@@ -129,7 +133,8 @@ def chart(series: list[list[Summary]], out: Path) -> None:
     fig.text(
         0.045,
         0.047,
-        "Synthetic Release 19 examples. Historical controls reuse ranked passages. Official questions have no labels and are excluded.",
+        "Synthetic Release 19 examples. Historical controls reuse ranked passages. Official"
+        " questions have no labels and are excluded.",
         color="#143450",
         fontsize=10,
     )
@@ -167,10 +172,15 @@ def extra(counts: list[int], n: int, gained: int, lost: int) -> str:
     ):
         raise ValueError("Inconsistent supplementary results")
     row = "<tr>" + "".join("<td>" + number(c) + "</td>" for c in counts) + "</tr>"
-    return f"""<section><h2>آزمایش تکمیلی نفی مضاعف</h2>
-<p>در {number(n)} سؤال تازه از خانواده‌های توسعه، شواهد پنج‌گانهٔ بازیابی‌شده با BM25 برای هر چهار پرامپت یکسان بود. اعداد جدول تعداد پاسخ‌های درست هستند.</p>
-{table(["پرامپت ۹", "پرامپت ۱۰", "پرامپت ۱۱", "اصلاح آزمایشی"], row)}
-<p>اصلاح آزمایشی نسبت به پرامپت فاز یازدهم {number(gained)} خطا را اصلاح کرد و {number(lost)} پاسخ درست را از دست داد. این آزمایش پس از مشاهدهٔ افت اولیه طراحی شد و در انتخاب نسخه یا امتیاز ۲۰۰ سؤال اصلی دخالت ندارد.</p></section>"""
+    return (
+        "<section><h2>آزمایش تکمیلی نفی مضاعف</h2>\n"
+        f"<p>در {number(n)} سؤال تازه از خانواده‌های توسعه، شواهد پنج‌گانهٔ بازیابی‌شده با "
+        "BM25 برای هر چهار پرامپت یکسان بود. اعداد جدول تعداد پاسخ‌های درست هستند.</p>\n"
+        f'{table(["پرامپت ۹", "پرامپت ۱۰", "پرامپت ۱۱", "اصلاح آزمایشی"], row)}\n'
+        f"<p>اصلاح آزمایشی نسبت به پرامپت فاز یازدهم {number(gained)} خطا را اصلاح کرد و "
+        f"{number(lost)} پاسخ درست را از دست داد. این آزمایش پس از مشاهدهٔ افت اولیه طراحی "
+        "شد و در انتخاب نسخه یا امتیاز ۲۰۰ سؤال اصلی دخالت ندارد.</p></section>"
+    )
 
 
 def addition(root: Path) -> str:
@@ -236,7 +246,11 @@ def report(out: Path) -> None:
     for i, p in enumerate(("9", "10")):
         a, b = core["bootstrap95"][p]["accuracy_pp"]
         pair = groups[0][p]
-        intervals += f"<p>در مقایسه با فاز {number(int(p))}، {number(pair.gained)} پاسخ اصلاح و {number(pair.lost)} پاسخ درست از دست رفت. بازهٔ اطمینان ۹۵٪ تغییر دقت از <bdi>{metric(a)}</bdi> تا <bdi>{metric(b)}</bdi> واحد درصد بود.</p>"
+        intervals += (
+            f"<p>در مقایسه با فاز {number(int(p))}، {number(pair.gained)} پاسخ اصلاح و"
+            f" {number(pair.lost)} پاسخ درست از دست رفت. بازهٔ اطمینان ۹۵٪ تغییر دقت از"
+            f" <bdi>{metric(a)}</bdi> تا <bdi>{metric(b)}</bdi> واحد درصد بود.</p>"
+        )
     dev = data["development"]
     names = {
         "dev9": "فاز نهم",
@@ -251,29 +265,93 @@ def report(out: Path) -> None:
     practice = ""
     for key, label in names.items():
         s = Summary(**dev["trials"][key]["summary"])
-        practice += f"<tr><td>{label}</td><td>{number(s.correct)}</td><td>{metric(s.accuracy)}</td><td>{metric(s.tokens / s.n)}</td><td>{metric(s.score)}</td></tr>"
-    html = f"""<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>گزارش فاز یازدهم</title>
-<style>{STYLE}.latest{{background:#e8f7f1;font-weight:bold;color:#075b50}}header bdi{{font-size:15px}}summary{{font-size:17px}}</style>
-<main><header><bdi>TelcoRetrieve / Release 19</bdi><h1>{headline(data["promote"])}</h1>
-<p>آزمون جدید شامل ۲۰۰ سؤال از ۱۴۷ خانوادهٔ جدید است. ۱۶۰ سؤال درست‌وغلط و ۴۰ سؤال چهارگزینه‌ای برای ارزیابی نفی و معنای افعال وجهی طراحی شدند.</p>
-{intervals}</header>
-<section><h2>مقایسهٔ سه نسخه</h2>{table(HEAD, main)}
-<p>دقت به درصد، توکن به میانگین کل پرامپت و امتیاز طبق فرمول مسابقه روی داده‌های مصنوعی محاسبه شده است. در آزمون‌های قبلی، فاز یازدهم با بازپخش شواهد رتبه‌بندی‌شدهٔ فاز نهم آزمایش شد. برای آزمون جدید هر سه نسخه بازیابی کامل داشتند.</p></section>
-<section><h2>آزمون تخصصی جدید</h2>{table(HEAD, style)}
-<p>چهار ردیف اول، بخش درست‌وغلط را تشکیل می‌دهند. هر گروه ۲۰ گزارهٔ درست و ۲۰ گزارهٔ نادرست دارد.</p>
-{table(HEAD, words)}<p>فراوانی واژه‌ها متفاوت است. برای سنجش معنای وجهی، shall و must الزام، may اجازه و should توصیه در نظر گرفته شدند. سؤال‌های نقل‌قول به خود واژه حساس‌اند.</p></section>
-<section><h2>الگوی خطا در ۱۶۰ گزاره</h2>{table(["فاز", "مثبت کاذب", "نرخ مثبت کاذب", "منفی کاذب", "نرخ منفی کاذب", "مثبت صحیح", "منفی صحیح"], binary)}
-<p>مثبت کاذب یعنی گزارهٔ نادرست پذیرفته شده و منفی کاذب یعنی گزارهٔ درست رد شده است.</p>
-<h3>منشأ احتمالی خطا در کل آزمون</h3>{table(["فاز", "شاهد در بازیابی", "شاهد در پرامپت", "خطای بازیابی", "خطای فشرده‌سازی", "خطای مولد"], diag)}
-<p>تشخیص منشأ خطا بر پایهٔ تطبیق متن شاهد است. عبارت‌های معادل می‌توانند نتیجه را تغییر دهند.</p></section>
-<section><h2>۱۰۰ سؤال رسمی</h2>{table(["فاز", "کل توکن", "میانگین", "بازیابی (ثانیه)", "کل اجرا (ثانیه)", "فراخوانی", "تغییر پاسخ نسبت به ۹"], official)}
-<p>کلید پاسخ رسمی در دسترس نیست. بار هم‌زمان سرور بین اجراها متفاوت بود. هیچ نتیجه‌ای به Zindi ارسال نشد.</p></section>
-<details open><summary>دو جدول و دو بند</summary>{table(HEAD, multi)}{table(["فاز", "بازیابی هر دو شاهد از ۳۲", "حفظ هر دو در پرامپت"], hits)}
-<p>در این ۳۲ مورد فاز دهم از شواهد فاز نهم استفاده کرد. آزمون تکمیلی قبلی شامل چهار ردیف از یک جفت جدول و شش حکم است که هرکدام دو بار پرسیده شدند.</p></details>
-<details><summary>توسعه و بررسی ضرورت آموزش تکمیلی</summary>{table(["روش", "درست از ۸۰", "دقت", "توکن", "امتیاز"], practice)}
-<p>در {number(dev["flipped"])} مورد، ترتیب دو شاهد جابه‌جا شد و پاسخ {number(dev["order"]["changed"])} سؤال تغییر کرد. خطای مولد در {number(dev["persistent"]["persistent_generator"])} سؤال در تمام هشت اجرا پایدار بود. آموزش تکمیلی انجام نشد.</p></details>
-<details><summary>خطاهای سؤال‌به‌سؤال در آزمون جدید</summary>{misses(out / "changes.csv")}</details>
-{addition(out.parent)}<footer>بازه‌ها از ۲۰ هزار بار نمونه‌گیری مجدد از خانواده‌های استاندارد به دست آمده‌اند. معیار پذیرش شامل حفظ دقت و امتیاز آزمون اصلی در برابر هر دو مرجع، حداقل دقت ۸۰٪ و حفظ دقت فاز نهم روی دو مجموعهٔ قبلی و بازنویسی‌هاست.</footer></main></html>"""
+        practice += (
+            f"<tr><td>{label}</td><td>{number(s.correct)}</td><td>{metric(s.accuracy)}</td><td>"
+            f"{metric(s.tokens / s.n)}</td><td>{metric(s.score)}</td></tr>"
+        )
+    html = (
+        '<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta '
+        'name="viewport" content="width=device-width, initial-scale=1"><title>گزارش فاز '
+        "یازدهم</title>\n"
+        f"<style>{STYLE}.latest{{background:#e8f7f1;font-weight:bold;color:#075b50}}header "
+        f"bdi{{font-size:15px}}summary{{font-size:17px}}</style>\n"
+        f'<main><header><bdi>TelcoRetrieve / Release 19</bdi><h1>{headline(data["promote"])}'
+        "</h1>\n"
+        "<p>آزمون جدید شامل ۲۰۰ سؤال از ۱۴۷ خانوادهٔ جدید است. ۱۶۰ سؤال درست‌وغلط و ۴۰ سؤال "
+        "چهارگزینه‌ای برای ارزیابی نفی و معنای افعال وجهی طراحی شدند.</p>\n"
+        f"{intervals}</header>\n"
+        f"<section><h2>مقایسهٔ سه نسخه</h2>{table(HEAD, main)}\n"
+        "<p>دقت به درصد، توکن به میانگین کل پرامپت و امتیاز طبق فرمول مسابقه روی داده‌های "
+        "مصنوعی محاسبه شده است. در آزمون‌های قبلی، فاز یازدهم با بازپخش شواهد "
+        "رتبه‌بندی‌شدهٔ فاز نهم آزمایش شد. برای آزمون جدید هر سه نسخه بازیابی کامل داشتند."
+        "</p></section>\n"
+        f"<section><h2>آزمون تخصصی جدید</h2>{table(HEAD, style)}\n"
+        "<p>چهار ردیف اول، بخش درست‌وغلط را تشکیل می‌دهند. هر گروه ۲۰ گزارهٔ درست و ۲۰ "
+        "گزارهٔ نادرست دارد.</p>\n"
+        f"{table(HEAD, words)}<p>فراوانی واژه‌ها متفاوت است. برای سنجش معنای وجهی، shall و "
+        "must الزام، may اجازه و should توصیه در نظر گرفته شدند. سؤال‌های نقل‌قول به خود "
+        "واژه حساس‌اند.</p></section>\n"
+        "<section><h2>الگوی خطا در ۱۶۰ گزاره</h2>"
+        f"""{table(
+            [
+                "فاز",
+                "مثبت کاذب",
+                "نرخ مثبت کاذب",
+                "منفی کاذب",
+                "نرخ منفی کاذب",
+                "مثبت صحیح",
+                "منفی صحیح",
+            ],
+            binary,
+        )}\n"""
+        "<p>مثبت کاذب یعنی گزارهٔ نادرست پذیرفته شده و منفی کاذب یعنی گزارهٔ درست رد شده "
+        "است.</p>\n"
+        "<h3>منشأ احتمالی خطا در کل آزمون</h3>"
+        f"""{table(
+            [
+                "فاز",
+                "شاهد در بازیابی",
+                "شاهد در پرامپت",
+                "خطای بازیابی",
+                "خطای فشرده‌سازی",
+                "خطای مولد",
+            ],
+            diag,
+        )}\n"""
+        "<p>تشخیص منشأ خطا بر پایهٔ تطبیق متن شاهد است. عبارت‌های معادل می‌توانند نتیجه را "
+        "تغییر دهند.</p></section>\n"
+        "<section><h2>۱۰۰ سؤال رسمی</h2>"
+        f"""{table(
+            [
+                "فاز",
+                "کل توکن",
+                "میانگین",
+                "بازیابی (ثانیه)",
+                "کل اجرا (ثانیه)",
+                "فراخوانی",
+                "تغییر پاسخ نسبت به ۹",
+            ],
+            official,
+        )}\n"""
+        "<p>کلید پاسخ رسمی در دسترس نیست. بار هم‌زمان سرور بین اجراها متفاوت بود. هیچ "
+        "نتیجه‌ای به Zindi ارسال نشد.</p></section>\n"
+        f"<details open><summary>دو جدول و دو بند</summary>{table(HEAD, multi)}"
+        f'{table(["فاز", "بازیابی هر دو شاهد از ۳۲", "حفظ هر دو در پرامپت"], hits)}\n'
+        "<p>در این ۳۲ مورد فاز دهم از شواهد فاز نهم استفاده کرد. آزمون تکمیلی قبلی شامل "
+        "چهار ردیف از یک جفت جدول و شش حکم است که هرکدام دو بار پرسیده شدند.</p></details>\n"
+        "<details><summary>توسعه و بررسی ضرورت آموزش تکمیلی</summary>"
+        f'{table(["روش", "درست از ۸۰", "دقت", "توکن", "امتیاز"], practice)}\n'
+        f'<p>در {number(dev["flipped"])} مورد، ترتیب دو شاهد جابه‌جا شد و پاسخ '
+        f'{number(dev["order"]["changed"])} سؤال تغییر کرد. خطای مولد در '
+        f'{number(dev["persistent"]["persistent_generator"])} سؤال در تمام هشت اجرا پایدار '
+        "بود. آموزش تکمیلی انجام نشد.</p></details>\n"
+        "<details><summary>خطاهای سؤال‌به‌سؤال در آزمون جدید</summary>"
+        f'{misses(out / "changes.csv")}</details>\n'
+        f"{addition(out.parent)}<footer>بازه‌ها از ۲۰ هزار بار نمونه‌گیری مجدد از "
+        "خانواده‌های استاندارد به دست آمده‌اند. معیار پذیرش شامل حفظ دقت و امتیاز آزمون "
+        "اصلی در برابر هر دو مرجع، حداقل دقت ۸۰٪ و حفظ دقت فاز نهم روی دو مجموعهٔ قبلی و "
+        "بازنویسی‌هاست.</footer></main></html>"
+    )
     with (out / "dashboard.html").open("x") as stream:
         print(html, file=stream)
 

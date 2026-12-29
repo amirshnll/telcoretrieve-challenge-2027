@@ -126,11 +126,20 @@ def format_evidence(
                 f"Options:\n{options}\n\nMatch exact values and units. Answer with the letter only."
             )
         else:
-            task = f"Options:\n{options}\n\nMatch the exact value and units in the passage. Answer with only the letter of the correct option."
+            task = (
+                f"Options:\n{options}\n\nMatch the exact value and units in the passage. Answer"
+                " with only the letter of the correct option."
+            )
     elif direct:
-        task = "Verify the entire statement. If any entity, action, condition or value differs, answer FALSE. Otherwise answer TRUE."
+        task = (
+            "Verify the entire statement. If any entity, action, condition or value differs, answer"
+            " FALSE. Otherwise answer TRUE."
+        )
     else:
-        task = "Verify the entire statement. If the entity, action, condition or value differs from the passage, answer FALSE. Otherwise answer TRUE."
+        task = (
+            "Verify the entire statement. If the entity, action, condition or value differs from"
+            " the passage, answer FALSE. Otherwise answer TRUE."
+        )
     while spans:
         evidence = "\n".join(spans)
         text = f"{preamble}Passages:\n{evidence}\n\nQuestion: {q.question}\n\n{task}"

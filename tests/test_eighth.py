@@ -60,7 +60,10 @@ def test_preserve_entities_and_exceptions() -> None:
         "The UE reports activity to the mobility management entity and visitor location register.",
         {},
     )
-    s = "The UE reports activity to the VLR.\nThe UE shall notify the MME and VLR of subsequent activity. However, emergency calls are excluded."
+    s = (
+        "The UE reports activity to the VLR.\nThe UE shall notify the MME and VLR of subsequent"
+        " activity. However, emergency calls are excluded."
+    )
     content = evidence(q, [hit(s)])
     assert "MME and VLR" in content and "emergency calls" in content
     assert count_tokens(content) <= 150

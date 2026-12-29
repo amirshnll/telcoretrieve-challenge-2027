@@ -30,7 +30,9 @@ def extract(f: Fact, text: str) -> set[str]:
         return alternatives(f, text)
     if f.stem not in text:
         return set()
-    return set(re.findall(r"^\*\*([^*\n]+):\*\* " + re.escape(f.stem) + r"\.*[ \t]*$", text, re.MULTILINE))
+    return set(
+        re.findall(r"^\*\*([^*\n]+):\*\* " + re.escape(f.stem) + r"\.*[ \t]*$", text, re.MULTILINE)
+    )
 
 
 def unique(a: set[str], b: set[str]) -> None:
@@ -41,8 +43,8 @@ def unique(a: set[str], b: set[str]) -> None:
 def audit(root: Path) -> dict[str, object]:
     used, dev, old = prior(root)
     for name in ("practice", "natural"):
-        for l in (root / "p9set" / name / "provenance.jsonl").read_text().splitlines():
-            raw = json.loads(l)
+        for json_line in (root / "p9set" / name / "provenance.jsonl").read_text().splitlines():
+            raw = json.loads(json_line)
             raw.pop("ID")
             f = Fact(**raw)
             used.add(f.family)

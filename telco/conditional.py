@@ -22,7 +22,8 @@ from telco.tabular import TABLE
 def reference_only(text: str) -> bool:
     return bool(
         re.search(
-            r"\b(?:as (?:specified|defined|described|given|stated)|according to|refer to|see) in\s+(?:subclause|clause|section)\b",
+            r"\b(?:as (?:specified|defined|described|given|stated)|according to|refer to|see)"
+            r" in\s+(?:subclause|clause|section)\b",
             text,
             re.IGNORECASE,
         )
@@ -40,7 +41,9 @@ class Router:
             TABLE.search(q)
             or enriched(q) != q
             or Reference.identifiers(q)
-            or re.search(r"\b(?:define[sd]?|term|definition|concept|denotes|column)\b", q, re.IGNORECASE)
+            or re.search(
+                r"\b(?:define[sd]?|term|definition|concept|denotes|column)\b", q, re.IGNORECASE
+            )
         ):
             return RankedSearch(self.base, self.path, self.profile)(q)
         return Search(self.base, self.path, self.profile)(q)

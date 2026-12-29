@@ -29,7 +29,9 @@ def gate(stem: str) -> str:
     if (
         EXCEPT.search(stem)
         or NEG.search(stem)
-        or re.search(r"\b(?:if|unless|except|otherwise|only if|provided that)\b", stem, re.IGNORECASE)
+        or re.search(
+            r"\b(?:if|unless|except|otherwise|only if|provided that)\b", stem, re.IGNORECASE
+        )
     ):
         return "scope"
     if QUOTED.search(stem):
@@ -39,8 +41,15 @@ def gate(stem: str) -> str:
 
 def task(pair: Pair, mode: str) -> str:
     if mode == "strict":
-        return f"Document: {pair.source}\nQuestion: {pair.claim}\nTRUE only for an exact match. TRUE or FALSE?"
-    return f"Source: {pair.source}\nClaim: {pair.claim}\nSame {pair.category if pair.category in ('entity', 'definition') else 'value'}? TRUE or FALSE?"
+        return (
+            f"Document: {pair.source}\nQuestion: {pair.claim}\nTRUE only for an exact match. TRUE"
+            " or FALSE?"
+        )
+    return (
+        f"Source: {pair.source}\nClaim: {pair.claim}\nSame"
+        f" {pair.category if pair.category in ('entity', 'definition') else 'value'}? TRUE or"
+        " FALSE?"
+    )
 
 
 @dataclass(frozen=True)

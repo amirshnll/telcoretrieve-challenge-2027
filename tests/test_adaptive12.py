@@ -51,7 +51,8 @@ def test_fallback() -> None:
 def test_pair() -> None:
     q = ChallengeQuestion(
         "q",
-        f'Both entries are exact: clause 5 uses "may" in "{gap}" and clause 6 uses "shall" in "The core ____ handle the request.".',
+        f'Both entries are exact: clause 5 uses "may" in "{gap}" and clause 6 uses "shall" in "The'
+        ' core ____ handle the request.".',
         {},
     )
     c = hit("The core shall handle the request.")

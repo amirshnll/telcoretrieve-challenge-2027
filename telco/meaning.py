@@ -34,7 +34,21 @@ UNITS = {u: (d, Decimal(v)) for d, units in SCALES.items() for u, v in units.ite
 WORDS = {
     name: str(i)
     for i, name in enumerate(
-        ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
+        [
+            "zero",
+            "one",
+            "two",
+            "three",
+            "four",
+            "five",
+            "six",
+            "seven",
+            "eight",
+            "nine",
+            "ten",
+            "eleven",
+            "twelve",
+        ]
     )
 }
 VALUE = re.compile(

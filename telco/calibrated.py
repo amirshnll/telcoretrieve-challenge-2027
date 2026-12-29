@@ -23,7 +23,10 @@ def calibrated(q: ChallengeQuestion, hits: list[SearchResult], cap: int) -> Prom
         if choices
         else "Compare the stated value exactly. TRUE or FALSE?"
     )
-    content = f"Passages:\n{text}\n\nQuestion: {q.question}{choices}\n\nUnit conversion: {conversion}\n{task}"
+    content = (
+        f"Passages:\n{text}\n\nQuestion: {q.question}{choices}\n\nUnit conversion:"
+        f" {conversion}\n{task}"
+    )
     tokens = count_tokens(content)
     if tokens > min(cap, 4096):
         raise ValueError("Excessive prompt")

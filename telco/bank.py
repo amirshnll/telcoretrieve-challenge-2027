@@ -90,7 +90,11 @@ def author(
         return compose(fact, label, [], rng)
     keys = tuple("ABCDEF"[: len(choices)])
     pool = "\n".join(f"{letter}. {text}" for letter, text in zip(keys, choices, strict=True))
-    prompt = f"Write a telecom quiz distractor. Source: {fact.evidence}\nCorrect term: {fact.value}\nWhich alternative is most plausible but inconsistent with that exact source? Reply with one letter.\n{pool}"
+    prompt = (
+        f"Write a telecom quiz distractor. Source: {fact.evidence}\nCorrect term:"
+        f" {fact.value}\nWhich alternative is most plausible but inconsistent with that exact"
+        f" source? Reply with one letter.\n{pool}"
+    )
     rendered = model.render(prompt)
     result = model.generate(rendered, keys)
     print(

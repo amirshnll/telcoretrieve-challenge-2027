@@ -54,15 +54,19 @@ PROBES = (
         "7 ms",
         "maximum extra one-way algorithmic delay allowed for AMR noise suppression",
         "What is the upper bound on one-way algorithmic delay added by AMR noise suppression?",
-        "How much extra delay in a single direction may the AMR noise reduction stage introduce at most?",
+        "How much extra delay in a single direction may the AMR noise reduction stage introduce at"
+        " most?",
         0,
     ),
     Cases(
         "25.300",
         "20 ms",
-        "minimum TTI required on all uplink and downlink DCH transport channels for DCH enhancements",
-        "How short can the TTI of all DCH transport channels in both directions be for DCH enhancements to apply?",
-        "For enhanced DCH, what lower bound applies to each transmission time interval on the uplink and downlink?",
+        "minimum TTI required on all uplink and downlink DCH transport channels for DCH"
+        " enhancements",
+        "How short can the TTI of all DCH transport channels in both directions be for DCH"
+        " enhancements to apply?",
+        "For enhanced DCH, what lower bound applies to each transmission time interval on the"
+        " uplink and downlink?",
         1,
     ),
     Cases(
@@ -70,15 +74,18 @@ PROBES = (
         "10 ms",
         "length of each of the two subframes used to determine a VAD decision",
         "How long is one of the two subframes required to determine one VAD decision?",
-        "Two segments feed a single voice activity detection decision. What duration belongs to one subframe, rather than the pair?",
+        "Two segments feed a single voice activity detection decision. What duration belongs to one"
+        " subframe, rather than the pair?",
         2,
     ),
     Cases(
         "26.171",
         "20 ms",
         "duration of one speech frame at which the speech coder can switch its bit-rate on command",
-        "How long is each speech frame at which the speech coder can switch its bit-rate upon command?",
-        "For commanded rate changes of the multi-rate speech codec, what is the duration of a single frame?",
+        "How long is each speech frame at which the speech coder can switch its bit-rate upon"
+        " command?",
+        "For commanded rate changes of the multi-rate speech codec, what is the duration of a"
+        " single frame?",
         3,
     ),
 )

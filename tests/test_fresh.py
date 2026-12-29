@@ -9,7 +9,10 @@ from telco.synthesis import Fact
 
 def test_strict_source_and_table_keys() -> None:
     doc = "Rel-19/23_series/23300-j00.md::otel-0.6b::12"
-    text = "**Table 2: Timing**\n| Operation | Interval |\n| --- | --- |\n| Update | 1 ms |\n| Release | 2 ms |"
+    text = (
+        "**Table 2: Timing**\n| Operation | Interval |\n| --- | --- |\n| Update | 1 ms |\n| Release"
+        " | 2 ms |"
+    )
     entries = list(pool_text(doc, text, "TS", "23.300"))
     assert any(e.fact.value == "1 ms" and e.local == ("2 ms",) for e in entries)
     assert not list(pool_text(doc, text.replace("Release", "Update"), "TS", "23.300"))

@@ -74,7 +74,8 @@ def figure(groups: dict[str, Paired], path: Path) -> None:
     fig.text(
         0.04,
         0.05,
-        "Fresh 200 is the primary comparison. Close and reworded share 32 facts. Test.csv has no answer key and is excluded.",
+        "Fresh 200 is the primary comparison. Close and reworded share 32 facts. Test.csv has no"
+        " answer key and is excluded.",
         color=navy,
     )
     fig.savefig(path, dpi=150)
@@ -98,7 +99,23 @@ def report(root: Path, out: Path) -> None:
     with (out / "changes.csv").open("x", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow(
-            ["sample", "id", "family", "topic", "kind", "correct8", "correct9", "tokens8", "tokens9", "outcome8", "outcome9", "retained8", "retained9", "support8", "support9"]
+            [
+                "sample",
+                "id",
+                "family",
+                "topic",
+                "kind",
+                "correct8",
+                "correct9",
+                "tokens8",
+                "tokens9",
+                "outcome8",
+                "outcome9",
+                "retained8",
+                "retained9",
+                "support8",
+                "support9",
+            ]
         )
         for name, (source, left, right) in PAIRS.items():
             dataset = Dataset.load(root / source)

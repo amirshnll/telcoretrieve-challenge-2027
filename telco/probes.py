@@ -20,7 +20,8 @@ CODE = "Rel-19/26_series/26264-j20.md::otel-0.6b::"
 
 def conditions(spec: str, doc: str, text: str) -> list[Item]:
     lines = re.findall(
-        r"\bThe [a-zA-Z0-9 -]{2,45} shall (?!not)[a-zA-Z0-9 /()-]{8,90},? unless [a-zA-Z0-9 /()-]{7,75}\.",
+        r"\bThe [a-zA-Z0-9 -]{2,45} shall (?!not)[a-zA-Z0-9 /()-]{8,90},? unless [a-zA-Z0-9"
+        r" /()-]{7,75}\.",
         text,
     )
     if len(lines) != 1:
@@ -57,7 +58,10 @@ def links(first: str, second: str) -> list[Item]:
     values = [v for _, v in sorted(matches)]
     items = []
     for i, correct in enumerate(values):
-        stem = f'For subtype in Table 7.4-1, follow its reference to the allowed values. For value "{i + 1}"'
+        stem = (
+            "For subtype in Table 7.4-1, follow its reference to the allowed values. For value"
+            f' "{i + 1}"'
+        )
         citation = " (According to 3GPP TS 26.264)"
         fact = Fact(CODE + "100", "26.264", "field", stem, correct, f"| {i + 1} | {correct} |")
         assert fact.evidence in second

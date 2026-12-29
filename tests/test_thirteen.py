@@ -51,13 +51,15 @@ def test_converted_and_joint() -> None:
     a = hit("The duration is 5 ms per slot.")
     q = ChallengeQuestion(
         "x",
-        'The missing measurement in "The duration is [value] per slot." equals "0.05 s" after unit conversion.',
+        'The missing measurement in "The duration is [value] per slot." equals "0.05 s" after unit'
+        " conversion.",
         {},
     )
     assert "0.005 s" in Policy("source")(q, [a], 4096).input_prompt
     q = ChallengeQuestion(
         "p",
-        'Both entries are exact: clause 5 uses "may" in "The UE ____ transmit the message." and clause 6 uses "shall" in "The core ____ handle the request.".',
+        'Both entries are exact: clause 5 uses "may" in "The UE ____ transmit the message." and'
+        ' clause 6 uses "shall" in "The core ____ handle the request.".',
         {},
     )
     hits = [hit("The UE shall transmit the message."), hit("The core shall handle the request.")]

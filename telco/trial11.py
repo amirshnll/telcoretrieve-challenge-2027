@@ -106,8 +106,15 @@ def select(root: Path) -> dict[str, object]:
         flipped += int(y.prompt != z.prompt)
     return {
         "mode": mode,
-        "practical_rule": "Match or beat both controls in primary accuracy and score, clear 80 percent, no accuracy loss against phase nine on the previous two panels or rewordings.",
-        "tuning_rule": "Require persistent supported errors across at least ten development families with a clustered lower bound above five percent and independent confirmation before considering a training run.",
+        "practical_rule": (
+            "Match or beat both controls in primary accuracy and score, clear 80 percent, no"
+            " accuracy loss against phase nine on the previous two panels or rewordings."
+        ),
+        "tuning_rule": (
+            "Require persistent supported errors across at least ten development families with a"
+            " clustered lower bound above five percent and independent confirmation before"
+            " considering a training run."
+        ),
         "trials": {
             k: {"summary": asdict(describe(v)), "binary": errors(v)} for k, v in trials.items()
         },

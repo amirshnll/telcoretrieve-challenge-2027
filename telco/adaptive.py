@@ -68,14 +68,21 @@ def assemble(q: ChallengeQuestion, hits: list[SearchResult], cap: int, brief: bo
         instruction = (
             "Choose the matching option. Letter only."
             if brief
-            else "Match the requested entity, condition and exact value, including units. Answer with only the letter of the correct option."
+            else (
+                "Match the requested entity, condition and exact value, including units. Answer"
+                " with only the letter of the correct option."
+            )
         )
         task = f"Options:\n{options}\n\n{instruction}"
     else:
         task = (
-            "Check the entity, condition and value. Reply TRUE only if the entire statement is supported, otherwise FALSE."
+            "Check the entity, condition and value. Reply TRUE only if the entire statement is"
+            " supported, otherwise FALSE."
             if brief
-            else "Compare each claim with the passage. If the entity, action, negation, condition, number or unit differs, answer FALSE. Otherwise answer TRUE."
+            else (
+                "Compare each claim with the passage. If the entity, action, negation, condition,"
+                " number or unit differs, answer FALSE. Otherwise answer TRUE."
+            )
         )
     while spans:
         evidence = "\n".join(spans)

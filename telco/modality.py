@@ -16,7 +16,9 @@ PATTERN = re.compile(
     r"(The [a-zA-Z0-9 -]{2,48}) (shall|must|may|should) ([a-z][a-zA-Z0-9 /()-]{15,100})\."
 )
 BLOCK = re.compile(
-    r"\b(?:not|otherwise|such|these|if|unless|following|above|below|this|except|that|shall|may|must|should|either|only when)\b",
+    r"\b(?:not|otherwise|such|these|if|unless|following|above|below|this|except|that|shall|may|"
+    r"must|should|either|only"
+    r" when)\b",
     re.IGNORECASE,
 )
 STRENGTH = {
@@ -165,7 +167,7 @@ def collect(root: Path) -> dict[str, list[Fact]]:
                 if not rule:
                     continue
                 f = rule.fact(doc, spec, standard)
-                observed[(spec, f.key)].add(f.value)
+                observed[spec, f.key].add(f.value)
                 if (
                     f.doc not in exclude
                     and f.key not in keys

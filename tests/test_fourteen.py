@@ -14,7 +14,8 @@ def test_unique_and_full_question() -> None:
     h = hit("**access point:** a node on the wireless access network.")
     q = ChallengeQuestion(
         "qid",
-        "Which term describes a node on the wireless access network? (according to 3GPP Rel-19, TS 23.501 v19.2.0)",
+        "Which term describes a node on the wireless access network? (according to 3GPP Rel-19, TS"
+        " 23.501 v19.2.0)",
         {"A": "server", "B": "access point", "C": "tunnel"},
     )
     name, p = Policy("focused").choose(q, [h], 4096)

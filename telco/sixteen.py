@@ -18,12 +18,14 @@ MODES = ("guard", "direct", "anchor", "lean")
 def subject(text: str, category: str) -> str:
     if category == "entity":
         m = re.match(
-            r"(?i:(?:the specification requires |it is mandatory for )?(?:the )?)([A-Z][A-Z0-9-]{1,14}) (?:shall|must|has to|is required to|to)\b",
+            r"(?i:(?:the specification requires |it is mandatory for )?(?:the"
+            r" )?)([A-Z][A-Z0-9-]{1,14}) (?:shall|must|has to|is required to|to)\b",
             text,
         )
     elif category == "definition":
         m = re.match(
-            r"(?:(?:in |according to )[^,]+,\s*)?(?:the (?:term|expression|phrase) )?(.{1,80}?) (?:means|describes|refers to|denotes|is defined as)\b",
+            r"(?:(?:in |according to )[^,]+,\s*)?(?:the (?:term|expression|phrase) )?(.{1,80}?)"
+            r" (?:means|describes|refers to|denotes|is defined as)\b",
             text,
             re.IGNORECASE,
         )

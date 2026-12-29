@@ -13,7 +13,8 @@ def test_conservative_only_for_open() -> None:
     a = ChallengeQuestion("qid", "The SMF shall send a release notification to the UE.", {})
     b = ChallengeQuestion(
         "qid",
-        'It is incorrect to give "SMF" as the entity required to send a release notification to the UE.',
+        'It is incorrect to give "SMF" as the entity required to send a release notification to'
+        " the UE.",
         {},
     )
     guard = Conservative("compact")

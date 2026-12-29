@@ -171,7 +171,8 @@ def glossary(doc: str, spec: str, standard: str, text: str) -> list[Example]:
     for raw in text.splitlines():
         line = raw.strip()
         m = re.fullmatch(
-            r'\*\*([A-Za-z0-9][A-Za-z0-9 /()-]{1,54}):\*\* ([A-Za-z][^*\[\]{}<>#;:|"\u2014]{15,200})',
+            r"\*\*([A-Za-z0-9][A-Za-z0-9 /()-]{1,54}):\*\*"
+            r' ([A-Za-z][^*\[\]{}<>#;:|"\u2014]{15,200})',
             line,
         )
         if (
@@ -181,7 +182,10 @@ def glossary(doc: str, spec: str, standard: str, text: str) -> list[Example]:
         ):
             continue
         if not re.match("P?REQ-", m[1]) and re.search(
-            r"\b(?:see|defined in|refer to|according to|step|example|note|purpose|description|output|input|this|above|below|these|shall|should|specified in|prerequisite|clause|table|operation name|test name|result|editor|precondition)\b",
+            r"\b(?:see|defined in|refer to|according"
+            r" to|step|example|note|purpose|description|output|input|this|above|below|these|"
+            r"shall|should|specified"
+            r" in|prerequisite|clause|table|operation name|test name|result|editor|precondition)\b",
             line,
             re.IGNORECASE,
         ):
@@ -199,8 +203,8 @@ def glossary(doc: str, spec: str, standard: str, text: str) -> list[Example]:
 def build(root: Path, db: Path, out: Path) -> None:
     used, dev, old = prior(root)
     for subset in ("natural", "practice"):
-        for l in (root / "p9set" / subset / "provenance.jsonl").read_text().splitlines():
-            raw = json.loads(l)
+        for json_line in (root / "p9set" / subset / "provenance.jsonl").read_text().splitlines():
+            raw = json.loads(json_line)
             raw.pop("ID")
             f = Fact(**raw)
             old.add(f)

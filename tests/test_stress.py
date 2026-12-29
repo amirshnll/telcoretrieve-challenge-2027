@@ -9,7 +9,8 @@ from telco.stress import Pair, overlap, resolve, validate_pairs
 
 def test_questions_keep_one_key_and_require_unique_evidence(tmp_path: Path) -> None:
     pair = Pair.parse(
-        "1~quantity~time is measured~How long is local time measured in seconds?~How many bits encode the local clock?~B~16 bits^32 bits^48 bits^64 bits"
+        "1~quantity~time is measured~How long is local time measured in seconds?~How many bits"
+        " encode the local clock?~B~16 bits^32 bits^48 bits^64 bits"
     )
     with sqlite3.connect(tmp_path / "db") as db:
         db.execute("create table bm25_index(doc_id text,text text)")

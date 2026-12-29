@@ -71,7 +71,11 @@ def detail(
         if items
         else "خطایی ثبت نشد."
     )
-    return f"<details><summary>{escape(title)} <small>{number(pair.gained)} اصلاح و {number(pair.lost)} افت</small></summary>{table(headers(9, 10), rows)}<h3>موارد خطا در یک یا هر دو نسخه</h3>{changes}</details>"
+    return (
+        f"<details><summary>{escape(title)} <small>{number(pair.gained)} اصلاح و"
+        f" {number(pair.lost)} افت</small></summary>{table(headers(9, 10), rows)}<h3>موارد خطا در"
+        f" یک یا هر دو نسخه</h3>{changes}</details>"
+    )
 
 
 def development(r: Path, out: Path) -> str:
@@ -157,9 +161,17 @@ def diagnostic(n: int, a: int, b: int, old: int, new: int, m: int, x: int, y: in
         ("حضور هر دو ردیف در پرامپت", old, new, n),
         ("پاسخ درست دربارهٔ استثنا", x, y, m),
     ):
-        rows += f"<tr><td>{title}</td><td>{number(total)}</td><td>{number(v)}</td><td>{number(w)}</td></tr>"
-    return f"""<section><h2>آزمایش تکمیلی پس از ارزیابی اصلی</h2>{table(["معیار", "تعداد", "فاز ۹", "فاز ۱۰"], rows)}
-<p>پرسش‌های جدول به چهار ردیف از یک جفت جدول و سؤال‌های استثنا به شش حکم مربوط‌اند. این موارد برای تشخیص رفتار مدل هستند و در تصمیم انتخاب نسخه دخالت ندارند.</p></section>"""
+        rows += (
+            f"<tr><td>{title}</td><td>{number(total)}</td><td>{number(v)}</td><td>{number(w)}"
+            "</td></tr>"
+        )
+    return (
+        "<section><h2>آزمایش تکمیلی پس از ارزیابی اصلی</h2>"
+        f'{table(["معیار", "تعداد", "فاز ۹", "فاز ۱۰"], rows)}\n'
+        "<p>پرسش‌های جدول به چهار ردیف از یک جفت جدول و سؤال‌های استثنا به شش حکم "
+        "مربوط‌اند. این موارد برای تشخیص رفتار مدل هستند و در تصمیم انتخاب نسخه دخالت "
+        "ندارند.</p></section>"
+    )
 
 
 def supplemental(root: Path) -> str:
@@ -214,19 +226,48 @@ def build(root: Path, out: Path) -> str:
             s["stable_generator_errors"],
         ]
         robustness += "<tr>" + "".join("<td>" + number(v) + "</td>" for v in values) + "</tr>"
-    return f"""<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>مقایسهٔ فاز نهم و دهم</title><style>{STYLE}</style><main>
-<header><bdi>TelcoRetrieve / Release 19</bdi><h1>{decision(data["promote"])}</h1>
-<p>روی ۲۰۰ سؤال تازه، فاز دهم {number(combined.gained)} خطا را اصلاح کرد و {number(combined.lost)} پاسخ درست را از دست داد. بازهٔ اطمینان ۹۵٪ تغییر دقت از <bdi>{metric(ci[0])}</bdi> تا <bdi>{metric(ci[1])}</bdi> واحد درصد است. نمونه‌گیری مجدد ۲۰ هزار بار در سطح خانوادهٔ استاندارد انجام شد.</p></header>
-<section><h2>۲۰۰ سؤال مصنوعی تازه</h2>{table(headers(9, 10), combined_rows)}
-<p>۱۲۰ سؤال از خانواده‌های جدید و ۸۰ سؤال از خانواده‌های قبلی با شواهد تازه‌اند. در هر دو گروه بازیابی از ابتدا انجام شد. امتیازها محلی‌اند. ستون‌های توکن میانگین کل پرامپت را نشان می‌دهند.</p></section>
-<section><h2>۱۰۰ سؤال رسمی بدون کلید پاسخ</h2><p>میانگین توکن از {metric(cost[0])} به {metric(cost[1])} رسید و {number(changed)} پاسخ تغییر کرد. این کاهش هزینه حداکثر {metric(benefit(*cost))} واحد درصد افت دقت را در فرمول محلی جبران می‌کند. دقت واقعی نامعلوم است. هیچ فایلی در Zindi ثبت نشد.</p></section>
-<section><h2>نتایج هر مجموعه</h2>{table(headers(9, 10), "".join(rows))}
-<p>سه مجموعهٔ قبلی با بازپخش شواهد رتبه‌بندی‌شده و اجرای مجدد مولد مقایسه شدند. دو مجموعهٔ ۳۲ سؤالی شواهد یکسان دارند. ۲۴ سؤال مرزی از چهار شاهد همین گروه‌ها ساخته شده‌اند.</p></section>
-<section><h2>توسعه پیش از ارزیابی</h2>{development(root, out)}</section>
-<section><h2>آزمایش‌های حساسیت</h2>{table(["فاز", "تغییر با چرخش گزینه‌ها", "تغییر با جابه‌جایی دستور", "اصلاح", "افت", "خطای پایدار مولد"], robustness)}
-<p>ترتیب گزینه‌ها روی ۴۰ سؤال و جای دستور روی ۸۰ سؤال توسعه با شواهد ثابت بررسی شد. دو ستون اصلاح و افت مربوط به جابه‌جایی دستورند. پایداری خطا به‌تنهایی اثر آموزش تکمیلی را نشان نمی‌دهد.</p></section>
-{supplemental(root)}<h2>بررسی جفتی خطاها</h2><p>برای مشاهدهٔ جزئیات، هر گروه را باز کنید. زیرگروه‌های موضوعی هم‌پوشانی دارند.</p>{"".join(blocks)}
-<footer>تشخیص مرحلهٔ خطا بر اساس حضور شاهد شناخته‌شده در بازیابی و پرامپت است. ممکن است شاهد معادل با عبارت متفاوت وجود داشته باشد.</footer></main></html>"""
+    return (
+        '<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta '
+        'name="viewport" content="width=device-width, initial-scale=1"><title>مقایسهٔ فاز '
+        f"نهم و دهم</title><style>{STYLE}</style><main>\n"
+        f'<header><bdi>TelcoRetrieve / Release 19</bdi><h1>{decision(data["promote"])}</h1>\n'
+        f"<p>روی ۲۰۰ سؤال تازه، فاز دهم {number(combined.gained)} خطا را اصلاح کرد و "
+        f"{number(combined.lost)} پاسخ درست را از دست داد. بازهٔ اطمینان ۹۵٪ تغییر دقت از "
+        f"<bdi>{metric(ci[0])}</bdi> تا <bdi>{metric(ci[1])}</bdi> واحد درصد است. نمونه‌گیری "
+        "مجدد ۲۰ هزار بار در سطح خانوادهٔ استاندارد انجام شد.</p></header>\n"
+        f"<section><h2>۲۰۰ سؤال مصنوعی تازه</h2>{table(headers(9, 10), combined_rows)}\n"
+        "<p>۱۲۰ سؤال از خانواده‌های جدید و ۸۰ سؤال از خانواده‌های قبلی با شواهد تازه‌اند. "
+        "در هر دو گروه بازیابی از ابتدا انجام شد. امتیازها محلی‌اند. ستون‌های توکن میانگین "
+        "کل پرامپت را نشان می‌دهند.</p></section>\n"
+        f"<section><h2>۱۰۰ سؤال رسمی بدون کلید پاسخ</h2><p>میانگین توکن از {metric(cost[0])} "
+        f"به {metric(cost[1])} رسید و {number(changed)} پاسخ تغییر کرد. این کاهش هزینه "
+        f"حداکثر {metric(benefit(*cost))} واحد درصد افت دقت را در فرمول محلی جبران می‌کند. "
+        "دقت واقعی نامعلوم است. هیچ فایلی در Zindi ثبت نشد.</p></section>\n"
+        f'<section><h2>نتایج هر مجموعه</h2>{table(headers(9, 10), "".join(rows))}\n'
+        "<p>سه مجموعهٔ قبلی با بازپخش شواهد رتبه‌بندی‌شده و اجرای مجدد مولد مقایسه شدند. دو "
+        "مجموعهٔ ۳۲ سؤالی شواهد یکسان دارند. ۲۴ سؤال مرزی از چهار شاهد همین گروه‌ها ساخته "
+        "شده‌اند.</p></section>\n"
+        f"<section><h2>توسعه پیش از ارزیابی</h2>{development(root, out)}</section>\n"
+        "<section><h2>آزمایش‌های حساسیت</h2>"
+        f"""{table(
+            [
+                "فاز",
+                "تغییر با چرخش گزینه‌ها",
+                "تغییر با جابه‌جایی دستور",
+                "اصلاح",
+                "افت",
+                "خطای پایدار مولد",
+            ],
+            robustness,
+        )}\n"""
+        "<p>ترتیب گزینه‌ها روی ۴۰ سؤال و جای دستور روی ۸۰ سؤال توسعه با شواهد ثابت بررسی "
+        "شد. دو ستون اصلاح و افت مربوط به جابه‌جایی دستورند. پایداری خطا به‌تنهایی اثر "
+        "آموزش تکمیلی را نشان نمی‌دهد.</p></section>\n"
+        f"{supplemental(root)}<h2>بررسی جفتی خطاها</h2><p>برای مشاهدهٔ جزئیات، هر گروه را "
+        f'باز کنید. زیرگروه‌های موضوعی هم‌پوشانی دارند.</p>{"".join(blocks)}\n'
+        "<footer>تشخیص مرحلهٔ خطا بر اساس حضور شاهد شناخته‌شده در بازیابی و پرامپت است. "
+        "ممکن است شاهد معادل با عبارت متفاوت وجود داشته باشد.</footer></main></html>"
+    )
 
 
 if __name__ == "__main__":

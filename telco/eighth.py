@@ -20,7 +20,8 @@ from telco.structure import references
 from telco.tabular import TABLE
 
 QUALIFIER = re.compile(
-    r"^(?:however|unless|except|otherwise|in that case|provided that|but |if so|in this case|this does not apply)\b",
+    r"^(?:however|unless|except|otherwise|in that case|provided that|but |if so|in this case|this"
+    r" does not apply)\b",
     re.IGNORECASE,
 )
 HEADING = re.compile(r"^\*\*([^*\n]{2,65}):\*\*\s+(.+)", re.MULTILINE)
@@ -54,11 +55,11 @@ FILLER = {
 
 def enriched(q: str) -> str:
     ref = Reference.parse(q)
-    additional = expand(ref.stem)[len(ref.stem) :]
+    additional = expand(ref.stem)[len(ref.stem):]
     if not additional:
         return q
     return (
-        (ref.stem + additional + " " + q[len(ref.stem) :]).strip() if q.startswith(ref.stem) else q
+        (ref.stem + additional + " " + q[len(ref.stem):]).strip() if q.startswith(ref.stem) else q
     )
 
 
@@ -290,7 +291,10 @@ def render(q: ChallengeQuestion, context: str, cap: int) -> Prompt:
         options = "\n".join(f"{letter}. {text}" for letter, text in q.options.items())
         task = f"Options:\n{options}\n\nMatch values and units. Letter only."
     else:
-        task = "TRUE if supported, including equivalent wording or units. FALSE if entity, condition, negation or value conflicts."
+        task = (
+            "TRUE if supported, including equivalent wording or units. FALSE if entity, condition,"
+            " negation or value conflicts."
+        )
     text = f"Passages:\n{context}\n\nQuestion: {q.question}\n\n{task}"
     tokens = count_tokens(text)
     if tokens > min(cap, 4096):

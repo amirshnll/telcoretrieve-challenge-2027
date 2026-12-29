@@ -8,7 +8,10 @@ def docs(text: str) -> list[SearchResult]:
 
 
 def test_numeric_row_retain_header_not_another_table() -> None:
-    src = "**Table A.1: Samples**\n| Rate | Compensation |\n| --- | --- |\n| 16 kHz | 37 |\n| 32 kHz | 74 |\n**Table A.10: Samples**\n| Rate | Compensation |\n| --- | --- |\n| 32 kHz | 123 |"
+    src = (
+        "**Table A.1: Samples**\n| Rate | Compensation |\n| --- | --- |\n| 16 kHz | 37 |\n| 32 kHz"
+        " | 74 |\n**Table A.10: Samples**\n| Rate | Compensation |\n| --- | --- |\n| 32 kHz | 123 |"
+    )
     row = resolve("How many compensation samples at 32000 Hz in Table A.1?", docs(src))
     assert "74" in row and "123" not in row and "37" not in row and "Compensation" in row
     assert not resolve("At 8 kHz in Table A.1?", docs(src))
@@ -17,14 +20,20 @@ def test_numeric_row_retain_header_not_another_table() -> None:
 def test_col_match_and_normalization() -> None:
     assert canonical("s12 – s20") == canonical("S12-s20")
     assert canonical("0.12") != canonical("012")
-    src = "**Table 2.1: Messages**\n| Name | Subclause |\n| --- | --- |\n| FACILITY | 2.3 |\n| FACILITY REJECT | 2.4 |"
+    src = (
+        "**Table 2.1: Messages**\n| Name | Subclause |\n| --- | --- |\n| FACILITY | 2.3 |\n|"
+        " FACILITY REJECT | 2.4 |"
+    )
     content = resolve("Where does Table 2.1 list the FACILITY message?", docs(src))
     assert "2.3" in content and "2.4" not in content
     assert not resolve("Find the FACILITY message in Table 2.10.", docs(src))
 
 
 def test_conflicting_rows_and_false_assertion() -> None:
-    src = "**Table 3: Codes**\n| Service | Coding |\n|---|---|\n| Outer loop | 0000 0001 |\n| Inner loop | 0000 0010 |"
+    src = (
+        "**Table 3: Codes**\n| Service | Coding |\n|---|---|\n| Outer loop | 0000 0001 |\n| Inner"
+        " loop | 0000 0010 |"
+    )
     q = "In Table 3 the code for Outer loop is 0000 0010."
     assert "0000 0001" in resolve(q, docs(src)) and "Inner loop" not in resolve(q, docs(src))
     assert not resolve(q, docs(src + "\n| Outer loop | 0000 0101 |"))

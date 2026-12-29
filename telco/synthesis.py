@@ -10,7 +10,8 @@ from random import Random
 KINDS = ("actor", "definition", "quantity", "field")
 DOCUMENT = re.compile(r"Rel-19/\d+_series/(\d\d)(\d{3})(-\d+)?(?:-[a-z]\w+)?\.md::otel-0\.6b::\d+")
 NUMBER = re.compile(
-    r"(?<![\w.+/-])\d+(?:\.\d+)? (?:ms|bits|octets|MHz|dB|seconds|bytes|kHz|slots|s|dBm|Hz|symbols|minutes|hours|km|frames)\b"
+    r"(?<![\w.+/-])\d+(?:\.\d+)?"
+    r" (?:ms|bits|octets|MHz|dB|seconds|bytes|kHz|slots|s|dBm|Hz|symbols|minutes|hours|km|frames)\b"
 )
 OLD = frozenset(
     [
@@ -107,13 +108,18 @@ def extract(doc: str, text: str, standard: str = "TS") -> Iterator[Fact]:
             and definition[1].lower() not in definition[2].lower()
         ):
             if not re.search(
-                r"(?i)\b(note|example|solution|step|figure|table|option|case|editor|scenario|issue|requirement|enhancement|aspect|steps|parameters|request body|description|operation name|procedure name|mandatory|optional|precondition|input|output|use case|modifying|execution)\b",
+                r"(?i)\b(note|example|solution|step|figure|table|option|case|editor|scenario|"
+                r"issue|requirement|enhancement|aspect|steps|parameters|request"
+                r" body|description|operation name|procedure"
+                r" name|mandatory|optional|precondition|input|output|use"
+                r" case|modifying|execution)\b",
                 definition[1],
             ):
                 yield Fact(doc, spec, "definition", definition[2], definition[1], raw, standard)
             continue
         if not line.endswith(".") or re.search(
-            r"\. [A-Z]|[*|:]|\b(?:this|above|below|following|previous|step|figure|see|clause|table)\b",
+            r"\. [A-Z]|[*|:]|\b(?:this|above|below|following|previous|step|figure|see|clause|"
+            r"table)\b",
             line,
             re.IGNORECASE,
         ):
@@ -148,7 +154,8 @@ def extract(doc: str, text: str, standard: str = "TS") -> Iterator[Fact]:
             and not any(x in line for x in ("`", chr(34)))
             and re.search(r"\b(?:shall|must|is|are|has|contains|equals)\b", line)
             and not re.search(
-                r"\b(?:class|these|those|then|example|approximately|between|either|or|range|typically|from|may)\b",
+                r"\b(?:class|these|those|then|example|approximately|between|either|or|range|"
+                r"typically|from|may)\b",
                 line,
                 re.IGNORECASE,
             )
@@ -167,7 +174,7 @@ class Registry:
 
     def accept(self, fact: Fact) -> bool:
         words = fact.key.split()
-        grams = {tuple(words[i : i + 5]) for i in range(len(words) - 4)}
+        grams = {tuple(words[i:i + 5]) for i in range(len(words) - 4)}
         if (
             fact.doc in self.docs
             or fact.key in self.keys
@@ -189,9 +196,11 @@ def allocate(size: int, rng: Random) -> list[tuple[str, str]]:
     plan = [
         (
             KINDS[i % 4],
-            letters[2 * (i // 4) + i % 2]
-            if i % 4 in ({0, 1} if i // 4 % 2 == 0 else {2, 3})
-            else "",
+            (
+                letters[2 * (i // 4) + i % 2]
+                if i % 4 in ({0, 1} if i // 4 % 2 == 0 else {2, 3})
+                else ""
+            ),
         )
         for i in range(size)
     ]

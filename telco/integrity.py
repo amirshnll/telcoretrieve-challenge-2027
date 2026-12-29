@@ -52,7 +52,8 @@ def flags(f: Fact, values: set[str]) -> list[str]:
     ):
         notes.append("heading")
     if re.search(
-        r"\b(?:above|below|these|this procedure|that procedure|said|aforementioned|such a|the following)\b",
+        r"\b(?:above|below|these|this procedure|that procedure|said|aforementioned|such a|the"
+        r" following)\b",
         f.stem,
         re.IGNORECASE,
     ):
@@ -69,7 +70,7 @@ def valid_statement(f: Fact, q: str, label: str) -> bool:
     left, right = skeleton.split("<value>")
     if not q.startswith(left) or not q.endswith(right):
         return False
-    value = q[len(left) : -len(right)].strip()
+    value = q[len(left):-len(right)].strip()
     return (
         bool(value)
         and value.casefold() != f.value.casefold()

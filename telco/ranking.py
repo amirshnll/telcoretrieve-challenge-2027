@@ -11,7 +11,8 @@ from telco.compression import terms
 from telco.retrieval import HybridSearch
 
 MEASURE = re.compile(
-    r"(?<![\w.+-])([+-]?\d+(?:\.\d+)?)\s*(dBm|dB|GHz|MHz|kHz|Hz|ms|µs|us|ns|s|seconds?|min|bits?|octets?|bytes?|km/h|km|Mbps|kbps|%)(?!\w)",
+    r"(?<![\w.+-])([+-]?\d+(?:\.\d+)?)\s*(dBm|dB|GHz|MHz|kHz|Hz|ms|µs|us|ns|s|seconds?|min|bits?|"
+    r"octets?|bytes?|km/h|km|Mbps|kbps|%)(?!\w)",
     re.IGNORECASE,
 )
 FIELD = re.compile(r"\b[a-z]+[A-Z][A-Za-z0-9_]*\b")

@@ -13,16 +13,36 @@ from telco.candidates import Reference
 from telco.meaning import VALUE
 
 SUFFIX = re.compile(
-    r"\s*\((?:according to|as per|based on)\s+(?:3GPP\s+)?(?:Rel(?:ease)?[- ]?19\s*,?\s*)?((?:TS|TR)\s*\d\d\.\d{3}(?:-\d+)?)(?:\s+v19(?:\.\d+){1,2})?\s*\)[.?!]?\s*$",
+    r"\s*\((?:according to|as per|based on)\s+(?:3GPP\s+)?(?:Rel(?:ease)?[-"
+    r" ]?19\s*,?\s*)?((?:TS|TR)\s*\d\d\.\d{3}(?:-\d+)?)(?:\s+v19(?:\.\d+){1,2})?\s*\)[.?!]?\s*$",
     re.IGNORECASE,
 )
 PATTERNS = {
-    "sequence": r"\b(?:sequence|step|state diagram|flow chart|immediately after|directly after|figure|transition)\b",
-    "table": r"\b(?:table|attribute|column|row|presence|cardinality|information element|data type|parameter name|list of)\b",
-    "numeric": r"\b(?:how many|how long|what number|time limit|frequency|length|size|duration|maximum|minimum|voltage|threshold|periodicity|how much|bit rate|timer|octets?)\b",
-    "definition": r"\b(?:mean|means|definition|defined as|denotes?|stands? for|term|refers? to|abbreviation|acronym|describe[sd]?|called)\b",
-    "normative": r"\b(?:shall|must|may|should|required|allowed|mandatory|prohibited|optional|permitted|need not)\b",
-    "entity": r"\b(?:entity|function|node|component|protocol|interface|responsible|reference point|server|message|service)\b",
+    "sequence": (
+        r"\b(?:sequence|step|state diagram|flow chart|immediately after|directly"
+        r" after|figure|transition)\b"
+    ),
+    "table": (
+        r"\b(?:table|attribute|column|row|presence|cardinality|information element|data"
+        r" type|parameter name|list of)\b"
+    ),
+    "numeric": (
+        r"\b(?:how many|how long|what number|time"
+        r" limit|frequency|length|size|duration|maximum|minimum|voltage|threshold|periodicity|how"
+        r" much|bit rate|timer|octets?)\b"
+    ),
+    "definition": (
+        r"\b(?:mean|means|definition|defined as|denotes?|stands? for|term|refers?"
+        r" to|abbreviation|acronym|describe[sd]?|called)\b"
+    ),
+    "normative": (
+        r"\b(?:shall|must|may|should|required|allowed|mandatory|prohibited|optional|permitted|need"
+        r" not)\b"
+    ),
+    "entity": (
+        r"\b(?:entity|function|node|component|protocol|interface|responsible|reference"
+        r" point|server|message|service)\b"
+    ),
     "condition": r"\b(?:under which|when|if|unless|except|condition|scenario)\b",
 }
 
@@ -70,7 +90,9 @@ def profile(qs: list[ChallengeQuestion]) -> dict[str, object]:
             bool(SUFFIX.search(Reference.parse(q.question).stem)) for q in qs
         ),
         "quoted": sum('"' in r.stem for r in refs),
-        "numbered_table": sum(bool(re.search(r"\btable\s+\d", x.stem, re.IGNORECASE)) for x in refs),
+        "numbered_table": sum(
+            bool(re.search(r"\btable\s+\d", x.stem, re.IGNORECASE)) for x in refs
+        ),
         "gap": sum(bool(re.search(r"____|\[value\]", x.stem)) for x in refs),
         "unicode_changed": sum(normalized(q.question) != q.question for q in qs),
         "specs": len({r.citation for r in refs if r.citation}),

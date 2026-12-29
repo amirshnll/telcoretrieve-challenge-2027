@@ -102,9 +102,10 @@ def patterns(f: Fact, mc: bool) -> tuple[str, str]:
             alt.removesuffix("____").rstrip() + " which value?",
             s.removesuffix("____").rstrip() + " how much?",
         )
-    return alt.replace("____", "@") + ".", "According to the specification, " + s.replace(
-        "____", "@"
-    ) + "."
+    return (
+        alt.replace("____", "@") + ".",
+        "According to the specification, " + s.replace("____", "@") + ".",
+    )
 
 
 def verify(a: Item, b: Item) -> None:
@@ -127,7 +128,7 @@ def verify(a: Item, b: Item) -> None:
             prefix, end = pattern.split("@")
             if not text.startswith(prefix) or not text.endswith(end):
                 raise ValueError("Invalid assertion")
-            v = text[len(prefix) : -len(end)]
+            v = text[len(prefix):-len(end)]
             if not v or reading(v, a.fact) != (a.answer == "TRUE"):
                 raise ValueError("Invalid truth")
             values.add(v)
@@ -198,7 +199,8 @@ def build(root: Path) -> None:
                 if kind == "definition" and (
                     len(f.stem.split()) < 6
                     or re.search(
-                        r"\b(?:shall|requirement|test case|test purpose|P?REQ-|note\b|example\b|step\b)",
+                        r"\b(?:shall|requirement|test case|test"
+                        r" purpose|P?REQ-|note\b|example\b|step\b)",
                         f.value + " " + f.stem,
                         re.IGNORECASE,
                     )
@@ -222,9 +224,11 @@ def build(root: Path) -> None:
                 try:
                     a, b = pair(
                         x,
-                        list(x.local)
-                        if kind == "field"
-                        else rng.sample(values, min(400, len(values))),
+                        (
+                            list(x.local)
+                            if kind == "field"
+                            else rng.sample(values, min(400, len(values)))
+                        ),
                         n,
                         label,
                         kind == "conversion",

@@ -62,7 +62,7 @@ class Gemma:
                 top_k=50,
                 temperature=1.0,
             )
-        text: str = self.tokenizer.decode(result[0, ids.shape[1] :], skip_special_tokens=True)
+        text: str = self.tokenizer.decode(result[0, ids.shape[1]:], skip_special_tokens=True)
         return text.strip()
 
 

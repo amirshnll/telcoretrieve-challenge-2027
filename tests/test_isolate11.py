@@ -5,7 +5,10 @@ from telco.isolate11 import Fixed, query, structure
 
 
 def test_retrieve_quotation_without_claim() -> None:
-    x = 'It is not true that "may" does not fit "The UE ____ transmit to the network." (According to 3GPP TS 22.100)'
+    x = (
+        'It is not true that "may" does not fit "The UE ____ transmit to the network." (According'
+        " to 3GPP TS 22.100)"
+    )
     assert query(x) == "The UE ____ transmit to the network."
     with pytest.raises(ValueError):
         query("No citation")

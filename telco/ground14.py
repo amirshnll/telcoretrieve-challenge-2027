@@ -82,7 +82,7 @@ def numeric(stem: str, options: dict[str, str], hits: list[SearchResult]) -> Evi
             if len(matches) != 1 or "|" in line:
                 continue
             m = matches[0]
-            a, b = normalized(line[: m.start()].lstrip()), normalized(line[m.end() :].rstrip(". "))
+            a, b = normalized(line[: m.start()].lstrip()), normalized(line[m.end():].rstrip(". "))
             if len(a + b) < 12 or b.startswith(("/", "-")):
                 continue
             pattern = (

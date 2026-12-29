@@ -14,7 +14,10 @@ def hit(text: str) -> SearchResult:
 
 
 def test_preserve_structural_metadata_and_drop_wrong_field() -> None:
-    table = "**Table 2.4-1: Request body**\n| Attribute | Type | Cardinality |\n|---|---|---|\n| ulVolume | Float | 0..1 |\n| dlVolume | Int | 1 |"
+    table = (
+        "**Table 2.4-1: Request body**\n| Attribute | Type | Cardinality |\n|---|---|---|\n|"
+        " ulVolume | Float | 0..1 |\n| dlVolume | Int | 1 |"
+    )
     q = ChallengeQuestion(
         "q", "What is the cardinality of dlVolume in Table 2.4-1?", {"A": "1", "B": "0..1"}
     )

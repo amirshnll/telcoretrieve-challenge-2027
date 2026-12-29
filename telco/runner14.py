@@ -68,7 +68,9 @@ def decide(root: Path) -> None:
     result = {
         "choice": selected,
         "candidates": candidates,
-        "criterion": "development correct then local score, matched is the no-expansion short control",
+        "criterion": (
+            "development correct then local score, matched is the no-expansion short control"
+        ),
     }
     (root / "p14decision.json").write_text(json.dumps(result, default=asdict, indent=2) + "\n")
     print(result, flush=True)

@@ -63,7 +63,10 @@ def instruction(stem: str, q: ChallengeQuestion, e: Evidence, mode: str) -> str:
     proposed = claim(stem)
     if e.value and proposed:
         word, negative = proposed
-        return f"Source: {e.value}\nClaim: {word}\nAre these {'different' if negative else 'identical'}? TRUE or FALSE?"
+        return (
+            f"Source: {e.value}\nClaim: {word}\nAre these"
+            f" {'different' if negative else 'identical'}? TRUE or FALSE?"
+        )
     return summary + "TRUE or FALSE?"
 
 
@@ -99,7 +102,9 @@ class Policy:
             return "negative", prompt(q, hits, cap)
         if e.text:
             return name, emit(q, e.text, instruction(stem, q, e, self.mode), cap)
-        if "[value]" in stem and not re.search(r"\b(?:convert|conversion|express)\b", stem, re.IGNORECASE):
+        if "[value]" in stem and not re.search(
+            r"\b(?:convert|conversion|express)\b", stem, re.IGNORECASE
+        ):
             return "quantity", prompt(q, hits, cap)
         route, prior = Previous("focus").choose(q, hits, 4096)
         if (

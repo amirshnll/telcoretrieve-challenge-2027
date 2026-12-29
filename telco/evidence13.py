@@ -15,7 +15,7 @@ from telco.tabular import TABLE
 
 def identifiers(text: str) -> list[str]:
     return [
-        m[1].casefold() for m in TABLE.finditer(text) if not re.match(r"[.-]\w", text[m.end() :])
+        m[1].casefold() for m in TABLE.finditer(text) if not re.match(r"[.-]\w", text[m.end():])
     ]
 
 
@@ -94,7 +94,7 @@ def measure(stem: str, hits: list[SearchResult], options: dict[str, str]) -> str
     )
     gap = next(x for x in QUOTED.findall(stem) if "[value]" in x)
     left, right = gap.split("[value]")
-    original = text[len(left) : len(text) - len(right)]
+    original = text[len(left):len(text) - len(right)]
     more = equivalents(original, request)
     return text + ("\n" + more if more else "")
 
