@@ -41,3 +41,23 @@ def test_paired_statistics_and_guardrails(tmp_path: Path) -> None:
     assert choose({0: result, 100: base}) == 0
     plot({0: base, 100: result}, tmp_path / "test.png")
     assert (tmp_path / "test.png").stat().st_size > 1000
+
+
+def test_cost_audit_uses_frozen_passages_and_no_predictions() -> None:
+    from open_telco_rag.challenge.questions import ChallengeQuestion
+    from open_telco_rag.types import SearchResult
+
+    from telco.context_report import project_cost
+    from telco.focus import direct_prompt
+
+    q = ChallengeQuestion("q", "Which mode is required for RRC access?", {})
+    hits = [SearchResult("The RRC access mode shall support X.", 0, {}, "Rel-19/file")]
+    base = direct_prompt(q, hits, 4096)
+    costs = project_cost(q, hits, base.input_prompt)
+    assert costs["direct"].total == base.n_tokens
+    assert len(costs) == 9
+    for limit in (100, 150, 200, 250):
+        for name in ("context", "guarded"):
+            assert 0 < costs[f"{name}_{limit}"].context <= limit
+    with pytest.raises(ValueError):
+        project_cost(q, hits, base.input_prompt + " altered")

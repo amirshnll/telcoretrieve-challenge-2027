@@ -5,6 +5,7 @@ from pathlib import Path
 from statistics import mean
 
 from matplotlib import pyplot as plt
+from open_telco_rag.challenge.questions import ChallengeQuestion
 from open_telco_rag.challenge.tokens import count_tokens
 from open_telco_rag.types import SearchResult
 
@@ -28,6 +29,23 @@ def unpack(prompt: str, question: str, budget: int) -> Sample:
     if not marker or not separator or not evidence.strip() or used > budget:
         raise ValueError("Malformed or excessive evidence")
     return Sample((prefix, suffix), count_tokens(prompt), used)
+
+
+def project_cost(
+    q: ChallengeQuestion, hits: list[SearchResult], baseline: str
+) -> dict[str, Sample]:
+    if direct_prompt(q, hits, 4096).input_prompt != baseline:
+        raise ValueError(f"Different baseline for {q.id}")
+    samples = {"direct": unpack(baseline, q.question, 4096)}
+    for size in (100, 150, 200, 250):
+        for factory in (compression, guarded):
+            builder = factory(size)
+            prompt = builder(q, hits, 4096)
+            item = unpack(prompt.input_prompt, q.question, size)
+            if item.shell != samples["direct"].shell or item.total != prompt.n_tokens:
+                raise ValueError(f"Prompt drift for {q.id}")
+            samples[builder.__name__] = item
+    return samples
 
 
 @dataclass(frozen=True)
