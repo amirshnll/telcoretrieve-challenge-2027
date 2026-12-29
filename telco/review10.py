@@ -143,6 +143,42 @@ def development(r: Path, out: Path) -> str:
     return table(headers(9, 10), rows)
 
 
+def diagnostic(n: int, a: int, b: int, old: int, new: int, m: int, x: int, y: int) -> str:
+    if (
+        n <= 0
+        or m <= 0
+        or any(not 0 <= z <= n for z in (a, b, old, new))
+        or any(not 0 <= z <= m for z in (x, y))
+    ):
+        raise ValueError("Invalid probe count")
+    rows = ""
+    for title, v, w, total in (
+        ("پاسخ درست در ارجاع بین جدول‌ها", a, b, n),
+        ("حضور هر دو ردیف در پرامپت", old, new, n),
+        ("پاسخ درست دربارهٔ استثنا", x, y, m),
+    ):
+        rows += f"<tr><td>{title}</td><td>{number(total)}</td><td>{number(v)}</td><td>{number(w)}</td></tr>"
+    return f"""<section><h2>آزمایش تکمیلی پس از ارزیابی اصلی</h2>{table(["معیار", "تعداد", "فاز ۹", "فاز ۱۰"], rows)}
+<p>پرسش‌های جدول به چهار ردیف از یک جفت جدول و سؤال‌های استثنا به شش حکم مربوط‌اند. این موارد برای تشخیص رفتار مدل هستند و در تصمیم انتخاب نسخه دخالت ندارند.</p></section>"""
+
+
+def supplemental(root: Path) -> str:
+    d = json.loads((root / "p10probes.json").read_text())
+    t, e = d["linked"], d["exceptions"]
+    if t["old"]["n"] != t["new"]["n"] or e["old"]["n"] != e["new"]["n"]:
+        raise ValueError("Unpaired probes")
+    return diagnostic(
+        t["old"]["n"],
+        t["old"]["correct"],
+        t["new"]["correct"],
+        d["p10challenge9"]["prompt_both"],
+        d["p10challenge10"]["prompt_both"],
+        e["old"]["n"],
+        e["old"]["correct"],
+        e["new"]["correct"],
+    )
+
+
 def build(root: Path, out: Path) -> str:
     data = json.loads((out / "evaluation.json").read_text())
     stability = json.loads((root / "p10stability.json").read_text())
@@ -189,7 +225,7 @@ def build(root: Path, out: Path) -> str:
 <section><h2>توسعه پیش از ارزیابی</h2>{development(root, out)}</section>
 <section><h2>آزمایش‌های حساسیت</h2>{table(["فاز", "تغییر با چرخش گزینه‌ها", "تغییر با جابه‌جایی دستور", "اصلاح", "افت", "خطای پایدار مولد"], robustness)}
 <p>ترتیب گزینه‌ها روی ۴۰ سؤال و جای دستور روی ۸۰ سؤال توسعه با شواهد ثابت بررسی شد. دو ستون اصلاح و افت مربوط به جابه‌جایی دستورند. پایداری خطا به‌تنهایی اثر آموزش تکمیلی را نشان نمی‌دهد.</p></section>
-<h2>بررسی جفتی خطاها</h2><p>برای مشاهدهٔ جزئیات، هر گروه را باز کنید. زیرگروه‌های موضوعی هم‌پوشانی دارند.</p>{"".join(blocks)}
+{supplemental(root)}<h2>بررسی جفتی خطاها</h2><p>برای مشاهدهٔ جزئیات، هر گروه را باز کنید. زیرگروه‌های موضوعی هم‌پوشانی دارند.</p>{"".join(blocks)}
 <footer>تشخیص مرحلهٔ خطا بر اساس حضور شاهد شناخته‌شده در بازیابی و پرامپت است. ممکن است شاهد معادل با عبارت متفاوت وجود داشته باشد.</footer></main></html>"""
 
 

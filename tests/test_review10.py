@@ -18,3 +18,14 @@ def test_required_accuracy_recovery() -> None:
     assert benefit(120, 120) == 0
     assert 0 < benefit(126, 115) < 1
     assert benefit(115, 126) < 0
+
+
+def test_supplemental_results_check_evidence_counts_and_totals() -> None:
+    import pytest
+
+    from telco.review10 import diagnostic
+
+    output = diagnostic(8, 3, 8, 0, 8, 12, 12, 12)
+    assert "۳" in output and "۸" in output and "۱۲" in output
+    with pytest.raises(ValueError):
+        diagnostic(8, 3, 8, 0, 9, 12, 12, 12)
