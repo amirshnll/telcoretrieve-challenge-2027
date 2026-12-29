@@ -1,0 +1,19 @@
+{
+  "base": {
+    "name": "packed300",
+    "digest": "ba135f24d8e420d9026c89b3fe4245a1ddea3b62b6252106841bcdb7dcb0a265",
+    "count": 300,
+    "correct": 278,
+    "tokens": 129008,
+    "overall": 84.78812663625062
+  },
+  "candidate": {
+    "name": "focus300",
+    "digest": "ba135f24d8e420d9026c89b3fe4245a1ddea3b62b6252106841bcdb7dcb0a265",
+    "count": 300,
+    "correct": 261,
+    "tokens": 34878,
+    "overall": 87.29041251836979
+  },
+  "selected": "packed300"
+}

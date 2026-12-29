@@ -1,0 +1,19 @@
+{
+  "base": {
+    "name": "packed300",
+    "digest": "ba135f24d8e420d9026c89b3fe4245a1ddea3b62b6252106841bcdb7dcb0a265",
+    "count": 300,
+    "correct": 278,
+    "tokens": 129008,
+    "overall": 84.78812663625062
+  },
+  "candidate": {
+    "name": "grounded300",
+    "digest": "ba135f24d8e420d9026c89b3fe4245a1ddea3b62b6252106841bcdb7dcb0a265",
+    "count": 300,
+    "correct": 293,
+    "tokens": 45828,
+    "overall": 93.79648038081561
+  },
+  "selected": "grounded300"
+}

@@ -55,3 +55,43 @@ nohup ../.venv/bin/python -m telco.comparison > ../logs/comparison.log 2>&1 < /d
 OVH environment
 
 The V100S host runs the NVIDIA 580 server driver with the proprietary DKMS module. The initial 7.0.0-28 kernel faulted during PCI interrupt shutdown after the base01 results had been written. The subsequent runs use the kernel recorded in server.txt and NVreg_EnableMSI=0. This host setting is specific to the observed OVH failure and is independent of the model pipeline. The AMD path uses the PyTorch ROCm device interface. On machines without nvidia-smi, monitoring records GPU memory allocated by PyTorch and host metrics.
+
+Synthetic calibration and independent validation
+
+Use the same pinned Release 19 index, Gemma and Python environment on the two GPU host. Run the following in a background shell in app. Each directory must be fresh. Before starting, activate ../.venv and export HF_HUB_OFFLINE=1 ANONYMIZED_TELEMETRY=False TOKENIZERS_PARALLELISM=false MPLBACKEND=Agg TRANSFORMERS_VERBOSITY=error PYTHONHASHSEED=1234. Stop on any nonzero exit.
+
+ruff check tests telco
+mypy tests telco
+python -m pytest -q
+python -u -m telco.bank ../runs/bank04
+python -m telco.review ../runs/bank04
+python -u -m telco.runner --labels --scoped --packed --questions ../runs/bank04/dev/questions.csv --output ../runs/packed300
+python -m telco.review ../runs/bank04/dev ../runs/packed300
+python -u -m telco.replay ../runs/bank04/dev/questions.csv ../runs/packed300 ../runs/focus300
+python -m telco.review ../runs/bank04/dev ../runs/focus300
+python -m telco.tradeoff ../runs/packed300 ../runs/focus300 ../runs/trial04
+
+Only the official Rel-19 FTS index supplies facts. A hash of the base specification assigns all parts to the same split. The ten initial development standards are excluded. The code verifies TS and TR against the document title. Each item retains a source ID, verbatim evidence and a key extracted from that evidence. The split uses separate distractor pools. Local Gemma selects a distractor from terms or same-unit quantities for each false statement and multiple-choice item during offline preparation. The 125 true statements need no authoring call. Seeds control sampling and answer order. Keep the two author logs and the manifest on the server. No training or fine-tuning is performed.
+
+Each set contains equal numbers of statements and multiple-choice questions. Four topics have equal weight. The checks cover references, exact supporting spans, labels, duplicate sources, overlapping word sequences and specification isolation. These controls do not establish that every synthetic question has a unique semantic answer. The generation templates and high vocabulary overlap with source documents make the tasks easier than free paraphrase. Treat the independent set as a test of transfer across document families within this synthetic design.
+
+The runner receives questions.csv only. The scorer loads answers after predictions are complete. A score.json file contains the audited accuracy and composite metrics. The raw metrics.json is deliberately unlabelled. A replay uses the same ranked document IDs, never the answers or model outputs of the prior run. Its elapsed time excludes live retrieval. The focused prompt keeps two complete passages for explicit table, figure, clause and annex references. For other queries it chooses strongly overlapping text or falls back to two chunks. It copies each question and all options in full.
+
+The selection policy requires at least the previous number of correct answers, fewer tokens and a higher composite score on the same development questions. Freeze the choice before a single independent run. Do not select or tune a prompt using independent results. The submitted pipeline requires only the normal runner and model assets. No dataset, label file, replay trace or offline generator is part of production retrieval.
+
+Grounded variant and frozen evaluation
+
+The shorter focused wording lost accuracy on the development questions. The grounded variant adds explicit evidence and question boundaries, asks for exact value matching, and asks Gemma to check entities and conditions on statements. A multiple-choice prompt keeps every choice. The grounded run was selected before accessing any independent score. Use the same offline environment and fresh directories for each experiment.
+
+python -u -m telco.replay ../runs/bank04/dev/questions.csv ../runs/packed300 ../runs/grounded300 --grounded
+python -m telco.review ../runs/bank04/dev ../runs/grounded300
+python -m telco.tradeoff ../runs/packed300 ../runs/grounded300 ../runs/trial05
+python -u -m telco.runner --labels --scoped --grounded --questions ../runs/bank04/holdout/questions.csv --output ../runs/independent200
+python -m telco.review ../runs/bank04/holdout ../runs/independent200
+
+The independent run uses live hybrid retrieval and reranking. To reproduce public02 with the saved public01 evidence IDs, run the following commands. For a fresh end-to-end public run, replace the replay command with python -m telco.runner --labels --scoped --grounded --questions ../data/Test.csv --output ../runs/public02.
+
+python -u -m telco.replay ../data/Test.csv ../runs/public01 ../runs/public02 --grounded
+python -m telco.audit ../data/Test.csv ../runs/public02
+
+Revision 9b0dc1f is the frozen pipeline. The comparison with shortened prompts used d75cf69. The earlier smoke experiment focus10 used e8cebad. The synthetic generation sources are recorded in 45787d2 and the independent checker is in 743a831. The metrics in benchmarks/release19 are local. Time and device peaks can reflect concurrent monitoring, tests or separate experiments. Never treat replay duration as end-to-end latency. The public file has no answer key. Official competition scores remain unknown.

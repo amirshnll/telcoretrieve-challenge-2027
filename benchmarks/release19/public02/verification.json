@@ -1,0 +1,12 @@
+{
+  "mc": {
+    "count": 50,
+    "mean_tokens": 389.22,
+    "changed_answers": 5
+  },
+  "tf": {
+    "count": 50,
+    "mean_tokens": 268.56,
+    "changed_answers": 5
+  }
+}

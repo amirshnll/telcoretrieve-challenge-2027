@@ -1,0 +1,48 @@
+{
+  "dev": {
+    "size": 300,
+    "families": 276,
+    "labels": {
+      "A": 38,
+      "TRUE": 75,
+      "B": 38,
+      "FALSE": 75,
+      "D": 37,
+      "C": 37
+    },
+    "kinds": {
+      "field": 75,
+      "definition": 75,
+      "quantity": 75,
+      "actor": 75
+    },
+    "sha256": {
+      "answers.csv": "280f2188cf5e552667628783343b3b79cec9ef18840dfa88117d09c505e60060",
+      "provenance.jsonl": "f12bd75a1fdd220e0727ef3dd95e740d2cd5018dd393893d7b26d7da212bb1d5",
+      "questions.csv": "ba135f24d8e420d9026c89b3fe4245a1ddea3b62b6252106841bcdb7dcb0a265"
+    }
+  },
+  "holdout": {
+    "size": 200,
+    "families": 180,
+    "labels": {
+      "C": 25,
+      "TRUE": 50,
+      "B": 25,
+      "D": 25,
+      "A": 25,
+      "FALSE": 50
+    },
+    "kinds": {
+      "quantity": 50,
+      "field": 50,
+      "actor": 50,
+      "definition": 50
+    },
+    "sha256": {
+      "answers.csv": "57f22ba7d83c9c9db53f84cd502718641ea315d7785766eb284a544932f2dbee",
+      "provenance.jsonl": "769196db65ff3f8106988df674f52691af1f3056a391b73db41c3e16494dfffa",
+      "questions.csv": "5a39ca250622d8408dff6f1ccb6aab2f6922a67b6185bb853e2da17a0ca3a420"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "all": {
+    "count": 300,
+    "unchanged": 274,
+    "gained": 20,
+    "lost": 5
+  },
+  "tf": {
+    "count": 150,
+    "unchanged": 126,
+    "gained": 20,
+    "lost": 4
+  },
+  "mc": {
+    "count": 150,
+    "unchanged": 148,
+    "gained": 0,
+    "lost": 1
+  }
+}
