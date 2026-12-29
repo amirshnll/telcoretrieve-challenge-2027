@@ -415,3 +415,203 @@ python -m telco.effects "$r" "$r/p9effects.json"
 python -m telco.dashboard "$r" "$r/phase9-dashboard.html"
 
 The first cross-reference ablation p9final used telco/balanced.py at commit 068655b. To reproduce that optional discarded experiment in a separate OVH copy of the project, repeat replay_phase_nine balanced p9final at that revision using the same fixed hits. It handled explicit references but missed passive forms. p9fix supersedes it. The three development runs in each policy share retrieval with p9practice8, p8trial and guard150 respectively. p8cprac and p8cdev are the matched phase eight development controls. Test.csv was used to measure input length and final unlabelled output only. Labels for synthetic cases are opened by the evaluator. Inference reads only question text, choices and the allowed index. Monitoring covers the whole host, including other concurrent jobs. Runtime can vary with contention.
+
+Phase ten comparison
+
+Use the OVH layout and artifacts through phase nine. Use a fresh results directory populated only through phase nine, preserving the existing traces. Launch the shell sequence in the background from the application directory. Inference was frozen at d387e92. The paired evaluator and dashboard were added after inference was frozen. There is no upload step.
+
+set -eo pipefail
+source ../.venv/bin/activate
+export HF_HUB_OFFLINE=1 ANONYMIZED_TELEMETRY=False TOKENIZERS_PARALLELISM=false
+export MPLBACKEND=Agg TRANSFORMERS_VERBOSITY=error PYTHONHASHSEED=1234
+ruff check tests telco
+mypy tests telco
+python -m pytest -q
+sha256sum -c benchmarks/phase10/release.sha256
+sha256sum -c benchmarks/phase10/locked.sha256
+python -m telco.challenging ../runs/p10set
+sha256sum -c benchmarks/phase10/sealed.sha256
+python -m telco.contrast_audit ../runs ../runs/p10valid.json
+export CUDA_VISIBLE_DEVICES=0
+python -m telco.balanced ../runs/p10set/practice/questions.csv ../runs/p10dev9
+python -m telco.review ../runs/p10set/practice ../runs/p10dev9
+(
+export CUDA_VISIBLE_DEVICES=0
+sha256sum -c benchmarks/phase10/sealed.sha256
+for s in blind reserve; do python -m telco.balanced ../runs/p10set/$s/questions.csv ../runs/p10old$s; done
+) &
+first_run=$!
+(
+export CUDA_VISIBLE_DEVICES=1
+for i in 1 2 3; do python -m telco.lab ../runs/p9set/practice ../runs/p9fix ../runs/p10rot9$i --steps $i; done
+export CUDA_VISIBLE_DEVICES=1
+python -m telco.lab ../runs/p9set/practice ../runs/p9fix ../runs/p10front9 --move
+python -m telco.lab ../runs/p10set/practice ../runs/p10dev9 ../runs/p10trim --trim
+) &
+second_run=$!
+wait "$first_run"
+wait "$second_run"
+export CUDA_VISIBLE_DEVICES=1
+python -m telco.ten ../runs/p10set/practice ../runs/p10scope --budget 42 --style scope --reference ../runs/p10dev9
+python -m telco.ten ../runs/p10set/practice ../runs/p10plain --budget 42 --style plain --reference ../runs/p10dev9
+python -m telco.ten ../runs/p10set/practice ../runs/p10front --budget 42 --style front --reference ../runs/p10dev9
+(
+export CUDA_VISIBLE_DEVICES=0
+python -m telco.window ../runs/p10set/practice ../runs/p10cmp0 --budget 42 --style compare --reference ../runs/p10dev9
+python -m telco.window ../runs/p10set/practice ../runs/p10lite0 --budget 42 --style plain --reference ../runs/p10dev9
+python -m telco.window ../runs/p10set/practice ../runs/p10pre0 --budget 42 --style front --reference ../runs/p10dev9
+) &
+first_run=$!
+(
+export CUDA_VISIBLE_DEVICES=1
+python -m telco.window ../runs/p9set/practice ../runs/p10cmp1 --budget 42 --style compare --reference ../runs/p9fix
+python -m telco.window ../runs/p9set/practice ../runs/p10lite1 --budget 42 --style plain --reference ../runs/p9fix
+python -m telco.window ../runs/p9set/practice ../runs/p10pre1 --budget 42 --style front --reference ../runs/p9fix
+) &
+second_run=$!
+wait "$first_run"
+wait "$second_run"
+(
+export CUDA_VISIBLE_DEVICES=0
+python -m telco.window ../runs/bank04/dev ../runs/p10dev42 --budget 42 --style plain --reference ../runs/p8cdev
+python -m telco.window ../runs/p10set/practice ../runs/p10dev24 --budget 24 --style plain --reference ../runs/p10dev9
+python -m telco.window ../runs/p10set/practice ../runs/p10dev30 --budget 30 --style plain --reference ../runs/p10dev9
+) &
+first_run=$!
+(
+export CUDA_VISIBLE_DEVICES=1
+python -m telco.window ../runs/p8bank3/practice ../runs/p10units42 --budget 42 --style plain --reference ../runs/p8cprac
+python -m telco.window ../runs/p9set/practice ../runs/p10units24 --budget 24 --style plain --reference ../runs/p9fix
+python -m telco.window ../runs/p9set/practice ../runs/p10units30 --budget 30 --style plain --reference ../runs/p9fix
+) &
+second_run=$!
+wait "$first_run"
+wait "$second_run"
+(
+export CUDA_VISIBLE_DEVICES=0
+python -m telco.tenth ../runs/bank04/dev ../runs/p10checkdev --budget 42 --reference ../runs/p8cdev
+python -m telco.tenth ../runs/p8bank3/practice ../runs/p10checkunits --budget 42 --reference ../runs/p8cprac
+) &
+first_run=$!
+(
+export CUDA_VISIBLE_DEVICES=1
+python -m telco.tenth ../runs/p10set/practice ../runs/p10checknew --budget 42 --reference ../runs/p10dev9
+python -m telco.tenth ../runs/p9set/practice ../runs/p10checkprior --budget 42 --reference ../runs/p9fix
+) &
+second_run=$!
+wait "$first_run"
+wait "$second_run"
+python - <<'PY'
+from pathlib import Path
+import json
+r=Path("../runs")
+for left,right in (("p8cdev","p10checkdev"),("p8cprac","p10checkunits"),("p9fix","p10checkprior"),("p10dev9","p10checknew")):
+    a,b=[json.loads((r/name/"score.json").read_text()) for name in (left,right)]
+    assert a["questions_sha256"]==b["questions_sha256"]
+    print(left,right,a["accuracy"],b["accuracy"],a["overall"],b["overall"])
+    if b["accuracy"]<a["accuracy"] or b["overall"]<a["overall"]:raise ValueError("Development loss")
+print("Approval requires no loss of accuracy and local score on either new panel or previous 200-question sets, no loss on rewordings, and 110 to 120 mean official tokens.")
+PY
+export CUDA_VISIBLE_DEVICES=1
+python -m telco.tenth ../runs/p9set/practice ../runs/p10rot101 --budget 42 --reference ../runs/p9fix --steps 1
+python -m telco.tenth ../runs/p9set/practice ../runs/p10rot102 --budget 42 --reference ../runs/p9fix --steps 2
+python -m telco.tenth ../runs/p9set/practice ../runs/p10rot103 --budget 42 --reference ../runs/p9fix --steps 3
+python -m telco.tenth ../runs/p9set/practice ../runs/p10front10 --budget 42 --reference ../runs/p9fix --move
+python -m telco.stability ../runs ../runs/p10stability.json
+sha256sum -c benchmarks/phase10/locked.sha256
+sha256sum -c benchmarks/phase10/sealed.sha256
+(
+export CUDA_VISIBLE_DEVICES=0
+python -m telco.tenth ../runs/p10set/blind/questions.csv ../runs/p10blind --budget 42
+python -m telco.review ../runs/p10set/blind ../runs/p10blind
+python -m telco.review ../runs/p10set/blind ../runs/p10oldblind
+python -m telco.tenth ../data/Test.csv ../runs/p10public --budget 42
+python -m telco.audit ../data/Test.csv ../runs/p10public
+python -m telco.diagnose ../data/Test.csv ../runs/p10public --previous ../runs/p9public
+python -m telco.tenth ../runs/p7pairs/close/questions.csv ../runs/p10close --budget 42
+python -m telco.review ../runs/p7pairs/close ../runs/p10close
+python -m telco.tenth ../runs/p9set/natural ../runs/p10prev9 --budget 42 --reference ../runs/p9natural9
+) &
+first_run=$!
+(
+export CUDA_VISIBLE_DEVICES=1
+python -m telco.tenth ../runs/p10set/reserve/questions.csv ../runs/p10reserve --budget 42
+python -m telco.review ../runs/p10set/reserve ../runs/p10reserve
+python -m telco.review ../runs/p10set/reserve ../runs/p10oldreserve
+python -m telco.tenth ../runs/p7pairs/rewrite/questions.csv ../runs/p10rewrite --budget 42
+python -m telco.review ../runs/p7pairs/rewrite ../runs/p10rewrite
+python -m telco.tenth ../runs/p9limits/questions.csv ../runs/p10limits --budget 42
+python -m telco.review ../runs/p9limits ../runs/p10limits
+python -m telco.tenth ../runs/p8bank3/blind ../runs/p10prev8 --budget 42 --reference ../runs/p9blind
+python -m telco.tenth ../runs/bank04/holdout ../runs/p10holdout --budget 42 --reference ../runs/p9holdout
+) &
+second_run=$!
+wait "$first_run"
+wait "$second_run"
+python -m telco.phase10 ../runs ../runs/p10results
+sha256sum -c benchmarks/phase10/locked.sha256
+sha256sum -c benchmarks/phase10/sealed.sha256
+
+python -m telco.probes ../runs/p10probes
+sha256sum -c benchmarks/phase10/probes.sha256
+(
+export CUDA_VISIBLE_DEVICES=0
+python -m telco.balanced ../runs/p10probes/questions.csv ../runs/p10challenge9
+python -m telco.review ../runs/p10probes ../runs/p10challenge9
+) &
+first_run=$!
+(
+export CUDA_VISIBLE_DEVICES=1
+python -m telco.tenth ../runs/p10probes/questions.csv ../runs/p10challenge10 --budget 42
+python -m telco.review ../runs/p10probes ../runs/p10challenge10
+) &
+second_run=$!
+wait "$first_run"
+wait "$second_run"
+python - <<'PY'
+import json
+from pathlib import Path
+from dataclasses import asdict
+from telco.phase10 import reconcile,actual
+from telco.validation import compare
+from telco.diagnose import Dataset
+from telco.reconcile import Snapshot
+r=Path("../runs")
+ds=Dataset.load(r/"p10probes")
+a,b=r/"p10challenge9",r/"p10challenge10"
+p=actual(ds,a,False)
+q=actual(ds,b,False)
+results={"audit":reconcile(ds,a,b,False)}
+for name in ("field","actor"):
+    lhs=[x for x in p if x.topic==name]
+    rhs=[x for x in q if x.topic==name]
+    results["linked" if name=="field" else "exceptions"]=asdict(compare(lhs,rhs))
+for d in (a,b):
+    rows=[row for row,old in zip(Snapshot.load(d),p,strict=True) if old.topic=="field"]
+    results[d.name]=dict(retrieved_both=sum(all(s in " ".join(x.texts) for s in ["| subtype |","| 1 | REQUEST |"]) for x in rows),prompt_both=sum("| subtype |" in x.prompt and any(t in x.prompt for t in ["| 1 | REQUEST |","| 2 | ACCEPT |","| 3 | REJECT |","| 4 | ACK |"]) for x in rows))
+    for row in rows[:2]:print(row.prompt[:530])
+print(results)
+(r/"p10probes.json").write_text(json.dumps(results,indent=2)+"\n")
+PY
+python - <<'PY'
+from pathlib import Path
+from statistics import mean
+from telco.reconcile import Snapshot
+from telco.window import make
+from telco.tenth import select
+from open_telco_rag.challenge.questions import load_questions
+from open_telco_rag.types import SearchResult
+r=Path("../runs")
+for budget in (24,30,42):
+    for policy in (make(budget,"plain"), select(budget)):
+        totals=[]
+        for q,row in zip(load_questions(Path("../data/Test.csv")),Snapshot.load(r/"p9public"),strict=True):
+            hits=[SearchResult(t,0,{},d) for t,d in zip(row.texts,row.ids,strict=True)]
+            totals.append(policy(q,hits,4096).n_tokens)
+        print(budget,policy.__name__,mean(totals),flush=True)
+PY
+python -m telco.review10 ../runs ../runs/p10results
+
+The practice panels use matched ranked passages from fixed runs. The order and instruction placement experiments are separate labelled development runs. No ensemble is used. Each inference uses one generator call per question. The actual prompts are in the private logs. The three historical 200-question sets reuse the ranked passages of phase nine, preserving the top five and masking optional hits except on qualifying rate-change questions. The two new panels, the official data and the small diagnostics use live retrieval. The before and after runs do not necessarily share identical hardware load. Runtime and peak readings are descriptive. No tuning or parameter selection uses the results of the two new test panels.
+
+Supplementary probes were specified after the primary evaluation. They use six paired exceptions and four linked table values, each asked twice. These are diagnostic examples. The linked items share one table pair and the condition pairs share their respective rule. The optional length projections reuse the ranked passages of p9public without generation. The final official input mean comes from live inference.

@@ -1,0 +1,77 @@
+{
+  "practice": {
+    "n": 80,
+    "families": 80,
+    "option_similarity": 0.577747311144313
+  },
+  "blind": {
+    "n": 120,
+    "families": 81,
+    "option_similarity": 0.6279710991359353
+  },
+  "reserve": {
+    "n": 80,
+    "families": 80,
+    "option_similarity": 0.6373318148098004
+  },
+  "flags": {
+    "practice-007": [
+      "multiple_numbers"
+    ],
+    "practice-009": [
+      "multiple_numbers"
+    ],
+    "practice-025": [
+      "multiple_numbers"
+    ],
+    "practice-059": [
+      "context"
+    ],
+    "practice-061": [
+      "context"
+    ],
+    "blind-018": [
+      "context"
+    ],
+    "blind-029": [
+      "context"
+    ],
+    "blind-033": [
+      "context"
+    ],
+    "blind-037": [
+      "context"
+    ],
+    "blind-038": [
+      "context"
+    ],
+    "blind-041": [
+      "context"
+    ],
+    "blind-042": [
+      "heading"
+    ],
+    "blind-052": [
+      "context"
+    ],
+    "blind-056": [
+      "context"
+    ],
+    "blind-073": [
+      "context"
+    ],
+    "blind-082": [
+      "context"
+    ],
+    "blind-084": [
+      "context"
+    ],
+    "blind-090": [
+      "context"
+    ],
+    "blind-104": [
+      "context"
+    ]
+  },
+  "invalid": []
+}

@@ -1,0 +1,108 @@
+{
+  "audit": {
+    "runs": [
+      {
+        "calls": 20,
+        "rows": 20,
+        "tokens": 2688,
+        "submission_sha256": "e68ad7bbbf1c1f7cb58b1bd1a780497723c0360b2e6ccf9c46cea1f1cefa947f"
+      },
+      {
+        "calls": 20,
+        "rows": 20,
+        "tokens": 2814,
+        "submission_sha256": "5a4fb245f44d2b79c6c678584bdaf198c7aeea7b2e7f3a994a17fc4f91075a37"
+      }
+    ],
+    "paired": 20,
+    "prompt_changes": 8,
+    "answer_changes": 5,
+    "prefix_mismatch": 0,
+    "supplemented": [
+      1,
+      0
+    ],
+    "eligible": 0,
+    "peak_context": [
+      95,
+      95
+    ],
+    "replayed": false
+  },
+  "linked": {
+    "old": {
+      "n": 8,
+      "correct": 3,
+      "tokens": 1084,
+      "accuracy": 37.5,
+      "efficiency": 86.25063419583968,
+      "score": 52.1251902587519,
+      "first": 0,
+      "five": 8,
+      "supported": 8,
+      "retained": 0,
+      "errors": {
+        "compression": 5
+      }
+    },
+    "new": {
+      "n": 8,
+      "correct": 8,
+      "tokens": 1210,
+      "accuracy": 100.0,
+      "efficiency": 84.89388264669164,
+      "score": 95.46816479400749,
+      "first": 0,
+      "five": 8,
+      "supported": 8,
+      "retained": 8,
+      "errors": {}
+    },
+    "gained": 5,
+    "lost": 0,
+    "changed": 5,
+    "accuracy_pp": 62.5,
+    "p_exact": 0.0625
+  },
+  "exceptions": {
+    "old": {
+      "n": 12,
+      "correct": 12,
+      "tokens": 1604,
+      "accuracy": 100.0,
+      "efficiency": 86.41138597085734,
+      "score": 95.9234157912572,
+      "first": 8,
+      "five": 11,
+      "supported": 12,
+      "retained": 11,
+      "errors": {}
+    },
+    "new": {
+      "n": 12,
+      "correct": 12,
+      "tokens": 1604,
+      "accuracy": 100.0,
+      "efficiency": 86.41138597085734,
+      "score": 95.9234157912572,
+      "first": 8,
+      "five": 11,
+      "supported": 12,
+      "retained": 11,
+      "errors": {}
+    },
+    "gained": 0,
+    "lost": 0,
+    "changed": 0,
+    "accuracy_pp": 0.0,
+    "p_exact": 1.0
+  },
+  "p10challenge9": {
+    "retrieved_both": 8,
+    "prompt_both": 0
+  },
+  "p10challenge10": {
+    "retrieved_both": 8,
+    "prompt_both": 8
+  }
+}

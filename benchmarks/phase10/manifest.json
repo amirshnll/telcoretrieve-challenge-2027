@@ -1,0 +1,68 @@
+{
+  "blind": {
+    "families": 81,
+    "labels": {
+      "D": 15,
+      "B": 15,
+      "FALSE": 30,
+      "C": 15,
+      "A": 15,
+      "TRUE": 30
+    },
+    "topics": {
+      "definition": 120
+    },
+    "requirements": 28,
+    "hashes": {
+      "answers.csv": "60dbcd0c50a27573a4bc19d059059103e5ff3361521cbfbda5845fb0c3717c2a",
+      "provenance.jsonl": "45a47955997ab263b2dc4f40c215b738475e930c5d2971177e64e0d1416335ef",
+      "questions.csv": "6174c1c72b3c62861b7c53ac049b20d2c4c4f1f85d62432a698878fd7397867a"
+    }
+  },
+  "reserve": {
+    "families": 80,
+    "labels": {
+      "C": 10,
+      "FALSE": 20,
+      "B": 10,
+      "TRUE": 20,
+      "A": 10,
+      "D": 10
+    },
+    "topics": {
+      "actor": 16,
+      "field": 20,
+      "quantity": 16,
+      "definition": 28
+    },
+    "requirements": 0,
+    "hashes": {
+      "answers.csv": "894d58a2756ae9582c409290fd35a9ab9931fb111d2ceb32355e83fad79b9988",
+      "provenance.jsonl": "1f57cb3981e9898cd6d5e6ed535946aacb9716cee1ace181c3e48c6cab953695",
+      "questions.csv": "dfc8810f2aead63dab71358f26452d698a708abb938e580bfb3d95114ba35c66"
+    }
+  },
+  "practice": {
+    "families": 80,
+    "labels": {
+      "TRUE": 20,
+      "C": 10,
+      "FALSE": 20,
+      "B": 10,
+      "A": 10,
+      "D": 10
+    },
+    "topics": {
+      "field": 20,
+      "quantity": 16,
+      "actor": 16,
+      "definition": 28
+    },
+    "requirements": 0,
+    "hashes": {
+      "answers.csv": "8ae6a7fa9100124ab7923ac944dc5746bf76b78f095793fd632c26e60e49cc9e",
+      "provenance.jsonl": "1e98fe025b63d09bab29788d67d55d53571c574a3dad5e3eae112082f500372a",
+      "questions.csv": "dc9148a95b9a76736fe5cc7180c88391345c7b29321641b700aa428c7fab05b0"
+    }
+  }
+}
