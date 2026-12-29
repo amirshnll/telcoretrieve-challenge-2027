@@ -1,6 +1,6 @@
 TelcoRetrieve reproduction
 
-Use a dedicated parent directory on the GPU host. Place this checkout in app. Run the following commands from app. Install uv and a working GPU driver first. Obtain access to google/gemma-3n-E4B-it and sign in to Hugging Face on this host. Keep credentials outside app. Only the preparation step uses the network. The official index and model snapshots live under ../data.
+Use a dedicated parent directory on the GPU host. Place this checkout in app. Run the following commands from app. Install uv and a working GPU driver first. Obtain access to google/gemma-3n-E4B-it and sign in to Hugging Face on this host with hf auth login. Keep credentials outside app. Only the preparation step uses the network. The official index and model snapshots live under ../data.
 
 mkdir -p ../logs ../runs
 nohup bash setup.sh cuda > ../logs/setup.log 2>&1 < /dev/null &
@@ -22,3 +22,36 @@ https://github.com/Znbne/telco-retrieve
 https://huggingface.co/datasets/GSMA/telco-retrieve-chunks
 https://zindi.world/competitions/telcoretrieve-challenge-unlocking-telco-knowledge
 https://zindi.world/competitions/telcoretrieve-challenge-unlocking-telco-knowledge/discussions/36156
+
+Selected configuration
+
+Use --labels --scoped --packed together for the selected pipeline. The flags select one Gemma pass over the valid answer tokens with shared key and value caching, restrict both search branches to the cited specification or part when available, and retain two distinct whole passages with separator lines removed. Retrieval uses the question without the trailing parenthesized citation when a standard is resolved. Answer choices are never used as retrieval terms. Unresolved citations fall back to the full Release 19 index. The official question text including its citation and every answer choice stay in the prompt. No weights have been trained.
+
+Run from app on the host. Select a fresh output directory for each independent run. The commands below do not upload any files. Keep the official input out of Git. The original public Test.csv has SHA256 5f21327dc54440b658c2097ad2fc025a8a15edae6e79f15903cb1aeb5fc2cf84.
+
+nohup bash run.sh --labels --scoped --packed --output ../runs/validation_replay > ../logs/validation_replay.log 2>&1 < /dev/null &
+nohup bash run.sh --labels --scoped --packed --questions ../data/Test.csv --output ../runs/public_replay > ../logs/public_replay.log 2>&1 < /dev/null &
+
+Run one job at a time and inspect the exit status before moving to the next step. After generation, the following checks compare submission fields to the pre-inference journal and trace. The evidence check is only for the development set.
+
+nohup ../.venv/bin/python -m telco.audit ../data/Test.csv ../runs/public_replay > ../logs/audit.log 2>&1 < /dev/null &
+nohup ../.venv/bin/python -m telco.evidence ../runs/validation_replay > ../logs/evidence.log 2>&1 < /dev/null &
+
+Experiments in benchmarks
+
+base01 uses the reference prompt, reference answer parser and greedy generation.
+labels02 adds --labels. An earlier diagnostic run with use_cache disabled scored 30 percent accuracy. It was rejected because shared attention layers in the pinned Transformers implementation rely on the cache.
+compact01 uses --labels --compact. Ranking sentences separately lost table rows and reduced accuracy.
+scoped01 uses --labels --scoped.
+packed01 uses --labels --scoped --packed.
+public01 uses the packed01 configuration and the unlabelled public question file.
+
+Benchmark accuracy and overall scores are percentages computed with the official scoring functions on the ten development items only. There are no ground truth labels in the public file. A hit means that the exact source chunk used when writing a validation question was retrieved. Other chunks may also support the answer. The score on this small development set was used for configuration selection and is not an independent performance estimate.
+
+To regenerate the validation comparison from saved benchmark summaries run the following command from app.
+
+nohup ../.venv/bin/python -m telco.comparison > ../logs/comparison.log 2>&1 < /dev/null &
+
+OVH environment
+
+The V100S host runs the NVIDIA 580 server driver with the proprietary DKMS module. The initial 7.0.0-28 kernel faulted during PCI interrupt shutdown after the base01 results had been written. The subsequent runs use the kernel recorded in server.txt and NVreg_EnableMSI=0. This host setting is specific to the observed OVH failure and is independent of the model pipeline. The AMD path uses the PyTorch ROCm device interface. On machines without nvidia-smi, monitoring records GPU memory allocated by PyTorch and host metrics.
