@@ -69,10 +69,14 @@ class Focus:
         return [first]
 
 
-def focused_prompt(q: ChallengeQuestion, hits: list[SearchResult], cap: int) -> Prompt:
+def select_context(q: ChallengeQuestion, hits: list[SearchResult]) -> list[str]:
     query = terms(SPEC.sub("", q.question))
     structured = bool(re.search(r"\b(?:table|clause|figure|annex)\b", q.question, re.IGNORECASE))
-    spans = Focus(query, structured).select(hits)
+    return Focus(query, structured).select(hits)
+
+
+def focused_prompt(q: ChallengeQuestion, hits: list[SearchResult], cap: int) -> Prompt:
+    spans = select_context(q, hits)
     choices = "".join(f"\n{letter}. {value}" for letter, value in q.options.items())
     instruction = "Reply with the correct letter." if choices else "Reply TRUE or FALSE."
     suffix = f"\n\n{q.question}{choices}\n{instruction}"
@@ -81,5 +85,22 @@ def focused_prompt(q: ChallengeQuestion, hits: list[SearchResult], cap: int) -> 
         tokens = count_tokens(prompt)
         if tokens <= min(cap, 4096):
             return Prompt([{"role": "user", "content": prompt}], prompt, tokens, len(spans))
+        spans.pop()
+    raise ValueError(f"No evidence within the token limit for {q.id}")
+
+
+def grounded_prompt(q: ChallengeQuestion, hits: list[SearchResult], cap: int) -> Prompt:
+    spans = select_context(q, hits)
+    if q.options:
+        options = "\n".join(f"{letter}. {text}" for letter, text in q.options.items())
+        task = f"Options:\n{options}\n\nMatch the exact value and units in the passage. Answer with only the letter of the correct option."
+    else:
+        task = "Verify the entire statement. If the entity, action, condition or value differs from the passage, answer FALSE. Otherwise answer TRUE."
+    while spans:
+        evidence = "\n".join(spans)
+        text = f"You answer 3GPP questions using only the supplied evidence.\n\nPassages:\n{evidence}\n\nQuestion: {q.question}\n\n{task}"
+        tokens = count_tokens(text)
+        if tokens <= min(cap, 4096):
+            return Prompt([{"role": "user", "content": text}], text, tokens, len(spans))
         spans.pop()
     raise ValueError(f"No evidence within the token limit for {q.id}")

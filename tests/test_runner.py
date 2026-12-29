@@ -64,3 +64,10 @@ def test_focus_flag() -> None:
     assert arguments(["--output", "run"]).builder is build_prompt
     with pytest.raises(SystemExit):
         arguments(["--output", "run", "--packed", "--focused"])
+
+
+def test_grounded_flag() -> None:
+    from telco.focus import grounded_prompt
+    from telco.runner import arguments
+
+    assert arguments(["--output", "run", "--grounded"]).builder is grounded_prompt

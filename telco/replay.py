@@ -11,7 +11,7 @@ from open_telco_rag.challenge.questions import load_questions
 from open_telco_rag.challenge.seed import set_all_seeds
 from open_telco_rag.types import SearchResult
 
-from telco.focus import focused_prompt
+from telco.focus import focused_prompt, grounded_prompt
 from telco.generation import LabelGemma
 from telco.monitor import Monitor, plot
 from telco.retrieval import Hardware
@@ -53,7 +53,7 @@ class Replay:
         return hits
 
 
-def replay(source: Path, previous: Path, folder: Path) -> None:
+def replay(source: Path, previous: Path, folder: Path, grounded: bool = False) -> None:
     meta = json.loads((previous / "metrics.json").read_text())
     if meta["questions_sha256"] != sha256(source.read_bytes()).hexdigest():
         raise ValueError("Different question file")
@@ -64,7 +64,8 @@ def replay(source: Path, previous: Path, folder: Path) -> None:
         search = Replay(DATA / "db/chroma.sqlite3", previous / "trace.jsonl", source)
         device = Hardware.select(torch.cuda.device_count()).generation
         model = LabelGemma.load(DATA / "gemma", device)
-        report = Experiment(search, model, focused_prompt).evaluate(source, folder, None)
+        builder = grounded_prompt if grounded else focused_prompt
+        report = Experiment(search, model, builder).evaluate(source, folder, None)
     rows = [json.loads(line) for line in (folder / "trace.jsonl").read_text().splitlines()]
     tokens = [int(row["tokens"]) for row in rows]
     times = [float(row["generation_s"]) for row in rows]
@@ -78,7 +79,7 @@ def replay(source: Path, previous: Path, folder: Path) -> None:
         generation_s=sum(times),
         retrieval_s=sum(row["search_s"] for row in rows),
         dataset="unlabelled",
-        builder="focused_prompt",
+        builder=builder.__name__,
     )
     (folder / "metrics.json").write_text(json.dumps(report, indent=2) + "\n")
     plot(folder, tokens, times)
@@ -90,5 +91,6 @@ if __name__ == "__main__":
     parser.add_argument("source", type=Path)
     parser.add_argument("previous", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--grounded", action="store_true")
     args = parser.parse_args()
-    replay(args.source, args.previous, args.output)
+    replay(args.source, args.previous, args.output, args.grounded)

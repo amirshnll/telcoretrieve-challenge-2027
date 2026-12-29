@@ -78,7 +78,15 @@ class Tradeoff:
             ],
             strict=True,
         ):
-            bars = ax.bar(["Packed", "Focused"], values, width=0.6, color=[navy, green])
+            bars = ax.bar(
+                [
+                    self.base.name.rstrip("0123456789").title(),
+                    self.candidate.name.rstrip("0123456789").title(),
+                ],
+                values,
+                width=0.6,
+                color=[navy, green],
+            )
             ax.bar_label(bars, fmt="%.2f", padding=3, fontsize=11, color=navy)
             ax.set_title(metric, fontsize=12, color=navy)
             ax.set_ylim(0, 1.3 * max(values))

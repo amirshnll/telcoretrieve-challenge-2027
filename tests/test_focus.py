@@ -67,3 +67,19 @@ def test_explicit_table_references_keep_rows_and_neighbouring_evidence() -> None
         "| msgBody | 1 |" in prompt.input_prompt
         and "Additional requirements apply." in prompt.input_prompt
     )
+
+
+def test_grounding_marks_evidence_and_checks_entities() -> None:
+    from telco.focus import grounded_prompt
+
+    q = ChallengeQuestion("q", "The AMF shall forward the response to the serving network.", {})
+    fact = "The SMF shall forward the response to the serving network."
+    prompt = grounded_prompt(q, [hit(fact)], 200)
+    assert fact in prompt.input_prompt and "FALSE" in prompt.input_prompt
+    assert "entity" in prompt.input_prompt and "Question:" in prompt.input_prompt
+    assert prompt.n_tokens == count_tokens(prompt.input_prompt)
+    mc = ChallengeQuestion("q", "Which value applies?", {"A": "25 ms", "B": "50 ms"})
+    result = grounded_prompt(mc, [hit("The delay is 50 ms.")], 200)
+    assert "Options:" in result.input_prompt and "B. 50 ms" in result.input_prompt
+    with pytest.raises(ValueError):
+        grounded_prompt(mc, [], 200)

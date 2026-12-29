@@ -18,7 +18,7 @@ from open_telco_rag.challenge.seed import set_all_seeds
 from open_telco_rag.types import SearchResult
 
 from telco.compression import compact_prompt, packed_prompt
-from telco.focus import focused_prompt
+from telco.focus import focused_prompt, grounded_prompt
 from telco.generation import Gemma, Generator, LabelGemma, OneCall
 from telco.monitor import Monitor, plot
 from telco.retrieval import Hardware, build_search
@@ -177,6 +177,9 @@ def arguments(argv: list[str] | None = None) -> argparse.Namespace:
     compression.add_argument("--packed", action="store_const", const=packed_prompt, dest="builder")
     compression.add_argument(
         "--focused", action="store_const", const=focused_prompt, dest="builder"
+    )
+    compression.add_argument(
+        "--grounded", action="store_const", const=grounded_prompt, dest="builder"
     )
     parser.add_argument("--scoped", action="store_true")
     return parser.parse_args(argv)
