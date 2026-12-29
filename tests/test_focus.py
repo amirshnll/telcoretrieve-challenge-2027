@@ -53,3 +53,17 @@ def test_fallback_keeps_multiple_passages_and_drops_duplicates() -> None:
         focused_prompt(q, [], 4096)
     with pytest.raises(ValueError):
         focused_prompt(q, [hit("First passage.")], 2)
+
+
+def test_explicit_table_references_keep_rows_and_neighbouring_evidence() -> None:
+    q = ChallengeQuestion(
+        "q",
+        "What is the cardinality of msgBody in table 2.4-1 of the request body specification?",
+        {"A": "1", "B": "0..1"},
+    )
+    text = "**Table 2.4-1: Cardinality of request body specification**\n| msgBody | 1 |"
+    prompt = focused_prompt(q, [hit(text), hit("Additional requirements apply.")], 4096)
+    assert (
+        "| msgBody | 1 |" in prompt.input_prompt
+        and "Additional requirements apply." in prompt.input_prompt
+    )

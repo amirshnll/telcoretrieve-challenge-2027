@@ -30,6 +30,7 @@ def passages(text: str) -> Iterator[str]:
 @dataclass(frozen=True)
 class Focus:
     query: set[str]
+    preserve_structure: bool = False
 
     def select(self, hits: list[SearchResult]) -> list[str]:
         candidates: dict[str, float] = {}
@@ -41,6 +42,8 @@ class Focus:
             if not chunk or chunk in chunks:
                 continue
             chunks.append(chunk)
+            if self.preserve_structure:
+                continue
             for span in passages(chunk):
                 words = terms(span)
                 shared = len(words & self.query)
@@ -68,7 +71,8 @@ class Focus:
 
 def focused_prompt(q: ChallengeQuestion, hits: list[SearchResult], cap: int) -> Prompt:
     query = terms(SPEC.sub("", q.question))
-    spans = Focus(query).select(hits)
+    structured = bool(re.search(r"\b(?:table|clause|figure|annex)\b", q.question, re.IGNORECASE))
+    spans = Focus(query, structured).select(hits)
     choices = "".join(f"\n{letter}. {value}" for letter, value in q.options.items())
     instruction = "Reply with the correct letter." if choices else "Reply TRUE or FALSE."
     suffix = f"\n\n{q.question}{choices}\n{instruction}"
