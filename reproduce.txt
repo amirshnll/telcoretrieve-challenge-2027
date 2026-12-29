@@ -972,3 +972,101 @@ sha256sum -c benchmarks/phase15/locked.sha256
 sha256sum -c benchmarks/phase15/release.sha256
 
 This schedule is simplified to limit concurrent memory usage. Historical comparisons require the original archived inference artifacts. For phase fifteen inference alone use the locked decision in ../runs/p15decision.json from benchmarks/phase15/development.json and run python -m telco.runner15 official in a clean output namespace with one visible GPU. This produces local files only. Do not mix the offline diagnostics with the inference path. Runtime measurements include concurrent server activity and exclude initial generator loading in the Meter runs. Public inputs are unlabelled. Full questions, answers, traces and predictions remain outside Git.
+
+Phase sixteen comparison
+
+Use a fresh phase sixteen namespace on OVH. Keep the environment, model snapshots, databases, historical outputs and checks from phases nine through fifteen. Run this section in a detached background shell from ~/telco/app. The frozen inference runner is at 2adab86. Use the completed release for the checks and reports.
+
+set -eo pipefail
+source ../.venv/bin/activate
+export HF_HUB_OFFLINE=1 ANONYMIZED_TELEMETRY=False TOKENIZERS_PARALLELISM=false
+export MPLBACKEND=Agg TRANSFORMERS_VERBOSITY=error PYTHONHASHSEED=1234
+sha256sum -c benchmarks/phase15/release.sha256
+sha256sum -c benchmarks/phase16/release.sha256
+ruff check tests telco
+mypy tests telco
+python -m pytest -q
+python -u -m telco.bank16
+sha256sum -c benchmarks/phase16/sealed.sha256
+python -m telco.audit16
+cp benchmarks/phase16/freeze-original.txt ../runs/p16locked.sha256
+cp benchmarks/phase16/inference.sha256 ../runs/p16inference.sha256
+(
+export CUDA_VISIBLE_DEVICES=0
+python -m telco.balanced ../runs/p16blind/questions.csv ../runs/p16ref9
+export CUDA_VISIBLE_DEVICES=0
+python -m telco.review ../runs/p16blind ../runs/p16ref9
+python -m telco.tenth ../runs/p16blind ../runs/p16ref10 --budget 42 --reference ../runs/p16ref9
+python -m telco.review ../runs/p16blind ../runs/p16ref10
+) &
+first_run=$!
+(
+export CUDA_VISIBLE_DEVICES=1
+python -m telco.eleven ../runs/p16rewrite/questions.csv ../runs/p16alternate11 neg
+export CUDA_VISIBLE_DEVICES=1
+python -m telco.eleven ../runs/p16blind/questions.csv ../runs/p16ref11 neg
+python -m telco.review ../runs/p16blind ../runs/p16ref11
+python -m telco.review ../runs/p16rewrite ../runs/p16alternate11
+) &
+second_run=$!
+export CUDA_VISIBLE_DEVICES=0
+python -m telco.runner16 dev
+sha256sum -c ../runs/p16inference.sha256
+python -m telco.verify16 dev
+wait "$first_run"
+(
+export CUDA_VISIBLE_DEVICES=0
+python -m telco.runner16 primary official
+python -m telco.audit ../data/Test.csv ../runs/p16public
+python -m telco.diagnose ../data/Test.csv ../runs/p16public --previous ../runs/p15public
+) &
+candidate=$!
+(
+export CUDA_VISIBLE_DEVICES=0
+python -m telco.runner16 twelve history
+python -m telco.verify16 history
+) &
+history=$!
+wait "$second_run"
+(
+export CUDA_VISIBLE_DEVICES=1
+python -m telco.runner16 paired
+) &
+rewrite=$!
+(
+export CUDA_VISIBLE_DEVICES=1
+python -m telco.runner16 prior matched alternate
+) &
+references=$!
+wait "$history"
+wait "$candidate"
+(
+export CUDA_VISIBLE_DEVICES=0
+python -m telco.replicate16 run
+) &
+live=$!
+wait "$rewrite"
+(
+export CUDA_VISIBLE_DEVICES=0
+python -m telco.controls16
+python -m telco.controls16 --alternate
+) &
+controls=$!
+export CUDA_VISIBLE_DEVICES=1
+python -m telco.runner16 repeat
+python -m telco.verify16 official repeat
+wait "$references"
+python -m telco.verify16 primary paired
+wait "$controls"
+wait "$live"
+python -m telco.replicate16 check
+python -m telco.coverage16
+python -m telco.phase16
+python -m telco.review16
+sha256sum -c benchmarks/phase16/sealed.sha256
+sha256sum -c benchmarks/phase16/inference.sha256
+sha256sum -c benchmarks/phase16/release.sha256
+
+The initial freeze also captured a test under development. The archived original includes the pre-final digest for tests/test_verify16.py. The inference manifest is its exact subset omitting only that test. The replicate16 check validates the subset and the final release covers every test. Do not use the historical freeze-original.txt as a release checksum.
+
+For candidate inference alone, copy benchmarks/phase16/development.json to ../runs/p16decision.json in a clean run namespace with the original offline assets. Set the environment as above and run CUDA_VISIBLE_DEVICES=0 python -m telco.runner16 official. Full prompts, model inputs, completions, monitoring samples and predictions stay on the server. No upload is performed. Each independent experiment generates once per question. No diagnostic source excerpt or answer label enters challenge inference. Concurrent execution changes elapsed time. The primary live run and full repeat start a fresh retrieval stack. The cross-device repeat reuses the saved evidence.

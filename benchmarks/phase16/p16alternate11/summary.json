@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "run": "p16alternate11",
+  "sha256": {
+    "questions": "08bc27606c77d6c743835b0df663c45b3b352939cfcad8414f9813238ff01740",
+    "answers": "9107e791152ff958e513de4aceab23091dc2308fb4118e57ac41bc395a4443f2",
+    "provenance": "95f0b7a1203d364d93a96f8635d763ffb35abb8b56a59b2ec91a56be1f4786ca"
+  },
+  "groups": {
+    "all": {
+      "count": 200,
+      "scored": 200,
+      "correct": 173,
+      "errors": 27,
+      "accuracy_pct": 86.5,
+      "confusion": {
+        "TRUE": {
+          "TRUE": 43,
+          "FALSE": 7
+        },
+        "D": {
+          "D": 17,
+          "A": 1
+        },
+        "A": {
+          "A": 26
+        },
+        "FALSE": {
+          "TRUE": 14,
+          "FALSE": 36
+        },
+        "B": {
+          "B": 25,
+          "D": 1
+        },
+        "E": {
+          "B": 1,
+          "E": 4,
+          "C": 1
+        },
+        "C": {
+          "C": 22,
+          "D": 1,
+          "E": 1
+        }
+      },
+      "error_count": {
+        "retrieval": 4,
+        "compression": 5,
+        "generator": 18,
+        "unknown": 0
+      },
+      "error_share_pct": {
+        "retrieval": 14.814814814814815,
+        "compression": 18.51851851851852,
+        "generator": 66.66666666666667,
+        "unknown": 0.0
+      },
+      "mean_tokens": 102.675,
+      "total_tokens": 20535,
+      "token_efficiency_pct": 89.22245256776971,
+      "mean_search_s": 1.1220415708948712,
+      "mean_generation_s": 0.18378762315045605,
+      "source_hit_at_1_pct": 78.0,
+      "source_hit_at_5_pct": 88.0,
+      "support_hit_pct": 96.0,
+      "retained_pct": 89.0,
+      "prediction_counts": {
+        "TRUE": 57,
+        "D": 19,
+        "A": 27,
+        "B": 26,
+        "FALSE": 43,
+        "C": 23,
+        "E": 5
+      }
+    },
+    "mc": {
+      "count": 100,
+      "scored": 100,
+      "correct": 94,
+      "errors": 6,
+      "accuracy_pct": 94.0,
+      "confusion": {
+        "D": {
+          "D": 17,
+          "A": 1
+        },
+        "A": {
+          "A": 26
+        },
+        "B": {
+          "B": 25,
+          "D": 1
+        },
+        "E": {
+          "B": 1,
+          "E": 4,
+          "C": 1
+        },
+        "C": {
+          "C": 22,
+          "D": 1,
+          "E": 1
+        }
+      },
+      "error_count": {
+        "retrieval": 1,
+        "compression": 4,
+        "generator": 1,
+        "unknown": 0
+      },
+      "error_share_pct": {
+        "retrieval": 16.666666666666668,
+        "compression": 66.66666666666667,
+        "generator": 16.666666666666668,
+        "unknown": 0.0
+      },
+      "mean_tokens": 110.06,
+      "total_tokens": 11006,
+      "token_efficiency_pct": 88.53613315834427,
+      "mean_search_s": 0.9861426288802613,
+      "mean_generation_s": 0.18503077894012676,
+      "source_hit_at_1_pct": 74.0,
+      "source_hit_at_5_pct": 87.0,
+      "support_hit_pct": 97.0,
+      "retained_pct": 88.0,
+      "prediction_counts": {
+        "D": 19,
+        "A": 27,
+        "B": 26,
+        "C": 23,
+        "E": 5
+      }
+    },
+    "tf": {
+      "count": 100,
+      "scored": 100,
+      "correct": 79,
+      "errors": 21,
+      "accuracy_pct": 79.0,
+      "confusion": {
+        "TRUE": {
+          "TRUE": 43,
+          "FALSE": 7
+        },
+        "FALSE": {
+          "TRUE": 14,
+          "FALSE": 36
+        }
+      },
+      "error_count": {
+        "retrieval": 3,
+        "compression": 1,
+        "generator": 17,
+        "unknown": 0
+      },
+      "error_share_pct": {
+        "retrieval": 14.285714285714286,
+        "compression": 4.761904761904762,
+        "generator": 80.95238095238095,
+        "unknown": 0.0
+      },
+      "mean_tokens": 95.29,
+      "total_tokens": 9529,
+      "token_efficiency_pct": 89.91949560452348,
+      "mean_search_s": 1.2579405129094812,
+      "mean_generation_s": 0.18254446736078533,
+      "source_hit_at_1_pct": 82.0,
+      "source_hit_at_5_pct": 89.0,
+      "support_hit_pct": 95.0,
+      "retained_pct": 90.0,
+      "prediction_counts": {
+        "TRUE": 57,
+        "FALSE": 43
+      }
+    }
+  }
+}

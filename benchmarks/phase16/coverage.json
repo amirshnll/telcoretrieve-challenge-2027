@@ -1,0 +1,519 @@
+{
+  "primary": {
+    "overall": {
+      "count": 200,
+      "eligible": 187,
+      "specialized": 128,
+      "normalized": 200,
+      "median_fraction": 0.8333333333333334,
+      "full_overlap": 42,
+      "above_86_pct": 81,
+      "routes": {
+        "direct_table": 27,
+        "direct_definition": 29,
+        "align_entity": 25,
+        "align_definition": 22,
+        "guard_scope": 22,
+        "direct_entity": 25,
+        "fallback": 48,
+        "guard_quoted": 2
+      }
+    },
+    "format": {
+      "mc": {
+        "count": 100,
+        "eligible": 91,
+        "specialized": 70,
+        "normalized": 100,
+        "median_fraction": 0.7857142857142857,
+        "full_overlap": 18,
+        "above_86_pct": 28,
+        "routes": {
+          "direct_definition": 29,
+          "guard_scope": 9,
+          "direct_entity": 25,
+          "direct_table": 16,
+          "fallback": 21
+        }
+      },
+      "tf": {
+        "count": 100,
+        "eligible": 96,
+        "specialized": 58,
+        "normalized": 100,
+        "median_fraction": 0.875,
+        "full_overlap": 24,
+        "above_86_pct": 53,
+        "routes": {
+          "direct_table": 11,
+          "align_entity": 25,
+          "align_definition": 22,
+          "guard_scope": 13,
+          "fallback": 27,
+          "guard_quoted": 2
+        }
+      }
+    },
+    "intent": {
+      "condition": {
+        "count": 1,
+        "eligible": 1,
+        "specialized": 0,
+        "normalized": 1,
+        "median_fraction": 0.95,
+        "full_overlap": 0,
+        "above_86_pct": 1,
+        "routes": {
+          "guard_scope": 1
+        }
+      },
+      "definition": {
+        "count": 56,
+        "eligible": 56,
+        "specialized": 48,
+        "normalized": 56,
+        "median_fraction": 0.8,
+        "full_overlap": 0,
+        "above_86_pct": 13,
+        "routes": {
+          "direct_definition": 27,
+          "guard_scope": 6,
+          "align_definition": 19,
+          "direct_entity": 2,
+          "fallback": 2
+        }
+      },
+      "entity": {
+        "count": 28,
+        "eligible": 27,
+        "specialized": 24,
+        "normalized": 28,
+        "median_fraction": 0.7692307692307693,
+        "full_overlap": 1,
+        "above_86_pct": 4,
+        "routes": {
+          "direct_entity": 20,
+          "align_entity": 3,
+          "guard_scope": 1,
+          "fallback": 2,
+          "guard_quoted": 1,
+          "direct_table": 1
+        }
+      },
+      "general": {
+        "count": 42,
+        "eligible": 35,
+        "specialized": 32,
+        "normalized": 42,
+        "median_fraction": 0.9166666666666666,
+        "full_overlap": 11,
+        "above_86_pct": 23,
+        "routes": {
+          "direct_table": 12,
+          "align_entity": 20,
+          "fallback": 6,
+          "guard_scope": 3,
+          "guard_quoted": 1
+        }
+      },
+      "normative": {
+        "count": 17,
+        "eligible": 17,
+        "specialized": 3,
+        "normalized": 17,
+        "median_fraction": 1.0,
+        "full_overlap": 10,
+        "above_86_pct": 14,
+        "routes": {
+          "fallback": 6,
+          "guard_scope": 8,
+          "direct_entity": 1,
+          "direct_table": 1,
+          "align_entity": 1
+        }
+      },
+      "numeric": {
+        "count": 45,
+        "eligible": 40,
+        "specialized": 17,
+        "normalized": 45,
+        "median_fraction": 0.9045454545454545,
+        "full_overlap": 18,
+        "above_86_pct": 22,
+        "routes": {
+          "align_definition": 2,
+          "guard_scope": 3,
+          "fallback": 25,
+          "direct_table": 12,
+          "align_entity": 1,
+          "direct_definition": 1,
+          "direct_entity": 1
+        }
+      },
+      "sequence": {
+        "count": 2,
+        "eligible": 2,
+        "specialized": 1,
+        "normalized": 2,
+        "median_fraction": 0.823076923076923,
+        "full_overlap": 0,
+        "above_86_pct": 0,
+        "routes": {
+          "direct_definition": 1,
+          "fallback": 1
+        }
+      },
+      "table": {
+        "count": 9,
+        "eligible": 9,
+        "specialized": 3,
+        "normalized": 9,
+        "median_fraction": 0.8333333333333334,
+        "full_overlap": 2,
+        "above_86_pct": 4,
+        "routes": {
+          "direct_table": 1,
+          "fallback": 6,
+          "direct_entity": 1,
+          "align_definition": 1
+        }
+      }
+    }
+  },
+  "paired": {
+    "overall": {
+      "count": 200,
+      "eligible": 200,
+      "specialized": 131,
+      "normalized": 200,
+      "median_fraction": 0.8,
+      "full_overlap": 11,
+      "above_86_pct": 58,
+      "routes": {
+        "direct_table": 31,
+        "direct_definition": 29,
+        "align_entity": 24,
+        "align_definition": 22,
+        "guard_scope": 22,
+        "direct_entity": 25,
+        "fallback": 45,
+        "guard_quoted": 2
+      }
+    },
+    "format": {
+      "mc": {
+        "count": 100,
+        "eligible": 100,
+        "specialized": 73,
+        "normalized": 100,
+        "median_fraction": 0.7692307692307693,
+        "full_overlap": 0,
+        "above_86_pct": 22,
+        "routes": {
+          "direct_definition": 29,
+          "guard_scope": 9,
+          "direct_entity": 25,
+          "fallback": 18,
+          "direct_table": 19
+        }
+      },
+      "tf": {
+        "count": 100,
+        "eligible": 100,
+        "specialized": 58,
+        "normalized": 100,
+        "median_fraction": 0.8333333333333334,
+        "full_overlap": 11,
+        "above_86_pct": 36,
+        "routes": {
+          "direct_table": 12,
+          "align_entity": 24,
+          "align_definition": 22,
+          "guard_scope": 13,
+          "fallback": 27,
+          "guard_quoted": 2
+        }
+      }
+    },
+    "intent": {
+      "condition": {
+        "count": 2,
+        "eligible": 2,
+        "specialized": 0,
+        "normalized": 2,
+        "median_fraction": 0.875,
+        "full_overlap": 0,
+        "above_86_pct": 1,
+        "routes": {
+          "guard_scope": 2
+        }
+      },
+      "definition": {
+        "count": 56,
+        "eligible": 56,
+        "specialized": 48,
+        "normalized": 56,
+        "median_fraction": 0.8,
+        "full_overlap": 0,
+        "above_86_pct": 15,
+        "routes": {
+          "direct_definition": 27,
+          "guard_scope": 6,
+          "align_definition": 19,
+          "direct_entity": 2,
+          "fallback": 2
+        }
+      },
+      "entity": {
+        "count": 10,
+        "eligible": 10,
+        "specialized": 8,
+        "normalized": 10,
+        "median_fraction": 0.7482517482517483,
+        "full_overlap": 0,
+        "above_86_pct": 2,
+        "routes": {
+          "direct_entity": 4,
+          "align_entity": 3,
+          "fallback": 1,
+          "guard_quoted": 1,
+          "direct_table": 1
+        }
+      },
+      "general": {
+        "count": 59,
+        "eligible": 59,
+        "specialized": 49,
+        "normalized": 59,
+        "median_fraction": 0.75,
+        "full_overlap": 0,
+        "above_86_pct": 10,
+        "routes": {
+          "direct_table": 14,
+          "align_entity": 19,
+          "direct_entity": 16,
+          "fallback": 6,
+          "guard_scope": 3,
+          "guard_quoted": 1
+        }
+      },
+      "normative": {
+        "count": 11,
+        "eligible": 11,
+        "specialized": 3,
+        "normalized": 11,
+        "median_fraction": 0.8666666666666667,
+        "full_overlap": 4,
+        "above_86_pct": 6,
+        "routes": {
+          "fallback": 3,
+          "guard_scope": 5,
+          "direct_entity": 1,
+          "direct_table": 1,
+          "align_entity": 1
+        }
+      },
+      "numeric": {
+        "count": 51,
+        "eligible": 51,
+        "specialized": 18,
+        "normalized": 51,
+        "median_fraction": 0.8,
+        "full_overlap": 6,
+        "above_86_pct": 19,
+        "routes": {
+          "align_definition": 2,
+          "guard_scope": 6,
+          "fallback": 27,
+          "align_entity": 1,
+          "direct_table": 13,
+          "direct_definition": 1,
+          "direct_entity": 1
+        }
+      },
+      "sequence": {
+        "count": 2,
+        "eligible": 2,
+        "specialized": 1,
+        "normalized": 2,
+        "median_fraction": 0.8583333333333334,
+        "full_overlap": 0,
+        "above_86_pct": 1,
+        "routes": {
+          "direct_definition": 1,
+          "fallback": 1
+        }
+      },
+      "table": {
+        "count": 9,
+        "eligible": 9,
+        "specialized": 4,
+        "normalized": 9,
+        "median_fraction": 0.8333333333333334,
+        "full_overlap": 1,
+        "above_86_pct": 4,
+        "routes": {
+          "direct_table": 2,
+          "fallback": 5,
+          "direct_entity": 1,
+          "align_definition": 1
+        }
+      }
+    }
+  },
+  "official": {
+    "overall": {
+      "count": 100,
+      "eligible": 98,
+      "specialized": 0,
+      "normalized": 100,
+      "median_fraction": 0.6666666666666666,
+      "full_overlap": 11,
+      "above_86_pct": 26,
+      "routes": {
+        "fallback": 78,
+        "guard_quoted": 13,
+        "guard_scope": 9
+      }
+    },
+    "format": {
+      "mc": {
+        "count": 50,
+        "eligible": 50,
+        "specialized": 0,
+        "normalized": 50,
+        "median_fraction": 0.5634920634920635,
+        "full_overlap": 1,
+        "above_86_pct": 6,
+        "routes": {
+          "fallback": 38,
+          "guard_quoted": 7,
+          "guard_scope": 5
+        }
+      },
+      "tf": {
+        "count": 50,
+        "eligible": 48,
+        "specialized": 0,
+        "normalized": 50,
+        "median_fraction": 0.7573529411764706,
+        "full_overlap": 10,
+        "above_86_pct": 20,
+        "routes": {
+          "fallback": 40,
+          "guard_quoted": 6,
+          "guard_scope": 4
+        }
+      }
+    },
+    "intent": {
+      "condition": {
+        "count": 3,
+        "eligible": 3,
+        "specialized": 0,
+        "normalized": 3,
+        "median_fraction": 0.5833333333333334,
+        "full_overlap": 0,
+        "above_86_pct": 0,
+        "routes": {
+          "guard_scope": 1,
+          "fallback": 1,
+          "guard_quoted": 1
+        }
+      },
+      "definition": {
+        "count": 7,
+        "eligible": 7,
+        "specialized": 0,
+        "normalized": 7,
+        "median_fraction": 0.75,
+        "full_overlap": 0,
+        "above_86_pct": 2,
+        "routes": {
+          "fallback": 4,
+          "guard_quoted": 2,
+          "guard_scope": 1
+        }
+      },
+      "entity": {
+        "count": 18,
+        "eligible": 18,
+        "specialized": 0,
+        "normalized": 18,
+        "median_fraction": 0.5634920634920635,
+        "full_overlap": 0,
+        "above_86_pct": 3,
+        "routes": {
+          "fallback": 13,
+          "guard_scope": 3,
+          "guard_quoted": 2
+        }
+      },
+      "general": {
+        "count": 17,
+        "eligible": 15,
+        "specialized": 0,
+        "normalized": 17,
+        "median_fraction": 0.7272727272727273,
+        "full_overlap": 5,
+        "above_86_pct": 7,
+        "routes": {
+          "fallback": 16,
+          "guard_quoted": 1
+        }
+      },
+      "normative": {
+        "count": 14,
+        "eligible": 14,
+        "specialized": 0,
+        "normalized": 14,
+        "median_fraction": 0.8944444444444444,
+        "full_overlap": 4,
+        "above_86_pct": 8,
+        "routes": {
+          "fallback": 11,
+          "guard_scope": 3
+        }
+      },
+      "numeric": {
+        "count": 19,
+        "eligible": 19,
+        "specialized": 0,
+        "normalized": 19,
+        "median_fraction": 0.75,
+        "full_overlap": 1,
+        "above_86_pct": 4,
+        "routes": {
+          "fallback": 19
+        }
+      },
+      "sequence": {
+        "count": 7,
+        "eligible": 7,
+        "specialized": 0,
+        "normalized": 7,
+        "median_fraction": 0.4375,
+        "full_overlap": 0,
+        "above_86_pct": 0,
+        "routes": {
+          "guard_quoted": 1,
+          "fallback": 5,
+          "guard_scope": 1
+        }
+      },
+      "table": {
+        "count": 15,
+        "eligible": 15,
+        "specialized": 0,
+        "normalized": 15,
+        "median_fraction": 0.5833333333333334,
+        "full_overlap": 1,
+        "above_86_pct": 2,
+        "routes": {
+          "guard_quoted": 6,
+          "fallback": 9
+        }
+      }
+    }
+  }
+}

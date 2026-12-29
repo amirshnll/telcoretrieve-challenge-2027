@@ -1,0 +1,51 @@
+Phase sixteen evaluation on OVH
+
+Keep phase thirteen as the conservative reference. Phase sixteen has the highest point estimate on this synthetic panel. It misses the uncertainty and historical requirements. No Zindi submission was made.
+
+1. Scope
+This experiment evaluates the earlier conservative combination of phases thirteen and fifteen, citation normalization and evidence extraction on less literal queries. Each inference experiment uses one Gemma call per question. Independent controls never feed predictions into another run. There was no training or change to weights.
+
+2. Inputs
+A deterministic script generated 200 new Rel-19 facts and a second wording of each fact. Both sets contain 100 binary questions with 50 of each truth value, and 20, 50 and 30 questions with three, four and five choices. Rewrites keep labels and option order fixed. These are 200 paired units. There has been no human review of synthetic labels.
+
+3. Leakage and ambiguity checks
+Source passages, evidence and fact keys were checked against 2958 earlier records. None of the 166 standard families were used in development, but 163 had appeared in previous evaluations. No normalized stem matched the official inputs. Each of the 40 table questions omits the table number. The key and column had one value across the relevant specification in the local corpus.
+
+4. Evidence
+The live retriever normalizes recognized release citations and preserves the original question for generation. The prompt policy selects unambiguous rows, definitions and responsible entities. Ambiguous cases fall back to the conservative combination. Scoped, quoted and structured cases retain the older policy. All answer choices remain available to the generator.
+
+5. Selection
+On the same 180 development items, guard, direct, anchor and lean achieved 169, 167, 169 and 167 correct. Anchor matched guard on binary accuracy and used 19187 versus 19261 tokens. The decision and inference hashes were saved before candidate evaluation. The original freeze also captured the unfinished test_verify16.py audit test. Only this test differed later. The inference subset preserves every other original digest. The final release includes all tests.
+
+6. Primary comparison
+Across the same 200 questions, phases nine through sixteen obtained 175, 174, 175, 173, 175, 176, 177 and 183 correct. The guard control obtained 177. Phase sixteen used 19058 tokens and scored 91.02585 locally, with 95 correct multiple choice and 88 correct binary answers. False positives and false negatives each numbered six. Phase fifteen used 19681 tokens. The primary evidence peaked at 118 tokens.
+
+7. Paired inference
+The score gain over thirteen was 2.998 with a 95 percent family bootstrap interval of 0.831 to 5.392. Against fifteen it was 2.189 with interval 0.075 to 4.406. Against fourteen it was 2.472 with interval -0.322 to 5.335. Intervals use 20000 draws and are pointwise. No paired accuracy comparison passed a 5 percent threshold after Holm correction across the eight controls.
+
+8. Ablation
+Using the phase eleven trace, guard obtained 177 and anchor obtained 180. Live anchor obtained 183. Each step fixed four answers and lost one. Repeating retrieval with normalized citations changed 145 retrieved lists, 15 prompts and five answers. This contrast includes any live retrieval variability. Nine, eleven and sixteen used live retrieval in the main panel. Other versions replayed earlier evidence with their own policies and supplementation.
+
+9. Wording sensitivity
+The second phrasing produced 178 correct compared with 174 for fifteen and 173 for thirteen. Phase sixteen answered both forms correctly on 174 facts compared with 165 for both older models. Fourteen predictions changed between forms. Thirteen facts failed on both forms.
+
+10. Topics
+Relative to fifteen, correct responses rose from 54 to 57 for responsible entities, 53 to 55 for definitions and 19 to 20 for conversions. Table rows remained at 33 of 40 and quantities at 18 of 20. The largest remaining absolute error count was in table questions.
+
+11. Attribution
+Literal support was retrieved in 190 cases and retained in 184. Five errors lacked retrieved support, one lost it during compression and eleven persisted with support. Of the twelve binary failures, ten had support in the prompt. These are diagnostic proxies. Holding the passages fixed and simplifying instructions rescued two but lost eight previously correct answers. Direct source excerpts rescued six more of the original failures. Nine missed all three tests. Seven failed on both wordings even with direct source excerpts.
+
+12. Historical transfer
+Using archived evidence, the candidate obtained 186, 167, 183, 262, 293, 177 and 182 correct across the phase nine through fifteen banks. Relative to thirteen the changes were +1, 0, 0, 0, -1, +4 and 0. On the phase thirteen bank the sole lost case was a multiple choice actor question on the direct entity path. The context retained literal support. The prompt fell from 130 to 106 tokens. These observations do not establish which edit caused the loss.
+
+13. Coverage and transfer
+Specialized prompt routes activated on 128 primary inputs and 131 rewritten inputs, but on zero official inputs. Of 100 official questions, 78 used fallback, 13 were quoted and nine were scoped. The median best single line overlap of canonical content terms was 83.3 percent on 187 eligible primary questions and 66.7 percent on 98 eligible official questions. This is a lexical diagnostic. The synthetic performance cannot be projected onto Zindi.
+
+14. Official inputs
+Local inference recorded 100 calls for 100 questions and used 12271 tokens, with a peak of 144 passage tokens. Versus phase fifteen this saved 92 tokens and changed 68 retrieval lists, 14 prompts and seven answers. No official labels were available. All real prompts and traces stay on the server.
+
+15. Reliability
+Fourteen primary errors had model confidence at or above 90 percent. A development-only confidence adjustment lowered estimated calibration error from 0.0773 to 0.0469 without changing answers. Both a complete new retrieval run and a second GPU replay returned identical evidence lists, prompts, answers and submission hashes on all 200 primary items.
+
+16. Operations
+Both V100S cards ran separate offline FP16 workloads. The primary run took 192.06 seconds and the official input run took 137.65 seconds excluding initial generator load. Peak temperatures sampled during the primary were 55 and 54 C. CPU usage reached 58.8 percent, RAM 22.76 GiB and disk use 37.91 GiB. Resource readings include concurrent workloads. An overlapping Gemma integration test exhausted GPU memory. The isolated test was rerun on the free device and the entire suite was repeated after the jobs finished. All 379 tests, Ruff and mypy passed on the final release. No AMD run was attempted.

@@ -1,0 +1,158 @@
+{
+  "choice": "anchor",
+  "reports": {
+    "p16devfreeguard": {
+      "n": 100,
+      "correct": 95,
+      "tokens": 10108,
+      "accuracy": 95.0,
+      "efficiency": 89.37208226437313,
+      "score": 93.31162467931193,
+      "first": 86,
+      "five": 95,
+      "supported": 98,
+      "retained": 97,
+      "errors": {
+        "generator": 4,
+        "compression": 1
+      }
+    },
+    "p16devfreedirect": {
+      "n": 100,
+      "correct": 93,
+      "tokens": 9764,
+      "accuracy": 93.0,
+      "efficiency": 89.69650922291166,
+      "score": 92.00895276687349,
+      "first": 86,
+      "five": 95,
+      "supported": 98,
+      "retained": 97,
+      "errors": {
+        "generator": 6,
+        "compression": 1
+      }
+    },
+    "p16devfreeanchor": {
+      "n": 100,
+      "correct": 95,
+      "tokens": 10034,
+      "accuracy": 95.0,
+      "efficiency": 89.44167350632405,
+      "score": 93.33250205189722,
+      "first": 86,
+      "five": 95,
+      "supported": 98,
+      "retained": 97,
+      "errors": {
+        "generator": 4,
+        "compression": 1
+      }
+    },
+    "p16devfreelean": {
+      "n": 100,
+      "correct": 93,
+      "tokens": 9948,
+      "accuracy": 93.0,
+      "efficiency": 89.52268610186628,
+      "score": 91.95680583055989,
+      "first": 86,
+      "five": 95,
+      "supported": 98,
+      "retained": 97,
+      "errors": {
+        "generator": 6,
+        "compression": 1
+      }
+    },
+    "p16devquotedguard": {
+      "n": 80,
+      "correct": 74,
+      "tokens": 9153,
+      "accuracy": 92.5,
+      "efficiency": 88.13655982268997,
+      "score": 91.19096794680699,
+      "first": 73,
+      "five": 75,
+      "supported": 79,
+      "retained": 78,
+      "errors": {
+        "generator": 6
+      }
+    },
+    "p16devquoteddirect": {
+      "n": 80,
+      "correct": 74,
+      "tokens": 9153,
+      "accuracy": 92.5,
+      "efficiency": 88.13655982268997,
+      "score": 91.19096794680699,
+      "first": 73,
+      "five": 75,
+      "supported": 79,
+      "retained": 78,
+      "errors": {
+        "generator": 6
+      }
+    },
+    "p16devquotedanchor": {
+      "n": 80,
+      "correct": 74,
+      "tokens": 9153,
+      "accuracy": 92.5,
+      "efficiency": 88.13655982268997,
+      "score": 91.19096794680699,
+      "first": 73,
+      "five": 75,
+      "supported": 79,
+      "retained": 78,
+      "errors": {
+        "generator": 6
+      }
+    },
+    "p16devquotedlean": {
+      "n": 80,
+      "correct": 74,
+      "tokens": 9153,
+      "accuracy": 92.5,
+      "efficiency": 88.13655982268997,
+      "score": 91.19096794680699,
+      "first": 73,
+      "five": 75,
+      "supported": 79,
+      "retained": 78,
+      "errors": {
+        "generator": 6
+      }
+    }
+  },
+  "totals": {
+    "guard": [
+      169,
+      79,
+      19261
+    ],
+    "direct": [
+      167,
+      77,
+      18917
+    ],
+    "anchor": [
+      169,
+      79,
+      19187
+    ],
+    "lean": [
+      167,
+      79,
+      19101
+    ]
+  },
+  "order": [
+    "correct",
+    "binary correct",
+    "fewest tokens"
+  ],
+  "control": "guard",
+  "release": "require positive lower 95% score interval versus phases 13, 14, 15 and guard, no lower accuracy on either format, rewrite or historical sets and no fewer robust pairs versus 13"
+}

@@ -1,0 +1,50 @@
+{
+  "n": 200,
+  "choices": {
+    "0": 100,
+    "4": 50,
+    "5": 30,
+    "3": 20
+  },
+  "intent": {
+    "general": 59,
+    "definition": 56,
+    "numeric": 51,
+    "entity": 10,
+    "normative": 11,
+    "sequence": 2,
+    "table": 9,
+    "condition": 2
+  },
+  "mean_stem_tokens": 25.735,
+  "median_stem_tokens": 25.0,
+  "suffix": 200,
+  "legacy_suffix_retained": 200,
+  "quoted": 2,
+  "numbered_table": 0,
+  "gap": 0,
+  "unicode_changed": 0,
+  "specs": 168,
+  "mc": 100,
+  "prior_family_overlap": 163,
+  "lexical_changes": 30,
+  "families": 166,
+  "prior": 2958,
+  "counts": {
+    "field": 40,
+    "definition": 60,
+    "actor": 60,
+    "quantity": 20,
+    "conversion": 20
+  },
+  "labels": {
+    "TRUE": 50,
+    "D": 18,
+    "A": 26,
+    "FALSE": 50,
+    "B": 26,
+    "E": 6,
+    "C": 24
+  },
+  "dev_overlap": 0
+}

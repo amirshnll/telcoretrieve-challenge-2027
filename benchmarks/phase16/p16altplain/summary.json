@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "run": "p16altplain",
+  "sha256": {
+    "questions": "08bc27606c77d6c743835b0df663c45b3b352939cfcad8414f9813238ff01740",
+    "answers": "9107e791152ff958e513de4aceab23091dc2308fb4118e57ac41bc395a4443f2",
+    "provenance": "95f0b7a1203d364d93a96f8635d763ffb35abb8b56a59b2ec91a56be1f4786ca"
+  },
+  "groups": {
+    "all": {
+      "count": 200,
+      "scored": 200,
+      "correct": 174,
+      "errors": 26,
+      "accuracy_pct": 87.0,
+      "confusion": {
+        "TRUE": {
+          "FALSE": 6,
+          "TRUE": 44
+        },
+        "D": {
+          "D": 17,
+          "A": 1
+        },
+        "A": {
+          "A": 25,
+          "C": 1
+        },
+        "FALSE": {
+          "TRUE": 14,
+          "FALSE": 36
+        },
+        "B": {
+          "B": 25,
+          "D": 1
+        },
+        "E": {
+          "B": 1,
+          "E": 5
+        },
+        "C": {
+          "C": 22,
+          "A": 1,
+          "D": 1
+        }
+      },
+      "error_count": {
+        "retrieval": 4,
+        "compression": 4,
+        "generator": 18,
+        "unknown": 0
+      },
+      "error_share_pct": {
+        "retrieval": 15.384615384615385,
+        "compression": 15.384615384615385,
+        "generator": 69.23076923076923,
+        "unknown": 0.0
+      },
+      "mean_tokens": 92.57,
+      "total_tokens": 18514,
+      "token_efficiency_pct": 90.1789787495889,
+      "mean_search_s": 0.0024293574154216914,
+      "mean_generation_s": 0.12475509390504158,
+      "source_hit_at_1_pct": 78.5,
+      "source_hit_at_5_pct": 88.0,
+      "support_hit_pct": 96.5,
+      "retained_pct": 93.0,
+      "prediction_counts": {
+        "FALSE": 42,
+        "D": 19,
+        "A": 27,
+        "TRUE": 58,
+        "B": 26,
+        "C": 23,
+        "E": 5
+      }
+    },
+    "mc": {
+      "count": 100,
+      "scored": 100,
+      "correct": 94,
+      "errors": 6,
+      "accuracy_pct": 94.0,
+      "confusion": {
+        "D": {
+          "D": 17,
+          "A": 1
+        },
+        "A": {
+          "A": 25,
+          "C": 1
+        },
+        "B": {
+          "B": 25,
+          "D": 1
+        },
+        "E": {
+          "B": 1,
+          "E": 5
+        },
+        "C": {
+          "C": 22,
+          "A": 1,
+          "D": 1
+        }
+      },
+      "error_count": {
+        "retrieval": 2,
+        "compression": 3,
+        "generator": 1,
+        "unknown": 0
+      },
+      "error_share_pct": {
+        "retrieval": 33.333333333333336,
+        "compression": 50.0,
+        "generator": 16.666666666666668,
+        "unknown": 0.0
+      },
+      "mean_tokens": 98.12,
+      "total_tokens": 9812,
+      "token_efficiency_pct": 89.65109901700207,
+      "mean_search_s": 0.0024451209405378905,
+      "mean_generation_s": 0.1260274554699572,
+      "source_hit_at_1_pct": 74.0,
+      "source_hit_at_5_pct": 87.0,
+      "support_hit_pct": 98.0,
+      "retained_pct": 94.0,
+      "prediction_counts": {
+        "D": 19,
+        "A": 27,
+        "B": 26,
+        "C": 23,
+        "E": 5
+      }
+    },
+    "tf": {
+      "count": 100,
+      "scored": 100,
+      "correct": 80,
+      "errors": 20,
+      "accuracy_pct": 80.0,
+      "confusion": {
+        "TRUE": {
+          "FALSE": 6,
+          "TRUE": 44
+        },
+        "FALSE": {
+          "TRUE": 14,
+          "FALSE": 36
+        }
+      },
+      "error_count": {
+        "retrieval": 2,
+        "compression": 1,
+        "generator": 17,
+        "unknown": 0
+      },
+      "error_share_pct": {
+        "retrieval": 10.0,
+        "compression": 5.0,
+        "generator": 85.0,
+        "unknown": 0.0
+      },
+      "mean_tokens": 87.02,
+      "total_tokens": 8702,
+      "token_efficiency_pct": 90.71311177989797,
+      "mean_search_s": 0.002413593890305492,
+      "mean_generation_s": 0.12348273234012595,
+      "source_hit_at_1_pct": 83.0,
+      "source_hit_at_5_pct": 89.0,
+      "support_hit_pct": 95.0,
+      "retained_pct": 92.0,
+      "prediction_counts": {
+        "FALSE": 42,
+        "TRUE": 58
+      }
+    }
+  }
+}

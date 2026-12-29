@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "run": "p16old80",
+  "sha256": {
+    "questions": "dfc8810f2aead63dab71358f26452d698a708abb938e580bfb3d95114ba35c66",
+    "answers": "894d58a2756ae9582c409290fd35a9ab9931fb111d2ceb32355e83fad79b9988",
+    "provenance": "1f57cb3981e9898cd6d5e6ed535946aacb9716cee1ace181c3e48c6cab953695"
+  },
+  "groups": {
+    "all": {
+      "count": 80,
+      "scored": 80,
+      "correct": 67,
+      "errors": 13,
+      "accuracy_pct": 83.75,
+      "confusion": {
+        "C": {
+          "C": 10
+        },
+        "FALSE": {
+          "TRUE": 7,
+          "FALSE": 13
+        },
+        "B": {
+          "B": 10
+        },
+        "TRUE": {
+          "FALSE": 6,
+          "TRUE": 14
+        },
+        "A": {
+          "A": 10
+        },
+        "D": {
+          "D": 10
+        }
+      },
+      "error_count": {
+        "retrieval": 1,
+        "compression": 2,
+        "generator": 10,
+        "unknown": 0
+      },
+      "error_share_pct": {
+        "retrieval": 7.6923076923076925,
+        "compression": 15.384615384615385,
+        "generator": 76.92307692307692,
+        "unknown": 0.0
+      },
+      "mean_tokens": 108.4875,
+      "total_tokens": 8679,
+      "token_efficiency_pct": 88.68138603789825,
+      "mean_search_s": 0.0051605263121928145,
+      "mean_generation_s": 0.12697178202424766,
+      "source_hit_at_1_pct": 87.5,
+      "source_hit_at_5_pct": 97.5,
+      "support_hit_pct": 98.75,
+      "retained_pct": 93.75,
+      "prediction_counts": {
+        "C": 10,
+        "TRUE": 21,
+        "B": 10,
+        "FALSE": 19,
+        "A": 10,
+        "D": 10
+      }
+    },
+    "mc": {
+      "count": 40,
+      "scored": 40,
+      "correct": 40,
+      "errors": 0,
+      "accuracy_pct": 100.0,
+      "confusion": {
+        "C": {
+          "C": 10
+        },
+        "B": {
+          "B": 10
+        },
+        "A": {
+          "A": 10
+        },
+        "D": {
+          "D": 10
+        }
+      },
+      "error_count": {
+        "retrieval": 0,
+        "compression": 0,
+        "generator": 0,
+        "unknown": 0
+      },
+      "error_share_pct": {
+        "retrieval": null,
+        "compression": null,
+        "generator": null,
+        "unknown": null
+      },
+      "mean_tokens": 113.875,
+      "total_tokens": 4555,
+      "token_efficiency_pct": 88.18570872779146,
+      "mean_search_s": 0.005296844649274135,
+      "mean_generation_s": 0.1278589027993803,
+      "source_hit_at_1_pct": 82.5,
+      "source_hit_at_5_pct": 100.0,
+      "support_hit_pct": 100.0,
+      "retained_pct": 95.0,
+      "prediction_counts": {
+        "C": 10,
+        "B": 10,
+        "A": 10,
+        "D": 10
+      }
+    },
+    "tf": {
+      "count": 40,
+      "scored": 40,
+      "correct": 27,
+      "errors": 13,
+      "accuracy_pct": 67.5,
+      "confusion": {
+        "FALSE": {
+          "TRUE": 7,
+          "FALSE": 13
+        },
+        "TRUE": {
+          "FALSE": 6,
+          "TRUE": 14
+        }
+      },
+      "error_count": {
+        "retrieval": 1,
+        "compression": 2,
+        "generator": 10,
+        "unknown": 0
+      },
+      "error_share_pct": {
+        "retrieval": 7.6923076923076925,
+        "compression": 15.384615384615385,
+        "generator": 76.92307692307692,
+        "unknown": 0.0
+      },
+      "mean_tokens": 103.1,
+      "total_tokens": 4124,
+      "token_efficiency_pct": 89.18266708634981,
+      "mean_search_s": 0.005024207975111494,
+      "mean_generation_s": 0.12608466124911502,
+      "source_hit_at_1_pct": 92.5,
+      "source_hit_at_5_pct": 95.0,
+      "support_hit_pct": 97.5,
+      "retained_pct": 92.5,
+      "prediction_counts": {
+        "TRUE": 21,
+        "FALSE": 19
+      }
+    }
+  }
+}

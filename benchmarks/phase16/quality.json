@@ -1,0 +1,13 @@
+{
+  "facts": 200,
+  "variants": 400,
+  "families": 166,
+  "previous": 2958,
+  "dev_overlap": 0,
+  "official_stem_overlap": 0,
+  "ambiguous": 0,
+  "binary_pairs": 100,
+  "mc_pairs": 100,
+  "table_keys": 40,
+  "historical_family_overlap": 163
+}
