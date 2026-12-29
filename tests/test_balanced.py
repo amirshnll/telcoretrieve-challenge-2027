@@ -44,3 +44,22 @@ def test_explicit_cross_reference_requires_detailed_prompt() -> None:
         )
     ]
     assert prompt(q, hits, 4096) == conditional(q, hits, 4096)
+
+
+def test_passive_reference_without_as() -> None:
+    from telco.conditional import conditional
+
+    q = ChallengeQuestion(
+        "q",
+        "Which node is subject to procedures specified in subclause 5.2.1?",
+        {"A": "UE", "B": "ME"},
+    )
+    hits = [
+        SearchResult(
+            "### 5.2.1 Emergency procedure\nThe UE initiates emergency access.",
+            0,
+            {},
+            "Rel-19/file::1",
+        )
+    ]
+    assert prompt(q, hits, 4096) == conditional(q, hits, 4096)

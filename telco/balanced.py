@@ -49,7 +49,12 @@ def unanchored(q: ChallengeQuestion, hits: list[SearchResult], cap: int) -> Prom
 
 
 def prompt(q: ChallengeQuestion, hits: list[SearchResult], cap: int) -> Prompt:
-    if reference_only(Reference.parse(q.question).stem):
+    stem = Reference.parse(q.question).stem
+    if reference_only(stem) or re.search(
+        r"\b(?:specified|defined|given|described|stated) in (?:clause|subclause|section)\b",
+        stem,
+        re.IGNORECASE,
+    ):
         return conditional(q, hits[:5], cap)
     return unanchored(q, hits, cap)
 
