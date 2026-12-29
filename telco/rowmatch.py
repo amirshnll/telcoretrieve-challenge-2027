@@ -62,7 +62,10 @@ def resolve(query: str, hits: list[SearchResult], limit: int = 150) -> str:
             header = cells(s.header)
             if len(row) != len(header) or len(row) < 2:
                 continue
-            score = key_score(row[0], query)
+            key_query = query
+            for name in header[1:]:
+                key_query = key_query.replace(chr(34) + name + chr(34), chr(32))
+            score = key_score(row[0], key_query)
             if not score:
                 continue
             if captions:

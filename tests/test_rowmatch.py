@@ -36,3 +36,9 @@ def test_repeated_key_and_unit_range() -> None:
     src = "Table 4-2: Timing\n| Start | Value |\n| --- | --- |\n| x1 – x3 | 2 |\n| x4 – x5 | 5 |"
     assert "x1" in resolve('What is "x1-x3" in Table 4-2?', docs(src))
     assert not resolve('What is "x1" in Table 4-2?', docs(src))
+
+
+def test_column_can_precede_the_key() -> None:
+    src = "Table 1: Schedules\n| Id | Time |\n|---|---|\n| 0 1 | 1 ms |\n| 0 2 | 2 ms |"
+    assert "1 ms" in resolve('Which entry under "Time" corresponds to "0 1" in Table 1?', docs(src))
+    assert "2 ms" not in resolve('In Table 1, "0 1" maps to "0 2" in the Time column.', docs(src))
