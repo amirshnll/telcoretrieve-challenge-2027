@@ -2,7 +2,7 @@ from dataclasses import replace
 
 import pytest
 
-from telco.tradeoff12 import Point, approve, frontier, pick
+from telco.tradeoff12 import Point, approve, frontier, pick, refine
 
 
 def test_pareto() -> None:
@@ -27,3 +27,13 @@ def test_safety() -> None:
     assert not approve(y, [x, x, x], y, x, [1, -1, 1, 0])
     with pytest.raises(ValueError):
         approve(y, [x], y, x, [])
+
+
+def test_refine() -> None:
+    x = Point(20, 800, 80, 2)
+    y = replace(x, correct=21, score=81)
+    assert refine([(x, y), (x, x)])
+    assert not refine([(x, y), (y, x)])
+    assert not refine([(x, x), (x, x)])
+    with pytest.raises(ValueError):
+        refine([])

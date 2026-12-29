@@ -66,6 +66,15 @@ def approve(
     )
 
 
+def refine(panels: list[tuple[Point, Point]]) -> bool:
+    if len(panels) != 2:
+        raise ValueError("Incomplete specialist comparison")
+    return (
+        all(b.correct >= a.correct for a, b in panels)
+        and sum(b.score - a.score for a, b in panels) > 0
+    )
+
+
 def freeze(root: Path) -> None:
     practice = Dataset.load(root / "p10set/practice")
     base = read(practice, root / "p10dev9")
@@ -81,9 +90,21 @@ def freeze(root: Path) -> None:
     ):
         data = Dataset.load(root / bank)
         extra[bank] = compare(read(data, root / ref), read(data, root / out))
+    upgrades = []
+    gains = {}
+    for bank, first, second in (
+        ("p11multi", "p12multi", "p12aligned"),
+        ("p11set/practice", "p12verbs", "p12completed"),
+    ):
+        data = Dataset.load(root / bank)
+        a, b = read(data, root / first), read(data, root / second)
+        gains[bank] = compare(a, b)
+        upgrades.append((Point.from_rows(a), Point.from_rows(b)))
     choice = pick(scores, Point.from_rows(base))
     result = {
         "choice": choice,
+        "enhanced": refine(upgrades),
+        "refinement": gains,
         "general_reference": Point.from_rows(base),
         "general_candidates": scores,
         "frontier": frontier(scores),
