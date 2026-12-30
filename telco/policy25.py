@@ -17,7 +17,12 @@ NAMES = {"quantity": "Value", "actor": "Subject", "term": "Term", "table": "Entr
 
 def shell(q: Question, text: str) -> tuple[str, str]:
     body = context(q, text)
-    start = len("Passages:\n") if "\n\nQuestion: " + q.question in text else 0
+    start = 0
+    if "\n\nQuestion: " + q.question in text:
+        prefix, marker, _ = text.partition("Passages:\n")
+        if not marker:
+            raise ValueError("Missing evidence marker")
+        start = len(prefix) + len(marker)
     if text[start:start + len(body)] != body:
         raise ValueError("Unrecognised context boundary")
     return text[:start], text[start + len(body):]

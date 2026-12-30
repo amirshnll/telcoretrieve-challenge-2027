@@ -62,3 +62,11 @@ def test_focus_keeps_complete_numeric_clause_and_existing_instruction() -> None:
     result, route = adapt("focus", layout, base, field, 4096)
     assert route == "quantity" and line in context(q, result.input_prompt)
     assert shell(q, result.input_prompt) == shell(q, base.input_prompt)
+
+
+def test_preserve_full_prefix_even_if_it_repeats_a_source_word() -> None:
+    prefix = "You answer 3GPP questions using only the supplied evidence.\n\nPassages:\n"
+    end = "\n\nQuestion: Which value?\nA. 12 / 34\nB. 34 / 12\nLetter only."
+    assert shell(Q, prefix + "3GPP" + end) == (prefix, end)
+    with pytest.raises(ValueError):
+        shell(Q, "Missing marker" + end)
