@@ -14,6 +14,7 @@ from telco.audit import audit
 from telco.diagnose import DATABASE
 from telco.evidence11 import SplitSearch
 from telco.evidence16 import Search
+from telco.guard19 import advanced, policy
 from telco.monitor import Monitor, plot
 from telco.nineteen import MODES, Policy
 from telco.ranking import Profile
@@ -38,9 +39,12 @@ def control(name: str) -> tuple[Run, Run]:
 
 
 def experiments(name: str, mode: str) -> list[Run]:
-    if name in ("one", "two"):
-        i = int(name == "two")
-        return [Run(*DEV[i], "p19dev" + str(i) + m, m) for m in MODES]
+    if name in ("one", "two", "three", "four"):
+        i = int(name in ("two", "four"))
+        return [
+            Run(*DEV[i], "p19dev" + str(i) + m, m)
+            for m in (advanced if name in ("three", "four") else MODES)
+        ]
     if name in ("main", "alt"):
         r = control(name)[1]
         return [Run("p19/" + r.bank, "p19/" + r.name, "p19" + name, mode)]
@@ -88,7 +92,7 @@ def evaluate(root: Path, run: Run, model: Meter) -> None:
             base = build_search(DATA, Hardware.select(1), reserve_generator=True)
             profile = Profile.load(Path("benchmarks/tuning/profile.json"))
             search = Extend(Search(SplitSearch(base, DATABASE, profile)), DATABASE)
-        builder = Logged(Policy(run.mode), out / "routes.jsonl")
+        builder = Logged(policy(run.mode), out / "routes.jsonl")
         stats = Experiment(search, model, builder).evaluate(src, out, None)
     trace = [json.loads(line) for line in (out / "trace.jsonl").read_text().splitlines()]
     tokens = [x["tokens"] for x in trace]
@@ -129,7 +133,7 @@ if __name__ == "__main__":
         else:
             choice = (
                 MODES[0]
-                if task in ("one", "two")
+                if task in ("one", "two", "three", "four")
                 else json.loads((root / "p19choice.json").read_text())["mode"]
             )
             for run in experiments(task, choice):
