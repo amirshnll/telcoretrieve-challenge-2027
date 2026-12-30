@@ -1,0 +1,21 @@
+import pytest
+from open_telco_rag.challenge.questions import ChallengeQuestion as Q
+
+from telco.run21 import alternate, sources
+
+
+def test_inputs() -> None:
+    assert sources("official") == ("../data/Test.csv", "a18public", "c20official")
+    assert sources("confirmation")[1:] == ("p20final18a", "p20final20c")
+    assert sources("transfer")[2] == "p21transfer20c"
+    with pytest.raises(ValueError):
+        sources("other")
+
+
+def test_reverse() -> None:
+    q = Q("i", "Which?", {"A": "red", "B": "green", "C": "blue"})
+    rev = alternate(q)
+    assert rev.options == {"A": "blue", "B": "green", "C": "red"}
+    assert alternate(rev) == q
+    linked = Q("j", "Which?", {"A": "x", "B": "y", "C": "All of the above"})
+    assert alternate(linked) == linked
