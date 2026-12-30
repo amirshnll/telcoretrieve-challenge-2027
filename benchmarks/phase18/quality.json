@@ -1,0 +1,18 @@
+{
+  "seed": 180427,
+  "prior": 3398,
+  "sources": 240,
+  "families": 178,
+  "usage": {
+    "frequent": 115,
+    "new": 42,
+    "rare": 43
+  },
+  "tasks": {
+    "actor": 40,
+    "reference": 40,
+    "dual": 40,
+    "quantity": 40,
+    "field": 40
+  }
+}

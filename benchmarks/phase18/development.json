@@ -1,0 +1,43 @@
+{
+  "mode": "units",
+  "scores": {
+    "pair": [
+      350,
+      162,
+      164,
+      43490
+    ],
+    "align": [
+      363,
+      175,
+      173,
+      45053
+    ],
+    "units": [
+      365,
+      176,
+      175,
+      45021
+    ],
+    "strict": [
+      358,
+      169,
+      171,
+      44972
+    ]
+  },
+  "order": [
+    "total correct",
+    "binary correct",
+    "both correct",
+    "fewest tokens"
+  ],
+  "release": [
+    "primary accuracy strictly above 90 percent",
+    "positive lower family bootstrap score bounds against both baselines",
+    "no primary format loss against either baseline",
+    "no loss of paired robustness against either baseline",
+    "no aggregate historical accuracy loss against either baseline",
+    "identical repeat and live outputs"
+  ]
+}

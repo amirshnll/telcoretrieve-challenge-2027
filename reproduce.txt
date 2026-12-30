@@ -1144,3 +1144,95 @@ python -m telco.review17
 This sequence conservatively serializes the live retrieval and replay jobs sharing a device. GPU assignment matches the measured runs. Concurrency, runtime and hardware samples can vary. Compare the submission_sha256 values, prompt and answer equality, call counts and paired results. The primary baseline uses fresh retrieval per phase for 13 and 16. Phase 17 reuses 16 with additional searches for ordered pairs. A second 17 run retrieves from scratch, and a third replays the original 17 evidence. Historical tests replay the phase 16 evidence. 17s disables semantic fallback but still logs OTel decisions. The four crossed runs are post hoc synthetic diagnostics. There is one generator call per question per independent run. No answer ensemble, training or external inference is used.
 
 For local inference on the official questions alone, copy benchmarks/phase17/development.json to ../runs/p17decision.json in a fresh namespace with the offline model and corpus files. Run CUDA_VISIBLE_DEVICES=0 python -m telco.runner17 official and the audit command above. All prompts, rendered inputs, answer files and source excerpts stay on OVH. The public input has no answer labels. The release decision only applies to the frozen candidate.
+
+Phase eighteen accuracy study
+
+Use this release on OVH with the original offline assets, prior results including p16checks and p17checks, and an empty phase eighteen namespace. Run these commands in a detached background shell from ~/telco/app. All raw inputs, synthetic questions, predictions, input prompts and rendered prompts stay on the host. The scripts never upload submissions.
+
+set -eo pipefail
+source ../.venv/bin/activate
+export HF_HUB_OFFLINE=1 ANONYMIZED_TELEMETRY=False TOKENIZERS_PARALLELISM=false
+export MPLBACKEND=Agg TRANSFORMERS_VERBOSITY=error PYTHONHASHSEED=1234
+sha256sum --quiet -c benchmarks/phase17/release.sha256
+sha256sum --quiet -c benchmarks/phase18/release.sha256
+python -m flake8 tests telco
+ruff check tests telco
+mypy tests telco
+python -m pytest -q
+python -u -m telco.bank18
+sha256sum --quiet -c benchmarks/phase18/sealed.sha256
+CUDA_VISIBLE_DEVICES=0 python -m telco.runner18 first &
+first=$!
+CUDA_VISIBLE_DEVICES=1 python -m telco.runner18 second
+wait "$first"
+python -m telco.runner18 decide
+sha256sum --quiet -c benchmarks/phase18/lock.sha256
+python -m telco.verify18 dev
+(
+export CUDA_VISIBLE_DEVICES=0
+python -c "from pathlib import Path; from telco.runner16 import Run,evaluate; from telco.reliability import Meter; from telco.runner import DATA; from open_telco_rag.challenge.seed import set_all_seeds; set_all_seeds(1234); model=Meter.load(DATA/\"gemma\",\"cuda:0\"); evaluate(Path(\"../runs\"),Run(\"p18blind\",\"\",\"p18ref16\",\"anchor\"),model)"
+) &
+first=$!
+(
+export CUDA_VISIBLE_DEVICES=1
+python -c "from pathlib import Path; from telco.runner16 import Run,evaluate; from telco.reliability import Meter; from telco.runner import DATA; from open_telco_rag.challenge.seed import set_all_seeds; set_all_seeds(1234); model=Meter.load(DATA/\"gemma\",\"cuda:0\"); evaluate(Path(\"../runs\"),Run(\"p18rewrite\",\"\",\"p18alt16\",\"anchor\"),model)"
+)
+wait "$first"
+(
+export CUDA_VISIBLE_DEVICES=0
+python -m telco.runner18 early
+python -m telco.runner18 main
+) &
+first=$!
+export CUDA_VISIBLE_DEVICES=1
+python -m telco.runner18 recent
+python -m telco.runner18 alt
+wait "$first"
+python -m telco.verify18 early recent main alt
+(
+export CUDA_VISIBLE_DEVICES=0
+python -m telco.runner18 live
+python -m telco.rotation18
+) &
+first=$!
+python -m telco.runner18 repeat
+python -m telco.runner18 official control
+python -m telco.diagnose ../data/Test.csv ../runs/p18public --previous ../runs/p18public17s
+wait "$first"
+python -m telco.verify18 live repeat official
+python -m telco.transfer18
+python -m telco.phase18
+(
+export CUDA_VISIBLE_DEVICES=0
+python -c "from pathlib import Path; from telco.runner18 import plans,evaluate; from dataclasses import replace; from telco.reliability import Meter; from telco.runner import DATA; from open_telco_rag.challenge.seed import set_all_seeds; set_all_seeds(1234); model=Meter.load(DATA/\"gemma\",\"cuda:0\"); r=plans(\"main\",\"align\")[1]; evaluate(Path(\"../runs\"),replace(r,name=r.name+\"align\"),model)"
+) &
+first=$!
+export CUDA_VISIBLE_DEVICES=1
+python -c "from pathlib import Path; from telco.runner18 import plans,evaluate; from dataclasses import replace; from telco.reliability import Meter; from telco.runner import DATA; from open_telco_rag.challenge.seed import set_all_seeds; set_all_seeds(1234); model=Meter.load(DATA/\"gemma\",\"cuda:0\"); r=plans(\"alt\",\"align\")[1]; evaluate(Path(\"../runs\"),replace(r,name=r.name+\"align\"),model)"
+wait "$first"
+python -m telco.ablation18
+python -m telco.review18
+python -u -m telco.confirm18 build
+sha256sum --quiet -c benchmarks/phase18/reserve.sha256
+CUDA_VISIBLE_DEVICES=0 python -m telco.confirm18 main &
+first=$!
+CUDA_VISIBLE_DEVICES=1 python -m telco.confirm18 alt
+wait "$first"
+python -m telco.confirm18 verify-main
+python -m telco.confirm18 verify-alt
+python -m telco.proof18
+CUDA_VISIBLE_DEVICES=0 python -m telco.candidate18 live &
+first=$!
+CUDA_VISIBLE_DEVICES=1 python -m telco.candidate18 history
+wait "$first"
+CUDA_VISIBLE_DEVICES=1 python -m telco.candidate18 official
+python -m telco.candidate18 report
+python -m telco.report18
+
+The ordering above limits shared GPU loads. Concurrent jobs in the original run affected elapsed time and monitoring summaries. Full generation logs and one-call journals are per independent experiment. The existing stable branch ignores semantic scores, so the phase eighteen adapter supplies a neutral decision of the proper length. Development checks replay the original control prompts to verify this. The synthetic CSV exporter retains the legacy ID prefixes. IDs are local to each run folder. Match the questions checksum and folder before pairing results.
+
+Sample A uses units as selected on the previous 200 tasks and their rewrites. The first align comparison on A is an exploratory numeric ablation. Sample B uses the separately frozen align policy. The 18 key in p18proof.json and the second sample CSV files refers to 18a. Each sample has its own 16 and 17s results. Official accuracy is unknown. The transfer check compares exact public outputs for 16, 17s and 18, then rebuilds 18a prompts without another generator call. A separate fresh run of 18a then verifies exact parity on the same inputs. The history and live checks use the same evaluation and validation functions as the original background runs.
+
+To run the original frozen phase eighteen policy alone, in a new namespace copy benchmarks/phase18/development.json to ../runs/p18decision.json. Activate the environment above and run CUDA_VISIBLE_DEVICES=0 python -m telco.runner18 official. Outputs remain in ../runs/p18public. No challenge entry has been made.
+
+To run the confirmed 18a candidate alone with the above environment and a fresh output directory, run CUDA_VISIBLE_DEVICES=0 python -m telco.candidate18 official. The output is stored in ../runs/a18public. No synthetic data or decision file is needed for this command. Run the report command only after reproducing the remaining runs.

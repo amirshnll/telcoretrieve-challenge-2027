@@ -1,0 +1,11 @@
+blind identical 7
+rewrite identical 7
+No comment tokens 325
+No explicit Any or em dash in new code
+Identical public submission hashes for 16, 17s and 18
+Identical primary, replay and fresh retrieval submission hashes
+Identical 18a and prior official submission hashes
+Identical 18a sample B replay and live submission hashes
+All checks passed!
+Success: no issues found in 325 source files
+441 passed in 35.25s

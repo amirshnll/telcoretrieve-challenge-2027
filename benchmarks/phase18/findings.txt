@@ -1,0 +1,49 @@
+Phase 18 accuracy study
+
+Scope
+All measured accuracies and combined scores below use scripted synthetic questions derived from the allowed Release 19 documents. Each set contains 200 questions plus 200 alternate wordings of the same facts. The wordings are paired, not independent samples. No manual adjudication or official labels were used. Holdings are disjoint at the chunk, normalized fact key and evidence text levels, but the templates and some standard families recur.
+
+Development
+The frozen selection compared four variants on the previous 200 questions and their rewrites. The units policy gave 365 correct of 400 renderings, including 176 correct binary responses and 175 correct on both renderings. The stable baseline reproduces the earlier prompts without unused semantic scoring. Checks cover every generated prompt, one call per question per independent run, label fingerprints, and comparable evidence.
+
+Sample A, frozen units policy
+Version, main correct, rewrite correct, correct both, MC, binary, main mean tokens, main score
+16, 176, 178, 165, 91, 85, 104.59, 88.313
+17s, 181, 184, 174, 95, 86, 105.14, 90.0477
+18, 186, 177, 174, 95, 91, 114.68, 91.5336
+Against 16, score change +3.221, 95% interval [+0.004, +6.512], paired exact accuracy test after Holm correction 0.1278.
+Against 17s, score change +1.486, 95% interval [-0.980, +4.228], paired exact accuracy test after Holm correction 0.3018.
+Decision under the frozen criteria = retain
+
+Exploratory follow-up
+Retaining the prior numeric handling raised the observed correct counts to 189 and 182 in sample A. This comparison followed observation of the original results. Its independent check is sample B, frozen before sampling. The 18 key in the proof artifact and confirmation CSV means 18a. Compare candidate and references within the same sample.
+
+Sample B, separately frozen align policy
+Version, main correct, rewrite correct, correct both, MC, binary, main mean tokens, main score
+16, 174, 176, 163, 90, 84, 103.53, 87.6427
+17s, 179, 175, 166, 95, 84, 106.095, 89.321
+18a, 189, 181, 178, 96, 93, 114.04, 92.6012
+Against 16, score change +4.958, 95% interval [+2.246, +7.929], paired exact accuracy test after Holm correction 0.0005.
+Against 17s, score change +3.280, 95% interval [+1.126, +5.709], paired exact accuracy test after Holm correction 0.0063.
+Decision under the frozen criteria = candidate
+
+Robustness
+On the 1820 historical tasks, the counts were 1633 for 16, 1634 for 17s, and 1635 for 18. On rotating multiple-choice options in A, accuracy was 97%, 99% and 94% respectively. Primary 18 recorded 12 wrong answers with the labeled evidence present and two errors with a missing compressed passage. These are diagnostic categories. Retention does not establish a causal generator failure.
+
+Transfer and limits
+The first policy changed 118 of 200 prompts on A and 110 of 200 on its rewrites. Public files for 16, 17s and 18 were byte identical. They used 12271 tokens across 100 questions. The 18a check used prompt reconstruction only, with 0 differences versus 17s. No accuracy or leaderboard gain can be inferred for the official inputs.
+Bootstrap intervals use 20000 draws clustered by standard family. The 90 percent target refers to measured accuracy, not the lower confidence bound. The first policy was freshly retrieved and replayed with identical results. Timings and peak device memory include concurrent workloads. No model was fine-tuned. Nothing was submitted to Zindi.
+
+Final verification
+After prompt reconstruction, a separate end to end evaluation of 18a on the 100 unlabeled inputs reproduced the exact submission hash of 16, 17s and 18. The 200 primary confirmation responses, prompts and evidence were also reproduced with fresh retrieval. The 18 key in candidate.json denotes 18a.
+Set, count, 16, 17s, 18a
+9, 200, 186, 186, 186
+10, 200, 167, 167, 167
+11, 200, 183, 183, 183
+12, 300, 262, 262, 262
+13, 320, 293, 294, 292
+14, 200, 177, 177, 178
+15, 200, 182, 182, 182
+16, 200, 183, 183, 185
+all, 1820, 1633, 1634, 1635
+The 18a policy passed the second synthetic confirmation criteria. The gains do not transfer to the unlabeled prompt or output files. The existing default is unchanged.

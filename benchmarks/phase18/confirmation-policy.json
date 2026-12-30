@@ -1,0 +1,16 @@
+{
+  "seed": 180429,
+  "mode": "align",
+  "comparison": [
+    "16",
+    "17s"
+  ],
+  "question_count": 200,
+  "paired_rewrites": 200,
+  "criteria": [
+    "both accuracies above 90 percent",
+    "primary lower score bounds positive",
+    "neither format regresses on primary",
+    "no loss of paired robustness"
+  ]
+}

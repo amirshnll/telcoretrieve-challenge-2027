@@ -1,0 +1,34 @@
+{
+  "n": 200,
+  "choices": {
+    "0": 100,
+    "5": 30,
+    "4": 50,
+    "3": 20
+  },
+  "intent": {
+    "numeric": 50,
+    "entity": 43,
+    "normative": 36,
+    "general": 48,
+    "table": 11,
+    "condition": 5,
+    "definition": 5,
+    "sequence": 2
+  },
+  "mean_stem_tokens": 29.475,
+  "median_stem_tokens": 27.0,
+  "suffix": 200,
+  "legacy_suffix_retained": 200,
+  "quoted": 42,
+  "numbered_table": 2,
+  "gap": 0,
+  "unicode_changed": 1,
+  "specs": 166,
+  "mc": 100,
+  "families": 165,
+  "prior_facts": 3638,
+  "unused": 40,
+  "rare": 80,
+  "sources": 240
+}

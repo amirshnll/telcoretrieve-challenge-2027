@@ -1,0 +1,16 @@
+4790d9a3a13dd360963061328f261de43786dfe3b9b60450ffa10c01db2c038e  ../runs/p18blind/answers.csv
+805fd67709f8f0d78573c75a596e82291c957325c17557a20744da223e39d1c2  ../runs/p18blind/extras.json
+7fe6282b0127782c21f25adf46b0988c9e3e149a4e761bdb12118cac70c58c06  ../runs/p18blind/manifest.json
+44b3cf6148bb5aaf3da59361dd4cd7a7ea8a6b346c5bd6a9d2b06add84d02478  ../runs/p18blind/prior.json
+cc245abff2a04d84ce320258adbaad6a89f2b30e7e1056330de93f0ea46bb88a  ../runs/p18blind/provenance.jsonl
+a94781e00194feaeeae36023a42237c1b2c977fe803a8ba059fff5b57a716dc4  ../runs/p18blind/questions.csv
+ecaebd29ea0ec35a6d7bd0fe66da365a148ea01f91eac58b13bbdb25a75ef3fc  ../runs/p18blind/strata.json
+ec3cd82dc7b55c41343fed716cb155e6c44adf2fe385298e1a8929d8737a17d8  ../runs/p18rewrite/answers.csv
+805fd67709f8f0d78573c75a596e82291c957325c17557a20744da223e39d1c2  ../runs/p18rewrite/extras.json
+2e33b4d3282f73d36683e76ca059c5ee0fcc4db5d193491d0988e1501861ce6d  ../runs/p18rewrite/manifest.json
+44b3cf6148bb5aaf3da59361dd4cd7a7ea8a6b346c5bd6a9d2b06add84d02478  ../runs/p18rewrite/prior.json
+ed31210f453058024ae803a69dc28e719be5f32c67d194623d01e724cf3ea003  ../runs/p18rewrite/provenance.jsonl
+af4e1a6de07d347ca76e4b6ac09dcfa18e0e7488648a7be81e22001e519d6449  ../runs/p18rewrite/questions.csv
+ecaebd29ea0ec35a6d7bd0fe66da365a148ea01f91eac58b13bbdb25a75ef3fc  ../runs/p18rewrite/strata.json
+31b9c3fdac771521c81a2cbefd4433fd1fdb921421d968261783eb9c2d1c35ad  ../runs/p18quality.json
+5f21327dc54440b658c2097ad2fc025a8a15edae6e79f15903cb1aeb5fc2cf84  ../data/Test.csv

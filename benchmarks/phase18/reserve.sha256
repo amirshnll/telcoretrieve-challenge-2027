@@ -1,0 +1,16 @@
+3609d81bd73df0d02e0696b42e71abb055bd8096378b21b22eecc3b048ef2790  telco/confirm18.py
+113d466ede8ab78953efabd84412077b615e26850a33a34b7b59e7481aa928fa  ../runs/p18confirm/policy.json
+d01730913f9769a728a0faf7d86ccaed3d8ed2b042680aecd5d91468db26c9d5  ../runs/p18confirm/p18blind/answers.csv
+e3022f9ad8d925fc62904bda38fe15eac4a095660829f18049129c691151e9c6  ../runs/p18confirm/p18blind/extras.json
+bae8ae6963dfda35b625f0a5cd438b644054a4ec64a65607f65856b021f8ea50  ../runs/p18confirm/p18blind/manifest.json
+0887b371ff28cc52bb771f9beed05256ec148fc3ba0c1b6e1234353afdb9d96a  ../runs/p18confirm/p18blind/prior.json
+9091acc111ee4f7456cbcf8b0ca23d34f1fc31b8621c031b20ab5eb7aebd0e5c  ../runs/p18confirm/p18blind/provenance.jsonl
+433f86be3133506a8f7fd5674d65d0ef880bc2e79b20998e64820cf5aa2687e8  ../runs/p18confirm/p18blind/questions.csv
+75ee03eecf109d4a1517b1f2e03a062bb7d08c5dc90418212cfd6cef488433ae  ../runs/p18confirm/p18blind/strata.json
+5b0acd19e65a724469249677ecffe5d652288fe7e426455bfb506f8b3ccd089f  ../runs/p18confirm/p18rewrite/answers.csv
+e3022f9ad8d925fc62904bda38fe15eac4a095660829f18049129c691151e9c6  ../runs/p18confirm/p18rewrite/extras.json
+2f2591d18039638c671b9080635806d134e45eb06f0277aece0b93589801c966  ../runs/p18confirm/p18rewrite/manifest.json
+0887b371ff28cc52bb771f9beed05256ec148fc3ba0c1b6e1234353afdb9d96a  ../runs/p18confirm/p18rewrite/prior.json
+e1237d8d32a7fdefb11041f8d9020c52d31524599305f747ddafe0d8e9b31a4b  ../runs/p18confirm/p18rewrite/provenance.jsonl
+2a568790c7d92d3486153d82c2c66143100618455538c459ddd10c223bbee6f5  ../runs/p18confirm/p18rewrite/questions.csv
+75ee03eecf109d4a1517b1f2e03a062bb7d08c5dc90418212cfd6cef488433ae  ../runs/p18confirm/p18rewrite/strata.json

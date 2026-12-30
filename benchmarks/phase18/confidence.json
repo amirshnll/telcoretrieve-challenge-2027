@@ -1,0 +1,35 @@
+{
+  "official": {
+    "n": 100,
+    "narrow": 2,
+    "median_margin": 0.9992388290411327
+  },
+  "1main": {
+    "n": 200,
+    "narrow": 0,
+    "median_margin": 0.9998373526686919,
+    "wrong": 14,
+    "narrow_wrong": 0
+  },
+  "1alt": {
+    "n": 200,
+    "narrow": 0,
+    "median_margin": 0.9996946051614941,
+    "wrong": 23,
+    "narrow_wrong": 0
+  },
+  "2main": {
+    "n": 200,
+    "narrow": 3,
+    "median_margin": 0.9998540844426316,
+    "wrong": 11,
+    "narrow_wrong": 2
+  },
+  "2alt": {
+    "n": 200,
+    "narrow": 1,
+    "median_margin": 0.9998148419654171,
+    "wrong": 19,
+    "narrow_wrong": 0
+  }
+}
