@@ -1,0 +1,16 @@
+{
+  "costs": {
+    "14": 9727,
+    "16": 9767,
+    "18": 9806,
+    "20": 9848,
+    "22": 9887,
+    "24": 9933,
+    "26": 9976,
+    "28": 10003,
+    "30": 10043
+  },
+  "mode": "26",
+  "tokens": 9976,
+  "criterion": "Maximize clipped span under budget. Keep the 20b truth policy."
+}

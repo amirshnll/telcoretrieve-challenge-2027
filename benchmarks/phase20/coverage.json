@@ -1,0 +1,35 @@
+{
+  "official": {
+    "tf": 50,
+    "outer_negation": 0,
+    "other_negative_marker": 3,
+    "changed_answers_vs_18a": 5,
+    "route_keep": 31,
+    "route_clip": 19
+  },
+  "primary": {
+    "tf": 100,
+    "outer_negation": 0,
+    "other_negative_marker": 6,
+    "changed_answers_vs_18a": 7,
+    "route_value_quantity": 15,
+    "route_value_term": 18,
+    "route_value_citation": 19,
+    "route_value_column": 20,
+    "route_keep": 9,
+    "route_value_actor": 18,
+    "route_clip": 1
+  },
+  "stress": {
+    "tf": 100,
+    "outer_negation": 100,
+    "other_negative_marker": 6,
+    "changed_answers_vs_18a": 47,
+    "route_value_quantity": 15,
+    "route_value_term": 18,
+    "route_value_citation": 19,
+    "route_value_column": 20,
+    "route_invert": 11,
+    "route_value_actor": 17
+  }
+}

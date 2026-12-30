@@ -1,0 +1,223 @@
+{
+  "selected": {
+    "mode": "scope-alpha",
+    "tf": 166,
+    "minority": 73,
+    "mc": 174,
+    "rotated": 174,
+    "stable": 177,
+    "tokens": 9657
+  },
+  "costs": {
+    "contrast": 4337,
+    "scope": 4427,
+    "compact": 3753,
+    "front": 5230,
+    "last": 5230,
+    "post": 5201,
+    "alpha": 5230
+  },
+  "panels": [
+    {
+      "tfcontrast": {
+        "correct": 83,
+        "TRUE": 47,
+        "FALSE": 36
+      },
+      "tfscope": {
+        "correct": 83,
+        "TRUE": 46,
+        "FALSE": 37
+      },
+      "tfcompact": {
+        "correct": 82,
+        "TRUE": 47,
+        "FALSE": 35
+      },
+      "mcfront": {
+        "correct": 83
+      },
+      "mclast": {
+        "correct": 85
+      },
+      "mcpost": {
+        "correct": 53
+      },
+      "mcalpha": {
+        "correct": 85
+      },
+      "rotatefront": {
+        "correct": 82,
+        "same": 82
+      },
+      "rotatelast": {
+        "correct": 87,
+        "same": 85
+      },
+      "rotatepost": {
+        "correct": 53,
+        "same": 51
+      },
+      "rotatealpha": {
+        "correct": 87,
+        "same": 86
+      }
+    },
+    {
+      "tfcontrast": {
+        "correct": 81,
+        "TRUE": 47,
+        "FALSE": 34
+      },
+      "tfscope": {
+        "correct": 83,
+        "TRUE": 47,
+        "FALSE": 36
+      },
+      "tfcompact": {
+        "correct": 81,
+        "TRUE": 47,
+        "FALSE": 34
+      },
+      "mcfront": {
+        "correct": 86
+      },
+      "mclast": {
+        "correct": 87
+      },
+      "mcpost": {
+        "correct": 64
+      },
+      "mcalpha": {
+        "correct": 89
+      },
+      "rotatefront": {
+        "correct": 86,
+        "same": 88
+      },
+      "rotatelast": {
+        "correct": 85,
+        "same": 91
+      },
+      "rotatepost": {
+        "correct": 63,
+        "same": 60
+      },
+      "rotatealpha": {
+        "correct": 87,
+        "same": 91
+      }
+    }
+  ],
+  "options": [
+    {
+      "mode": "contrast-front",
+      "tf": 164,
+      "minority": 70,
+      "mc": 169,
+      "rotated": 168,
+      "stable": 170,
+      "tokens": 9567
+    },
+    {
+      "mode": "contrast-last",
+      "tf": 164,
+      "minority": 70,
+      "mc": 172,
+      "rotated": 172,
+      "stable": 176,
+      "tokens": 9567
+    },
+    {
+      "mode": "contrast-post",
+      "tf": 164,
+      "minority": 70,
+      "mc": 117,
+      "rotated": 116,
+      "stable": 111,
+      "tokens": 9538
+    },
+    {
+      "mode": "contrast-alpha",
+      "tf": 164,
+      "minority": 70,
+      "mc": 174,
+      "rotated": 174,
+      "stable": 177,
+      "tokens": 9567
+    },
+    {
+      "mode": "scope-front",
+      "tf": 166,
+      "minority": 73,
+      "mc": 169,
+      "rotated": 168,
+      "stable": 170,
+      "tokens": 9657
+    },
+    {
+      "mode": "scope-last",
+      "tf": 166,
+      "minority": 73,
+      "mc": 172,
+      "rotated": 172,
+      "stable": 176,
+      "tokens": 9657
+    },
+    {
+      "mode": "scope-post",
+      "tf": 166,
+      "minority": 73,
+      "mc": 117,
+      "rotated": 116,
+      "stable": 111,
+      "tokens": 9628
+    },
+    {
+      "mode": "scope-alpha",
+      "tf": 166,
+      "minority": 73,
+      "mc": 174,
+      "rotated": 174,
+      "stable": 177,
+      "tokens": 9657
+    },
+    {
+      "mode": "compact-front",
+      "tf": 163,
+      "minority": 69,
+      "mc": 169,
+      "rotated": 168,
+      "stable": 170,
+      "tokens": 8983
+    },
+    {
+      "mode": "compact-last",
+      "tf": 163,
+      "minority": 69,
+      "mc": 172,
+      "rotated": 172,
+      "stable": 176,
+      "tokens": 8983
+    },
+    {
+      "mode": "compact-post",
+      "tf": 163,
+      "minority": 69,
+      "mc": 117,
+      "rotated": 116,
+      "stable": 111,
+      "tokens": 8954
+    },
+    {
+      "mode": "compact-alpha",
+      "tf": 163,
+      "minority": 69,
+      "mc": 174,
+      "rotated": 174,
+      "stable": 177,
+      "tokens": 8983
+    }
+  ],
+  "criteria": "Strict gains on primary TF and official rotation versus every control, no primary or stress loss, under 100 mean official tokens and repeat parity."
+}

@@ -1302,3 +1302,124 @@ The p19, b19 and c19 prefixes denote 19a, 19b and 19c respectively. In study.jso
 Check the recorded modes, prompt hashes through the per-run audits, answer counts, submission hashes, token counts and gate decisions. The selection lock files describe the original run. Elapsed times and hardware readings can vary. The order above fixes all choices before generating the evaluation outputs. The historical evaluation includes development overlap, with a second view excluding phase sixteen. Rotation is a separate sensitivity experiment with a single generator call on each reordered item. Each official run is audited independently. Never combine predictions across runs.
 
 For a standalone 19c evaluation, activate the environment above, copy benchmarks/phase19/c19choice.json to ../runs/c19choice.json in a fresh namespace and run CUDA_VISIBLE_DEVICES=0 python -m telco.precision19 official. This uses fresh retrieval and writes only to ../runs/c19official. Keep 18a available using the preceding standalone command. No automatic upload is performed.
+
+Phase twenty
+
+Start from the completed phase nineteen workspace with its private data, model revisions, original retrieval database, earlier banks, development decisions, traces and confidence journals. Use an isolated copy without any phase twenty run directories. Run the entire block as a background job on OVH with two visible GPUs. These barriers avoid competing with an integration test. The original jobs overlapped independent tasks so timing and hardware peaks will vary. Validation decisions use only the two phase nineteen development panels and aggregate token costs on the official file. The primary and stress controls were produced independently of the prompt choices. The wider window uses the already selected 20b truth policy and the largest feasible tested excerpt. All choices were fixed before scoring the primary panel. No model is trained.
+
+set -eo pipefail
+source ../.venv/bin/activate
+export HF_HUB_OFFLINE=1 ANONYMIZED_TELEMETRY=False TOKENIZERS_PARALLELISM=false MPLBACKEND=Agg TRANSFORMERS_VERBOSITY=error PYTHONHASHSEED=1234 PYTHONPATH=.
+sha256sum --quiet -c benchmarks/phase19/release.sha256
+sha256sum --quiet -c benchmarks/phase20/release.sha256
+python -m flake8 tests telco
+ruff check tests telco
+mypy tests telco
+python -m pytest -q
+python -m telco.bank20
+sha256sum --quiet -c benchmarks/phase20/bank.sha256
+cat > ../runs/control20.py <<'PY'
+from pathlib import Path
+import sys
+from open_telco_rag.challenge.seed import set_all_seeds
+from telco.runner18 import evaluate
+from telco.runner15 import Run
+from telco.reliability import Meter
+from telco.runner import DATA
+from telco.candidate19 import Candidate
+from telco.confirm19 import archive
+from telco.audit import audit
+root=Path("../runs")
+key=sys.argv[1]
+bank="p20bank/"+key
+ref="p20"+key+"18a"
+set_all_seeds(1234)
+model=Meter.load(DATA/"gemma","cuda:0")
+evaluate(root,Run(bank,"",ref,"align"),model)
+audit(root/bank/"questions.csv",root/ref)
+for ver,label in (("b19","19b"),("c19","19c")):
+    strategy=archive(root,ver).strategy
+    Candidate(root,strategy).evaluate(Run(bank,ref,"p20"+key+label,strategy.mode),model)
+PY
+CUDA_VISIBLE_DEVICES=0 python ../runs/control20.py primary &
+first=$!
+CUDA_VISIBLE_DEVICES=1 python ../runs/control20.py stress
+wait "$first"
+CUDA_VISIBLE_DEVICES=0 python -m telco.trial20 first &
+first=$!
+CUDA_VISIBLE_DEVICES=1 python -m telco.trial20 second
+wait "$first"
+python -m telco.run20 decide
+CUDA_VISIBLE_DEVICES=0 python -m telco.challenger20 first &
+first=$!
+CUDA_VISIBLE_DEVICES=1 python -m telco.challenger20 second
+wait "$first"
+python -m telco.challenger20 decide
+python -m telco.support20 decide
+for file in p20lock b20lock c20lock; do sha256sum --quiet -c benchmarks/phase20/$file.sha256; done
+for engine in telco.run20 telco.challenger20 telco.support20; do
+    CUDA_VISIBLE_DEVICES=0 python -m "$engine" official repeat fresh &
+    first=$!
+    CUDA_VISIBLE_DEVICES=1 python -m "$engine" primary stress history main alt transfer legacy
+    wait "$first"
+done
+for prefix in p20 b20 c20; do
+    python -m telco.audit20 "$prefix" primary stress history main alt transfer legacy official fresh
+done
+CUDA_VISIBLE_DEVICES=0 python -m telco.order20 18a 19b 19c 20a 20b 20c &
+first=$!
+CUDA_VISIBLE_DEVICES=1 python -m telco.cycle20 18a 19b 19c 20a 20b 20c
+wait "$first"
+python -m telco.confirm20
+sha256sum --quiet -c benchmarks/phase20/reserve.sha256
+CUDA_VISIBLE_DEVICES=0 python -m telco.verify20 18a
+CUDA_VISIBLE_DEVICES=0 python -m telco.verify20 19b 19c 20a &
+first=$!
+CUDA_VISIBLE_DEVICES=1 python -m telco.verify20 20b 20c
+wait "$first"
+python -m telco.verify20 verify
+python -m telco.study20
+python -m telco.report20
+
+The p20, b20 and c20 prefixes correspond to 20a, 20b and 20c. Primary uses 200 new facts. Stress reuses them, rotating answer positions or negating the whole statement. These pairs must not be counted as independent facts. The confirmation set uses 200 separate facts with 50 positive-form statements, 50 statements with an added outer negation and 100 multiple choice items. Each form contains 25 true and 25 false targets. The original conversion-only plan lacked 18 fresh numeric examples. Native units alone also left 18 missing. To avoid reused passages, the confirmation sample uses 20 native-unit numeric MC items and 60 citation items. The other three topics have 40 items each. The two panels differ in topic mix and wording. Template-based labels are not expert annotations.
+
+The primary release test requires an improvement over the best control on primary TF and on the first official rotation, no drop in primary or stress accuracy, mean official tokens below 100 and exact repetition. Additional safeguards compare all cyclic shifts, complete invariance and confirmation accuracy. History contains older development data. The main and transfer entries in study.json refer to phase nineteen development inputs. Do not rank candidates by those as if unseen. Resampling clusters questions by standard family. The 155 official and 310 labeled alternate placements reuse the same 50 and 100 stems respectively. Stability denotes matching answer text and is not accuracy. Each independent experiment has one call per item. Answers are never combined. All actual prompts and model outputs stay on OVH.
+
+To reproduce only one phase twenty candidate on the official file, activate the environment and use an empty output namespace. Copy the corresponding choice JSON from benchmarks/phase20 into ../runs with the same name, then run one matching command. No synthetic labels or replay trace are used for that execution.
+
+CUDA_VISIBLE_DEVICES=0 python -m telco.run20 official
+CUDA_VISIBLE_DEVICES=0 python -m telco.challenger20 official
+CUDA_VISIBLE_DEVICES=0 python -m telco.support20 official
+
+These commands create p20official, b20official and c20official respectively. The earlier reference remains unchanged. No uploads are performed.
+
+Coverage check
+
+After the above evaluations, run the following in the same environment. Only aggregate counts are released. The additional outer-negation patterns did not match any of the 50 official TF inputs. The comparison routes fired for 90 of 100 original synthetic TF items and none of the official TF items. The stress result does not estimate an official accuracy gain.
+
+python - <<'PY' > ../runs/p20coverage.json
+from collections import Counter
+import json
+from pathlib import Path
+from telco.claim20 import split_claim
+from telco.diagnose import Dataset
+from telco.reconcile import Snapshot
+from telco.relations import NEG
+r=Path("../runs")
+table={}
+for bank,name,ref in (("../data/Test.csv","official","a18public"),("p20bank/primary","primary","p20primary18a"),("p20bank/stress","stress","p20stress18a")):
+    questions=Dataset.load(r/bank).questions
+    routes=[json.loads(line) for line in (r/("c20"+name)/"routes.jsonl").read_text().splitlines()]
+    stats=Counter()
+    for q,t,x,y in zip(questions,routes,Snapshot.load(r/ref),Snapshot.load(r/("c20"+name)),strict=True):
+        assert q.id==t["id"]==x.key==y.key
+        if q.options:continue
+        stem,inverted=split_claim(q.question)
+        stats["tf"]+=1
+        stats["outer_negation"]+=int(inverted)
+        stats["other_negative_marker"]+=int(bool(NEG.search(stem)))
+        stats["changed_answers_vs_18a"]+=int(x.answer!=y.answer)
+        stats["route_"+t["route"]]+=1
+    table[name]=dict(stats)
+print(json.dumps(table,indent=2))
+PY

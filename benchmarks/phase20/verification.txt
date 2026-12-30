@@ -1,0 +1,66 @@
+All checks passed!
+Success: no issues found in 391 source files
+521 passed in 35.92s
+391 files scanned for Python comments, Any names and em dashes
+Official file has 100 unlabeled items. Costs cover full recorded prompts.
+18a public {'mean': 122.71, 'mc': 139.2, 'tf': 106.22, 'max': 229, 'body': 49.15, 'over100': 66} answer changes 0 vs 18a
+Cyclic shifts {'first': 31, 'same': 103, 'pairs': 155, 'all': 28, 'letter': 26, 'n': 50} always correct on labeled MC 93
+Paired {'mc_same': 95, 'mc_both': 93, 'tf_flip': 41, 'tf_both': 38, 'mc': 100, 'tf': 100}
+primary correct 185 of 200 TF 92 MC 93 mean 102.925 score 91.5097
+stress correct 140 of 200 TF 43 MC 97 mean 106.255 score 75.6665
+confirmation correct 167 of 200 TF 70 MC 97 mean 102.615 score 85.2184
+history correct 1635 of 1820 TF 872 MC 763 mean 104.3489 score 89.6044
+Confirmation by form {'mc': 97, 'negated': 20, 'positive_form': 50}
+19b public {'mean': 96.85, 'mc': 110.22, 'tf': 83.48, 'max': 174, 'body': 22.96, 'over100': 41} answer changes 16 vs 18a
+Cyclic shifts {'first': 26, 'same': 92, 'pairs': 155, 'all': 24, 'letter': 31, 'n': 50} always correct on labeled MC 91
+Paired {'mc_same': 95, 'mc_both': 92, 'tf_flip': 44, 'tf_both': 40, 'mc': 100, 'tf': 100}
+primary correct 183 of 200 TF 91 MC 92 mean 101.865 score 90.8395
+stress correct 141 of 200 TF 45 MC 96 mean 100.445 score 76.1795
+confirmation correct 167 of 200 TF 70 MC 97 mean 99.79 score 85.298
+history correct 1629 of 1820 TF 870 MC 759 mean 101.4368 score 89.4554
+Confirmation by form {'mc': 97, 'negated': 20, 'positive_form': 50}
+19c public {'mean': 99.45, 'mc': 112.16, 'tf': 86.74, 'max': 174, 'body': 25.62, 'over100': 47} answer changes 13 vs 18a
+Cyclic shifts {'first': 30, 'same': 95, 'pairs': 155, 'all': 25, 'letter': 30, 'n': 50} always correct on labeled MC 92
+Paired {'mc_same': 94, 'mc_both': 92, 'tf_flip': 43, 'tf_both': 40, 'mc': 100, 'tf': 100}
+primary correct 183 of 200 TF 91 MC 92 mean 102.11 score 90.8326
+stress correct 143 of 200 TF 46 MC 97 mean 102.015 score 76.8353
+confirmation correct 167 of 200 TF 70 MC 97 mean 100.26 score 85.2848
+history correct 1633 of 1820 TF 872 MC 761 mean 102.9538 score 89.5666
+Confirmation by form {'mc': 97, 'negated': 20, 'positive_form': 50}
+20a public {'mean': 96.57, 'mc': 104.6, 'tf': 88.54, 'max': 169, 'body': 24.61, 'over100': 36} answer changes 36 vs 18a
+Cyclic shifts {'first': 32, 'same': 105, 'pairs': 155, 'all': 24, 'letter': 24, 'n': 50} always correct on labeled MC 78
+Paired {'mc_same': 83, 'mc_both': 81, 'tf_flip': 67, 'tf_both': 55, 'mc': 100, 'tf': 100}
+primary correct 166 of 200 TF 77 MC 89 mean 96.79 score 85.0331
+TF vs 18a 2 gained 17 lost 95 percent interval [-23.0, -7.070707070707071]
+stress correct 154 of 200 TF 66 MC 88 mean 99.56 score 80.7545
+TF vs 18a 34 gained 11 lost 95 percent interval [11.0, 35.0]
+confirmation correct 160 of 200 TF 68 MC 92 mean 97.92 score 82.901
+TF vs 18a 17 gained 19 lost 95 percent interval [-14.0, 10.0]
+history correct 1433 of 1820 TF 726 MC 707 mean 93.8577 score 82.1322
+Confirmation by form {'mc': 92, 'negated': 30, 'positive_form': 38}
+Release {'passed': False, 'tf_delta': -15, 'first_delta': 1, 'primary_delta': -19, 'stress_delta': 11, 'cyclic_delta': 2, 'invariant_delta': -4, 'confirmation_delta': -7, 'confirmed': False}
+20b public {'mean': 98.48, 'mc': 110.22, 'tf': 86.74, 'max': 174, 'body': 24.61, 'over100': 44} answer changes 13 vs 18a
+Cyclic shifts {'first': 26, 'same': 92, 'pairs': 155, 'all': 24, 'letter': 31, 'n': 50} always correct on labeled MC 91
+Paired {'mc_same': 95, 'mc_both': 92, 'tf_flip': 79, 'tf_both': 76, 'mc': 100, 'tf': 100}
+primary correct 181 of 200 TF 89 MC 92 mean 102.135 score 90.1319
+TF vs 18a 2 gained 5 lost 95 percent interval [-8.080808080808081, 2.0202020202020203]
+stress correct 180 of 200 TF 84 MC 96 mean 105.455 score 89.6889
+TF vs 18a 44 gained 3 lost 95 percent interval [30.097087378640776, 51.515151515151516]
+confirmation correct 182 of 200 TF 85 MC 97 mean 104.635 score 90.4118
+TF vs 18a 17 gained 2 lost 95 percent interval [7.0, 23.0]
+history correct 1627 of 1820 TF 868 MC 759 mean 101.6956 score 89.3712
+Confirmation by form {'mc': 97, 'negated': 36, 'positive_form': 49}
+Release {'passed': False, 'tf_delta': -3, 'first_delta': -5, 'primary_delta': -4, 'stress_delta': 37, 'cyclic_delta': -11, 'invariant_delta': -4, 'confirmation_delta': 15, 'confirmed': False}
+20c public {'mean': 99.76, 'mc': 112.78, 'tf': 86.74, 'max': 174, 'body': 27.35, 'over100': 47} answer changes 11 vs 18a
+Cyclic shifts {'first': 27, 'same': 97, 'pairs': 155, 'all': 24, 'letter': 26, 'n': 50} always correct on labeled MC 92
+Paired {'mc_same': 94, 'mc_both': 92, 'tf_flip': 79, 'tf_both': 76, 'mc': 100, 'tf': 100}
+primary correct 181 of 200 TF 89 MC 92 mean 102.435 score 90.1235
+TF vs 18a 2 gained 5 lost 95 percent interval [-8.080808080808081, 2.0202020202020203]
+stress correct 181 of 200 TF 84 MC 97 mean 105.755 score 90.0305
+TF vs 18a 44 gained 3 lost 95 percent interval [30.097087378640776, 51.515151515151516]
+confirmation correct 182 of 200 TF 85 MC 97 mean 104.655 score 90.4112
+TF vs 18a 17 gained 2 lost 95 percent interval [7.0, 23.0]
+history correct 1630 of 1820 TF 868 MC 762 mean 102.3286 score 89.4688
+Confirmation by form {'mc': 97, 'negated': 36, 'positive_form': 49}
+Release {'passed': False, 'tf_delta': -3, 'first_delta': -4, 'primary_delta': -4, 'stress_delta': 38, 'cyclic_delta': -6, 'invariant_delta': -4, 'confirmation_delta': 15, 'confirmed': False}
+Hardware measurements include concurrent background experiments.

@@ -1,0 +1,9 @@
+85a0a80d1af960ec04e3c6c1badef4aad5ea9908012c839a9386c5f3d40b4d14  telco/bank20.py
+cf60d65667b777ec0c1b256e4c516295a53de230409304d4fc8dc7215b9e3ea6  ../runs/p20bank/primary/answers.csv
+98a5ad855bbca165c9e116eca95a89fce4515f44c8c159060abd10debe9848b5  ../runs/p20bank/primary/manifest.json
+9268a0e7f7115af861dbb05ce1c76704ae614315d4c6c26e310ab3fa4e574c05  ../runs/p20bank/primary/provenance.jsonl
+5a8df37dc41843f8d49d49dd06607d863da6c2e766a039d3de5a0b341877598a  ../runs/p20bank/primary/questions.csv
+c058d55145bf51e1e0ee6f8a014276f8e5c30bc2e0d5e1a128bd4cb344d561d3  ../runs/p20bank/stress/answers.csv
+06d101023d85b4fac21129857b42a5836dc99c4a9698ad03eb9750c9a5243256  ../runs/p20bank/stress/manifest.json
+5d6490502c8a5139b0665002b5898d3e19644d34c9da5e8082e61b961249eaa1  ../runs/p20bank/stress/provenance.jsonl
+544fe1b2acbe85ffdbf0decd2094d6a7a4b42e460f1635c443882283038eae18  ../runs/p20bank/stress/questions.csv

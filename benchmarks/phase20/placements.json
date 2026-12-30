@@ -1,0 +1,200 @@
+{
+  "18a": {
+    "first": 95,
+    "same": 295,
+    "pairs": 310,
+    "all": 94,
+    "letter": 7,
+    "n": 100,
+    "correct": 397,
+    "attempts": 410,
+    "always": 93,
+    "by_letter": {
+      "C": {
+        "correct": 97,
+        "n": 100
+      },
+      "A": {
+        "correct": 96,
+        "n": 100
+      },
+      "D": {
+        "correct": 76,
+        "n": 80
+      },
+      "B": {
+        "correct": 98,
+        "n": 100
+      },
+      "E": {
+        "correct": 30,
+        "n": 30
+      }
+    }
+  },
+  "19b": {
+    "first": 95,
+    "same": 293,
+    "pairs": 310,
+    "all": 93,
+    "letter": 8,
+    "n": 100,
+    "correct": 391,
+    "attempts": 410,
+    "always": 91,
+    "by_letter": {
+      "C": {
+        "correct": 96,
+        "n": 100
+      },
+      "A": {
+        "correct": 94,
+        "n": 100
+      },
+      "D": {
+        "correct": 75,
+        "n": 80
+      },
+      "B": {
+        "correct": 97,
+        "n": 100
+      },
+      "E": {
+        "correct": 29,
+        "n": 30
+      }
+    }
+  },
+  "19c": {
+    "first": 94,
+    "same": 293,
+    "pairs": 310,
+    "all": 93,
+    "letter": 7,
+    "n": 100,
+    "correct": 394,
+    "attempts": 410,
+    "always": 92,
+    "by_letter": {
+      "C": {
+        "correct": 97,
+        "n": 100
+      },
+      "A": {
+        "correct": 95,
+        "n": 100
+      },
+      "D": {
+        "correct": 75,
+        "n": 80
+      },
+      "B": {
+        "correct": 97,
+        "n": 100
+      },
+      "E": {
+        "correct": 30,
+        "n": 30
+      }
+    }
+  },
+  "20a": {
+    "first": 83,
+    "same": 272,
+    "pairs": 310,
+    "all": 80,
+    "letter": 14,
+    "n": 100,
+    "correct": 361,
+    "attempts": 410,
+    "always": 78,
+    "by_letter": {
+      "C": {
+        "correct": 91,
+        "n": 100
+      },
+      "A": {
+        "correct": 92,
+        "n": 100
+      },
+      "D": {
+        "correct": 67,
+        "n": 80
+      },
+      "B": {
+        "correct": 85,
+        "n": 100
+      },
+      "E": {
+        "correct": 26,
+        "n": 30
+      }
+    }
+  },
+  "20b": {
+    "first": 95,
+    "same": 293,
+    "pairs": 310,
+    "all": 93,
+    "letter": 8,
+    "n": 100,
+    "correct": 391,
+    "attempts": 410,
+    "always": 91,
+    "by_letter": {
+      "C": {
+        "correct": 96,
+        "n": 100
+      },
+      "A": {
+        "correct": 94,
+        "n": 100
+      },
+      "D": {
+        "correct": 75,
+        "n": 80
+      },
+      "B": {
+        "correct": 97,
+        "n": 100
+      },
+      "E": {
+        "correct": 29,
+        "n": 30
+      }
+    }
+  },
+  "20c": {
+    "first": 94,
+    "same": 292,
+    "pairs": 310,
+    "all": 93,
+    "letter": 10,
+    "n": 100,
+    "correct": 394,
+    "attempts": 410,
+    "always": 92,
+    "by_letter": {
+      "C": {
+        "correct": 97,
+        "n": 100
+      },
+      "A": {
+        "correct": 95,
+        "n": 100
+      },
+      "D": {
+        "correct": 75,
+        "n": 80
+      },
+      "B": {
+        "correct": 97,
+        "n": 100
+      },
+      "E": {
+        "correct": 30,
+        "n": 30
+      }
+    }
+  }
+}

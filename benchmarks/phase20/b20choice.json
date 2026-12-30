@@ -1,0 +1,181 @@
+{
+  "selected": {
+    "mode": "exact-plain",
+    "tf": 177,
+    "minority": 88,
+    "mc": 191,
+    "rotated": 189,
+    "stable": 190,
+    "tokens": 9848
+  },
+  "options": [
+    {
+      "mode": "safe-plain",
+      "tf": 174,
+      "minority": 85,
+      "mc": 191,
+      "rotated": 189,
+      "stable": 190,
+      "tokens": 9848
+    },
+    {
+      "mode": "safe-cue",
+      "tf": 174,
+      "minority": 85,
+      "mc": 188,
+      "rotated": 187,
+      "stable": 188,
+      "tokens": 9917
+    },
+    {
+      "mode": "safe-verify",
+      "tf": 174,
+      "minority": 85,
+      "mc": 175,
+      "rotated": 173,
+      "stable": 171,
+      "tokens": 9921
+    },
+    {
+      "mode": "fields-plain",
+      "tf": 175,
+      "minority": 85,
+      "mc": 191,
+      "rotated": 189,
+      "stable": 190,
+      "tokens": 9848
+    },
+    {
+      "mode": "fields-cue",
+      "tf": 175,
+      "minority": 85,
+      "mc": 188,
+      "rotated": 187,
+      "stable": 188,
+      "tokens": 9917
+    },
+    {
+      "mode": "fields-verify",
+      "tf": 175,
+      "minority": 85,
+      "mc": 175,
+      "rotated": 173,
+      "stable": 171,
+      "tokens": 9921
+    },
+    {
+      "mode": "exact-plain",
+      "tf": 177,
+      "minority": 88,
+      "mc": 191,
+      "rotated": 189,
+      "stable": 190,
+      "tokens": 9848
+    },
+    {
+      "mode": "exact-cue",
+      "tf": 177,
+      "minority": 88,
+      "mc": 188,
+      "rotated": 187,
+      "stable": 188,
+      "tokens": 9917
+    },
+    {
+      "mode": "exact-verify",
+      "tf": 177,
+      "minority": 88,
+      "mc": 175,
+      "rotated": 173,
+      "stable": 171,
+      "tokens": 9921
+    }
+  ],
+  "costs": {
+    "safe": 4337,
+    "fields": 4337,
+    "exact": 4337,
+    "plain": 5511,
+    "cue": 5580,
+    "verify": 5584
+  },
+  "panels": [
+    {
+      "tfsafe": {
+        "correct": 87,
+        "TRUE": 44,
+        "FALSE": 43
+      },
+      "tffields": {
+        "correct": 88,
+        "TRUE": 45,
+        "FALSE": 43
+      },
+      "tfexact": {
+        "correct": 92,
+        "TRUE": 45,
+        "FALSE": 47
+      },
+      "mcplain": {
+        "correct": 93
+      },
+      "mccue": {
+        "correct": 91
+      },
+      "mcverify": {
+        "correct": 85
+      },
+      "rotateplain": {
+        "correct": 91,
+        "same": 92
+      },
+      "rotatecue": {
+        "correct": 90,
+        "same": 90
+      },
+      "rotateverify": {
+        "correct": 85,
+        "same": 83
+      }
+    },
+    {
+      "tfsafe": {
+        "correct": 87,
+        "TRUE": 45,
+        "FALSE": 42
+      },
+      "tffields": {
+        "correct": 87,
+        "TRUE": 45,
+        "FALSE": 42
+      },
+      "tfexact": {
+        "correct": 85,
+        "TRUE": 44,
+        "FALSE": 41
+      },
+      "mcplain": {
+        "correct": 98
+      },
+      "mccue": {
+        "correct": 97
+      },
+      "mcverify": {
+        "correct": 90
+      },
+      "rotateplain": {
+        "correct": 98,
+        "same": 98
+      },
+      "rotatecue": {
+        "correct": 97,
+        "same": 98
+      },
+      "rotateverify": {
+        "correct": 88,
+        "same": 88
+      }
+    }
+  ],
+  "criteria": "Same strict gate as 20a"
+}
