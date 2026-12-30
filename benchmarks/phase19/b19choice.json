@@ -1,0 +1,45 @@
+{
+  "mode": "careful",
+  "screen": {
+    "span": {
+      "dev_keep": 373,
+      "dev_tokens": 41388,
+      "dev_clip": 27,
+      "public_clip": 56,
+      "public_tokens": 9739,
+      "public_keep": 44
+    },
+    "localized": {
+      "dev_keep": 376,
+      "dev_tokens": 41387,
+      "dev_clip": 24,
+      "public_clip": 51,
+      "public_tokens": 9719,
+      "public_keep": 49
+    },
+    "careful": {
+      "dev_keep": 379,
+      "dev_tokens": 41497,
+      "dev_clip": 21,
+      "public_clip": 51,
+      "public_tokens": 9685,
+      "public_keep": 49
+    },
+    "short": {
+      "dev_keep": 370,
+      "dev_tokens": 41257,
+      "dev_clip": 30,
+      "public_clip": 60,
+      "public_tokens": 9485,
+      "public_keep": 40
+    }
+  },
+  "method": "Minimize dev prompt changes under budget, then retain context",
+  "criteria": [
+    "mean public tokens strictly below 100",
+    "no accuracy drop against either control in both wordings",
+    "no paired robustness loss against 18a",
+    "no aggregate historical loss against 18a",
+    "identical fresh and replay output hashes"
+  ]
+}

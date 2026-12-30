@@ -1,0 +1,31 @@
+{
+  "mode": "medium",
+  "screen": {
+    "wide": {
+      "clip": 42,
+      "tokens": 10095,
+      "context": 2712,
+      "keep": 58
+    },
+    "medium": {
+      "clip": 42,
+      "tokens": 9945,
+      "context": 2562,
+      "keep": 58
+    },
+    "narrow": {
+      "clip": 42,
+      "tokens": 9874,
+      "context": 2488,
+      "keep": 58
+    },
+    "minimum": {
+      "clip": 42,
+      "tokens": 9798,
+      "context": 2413,
+      "keep": 58
+    }
+  },
+  "selection": "Largest feasible span",
+  "criteria": "No accuracy loss, identical repeats."
+}

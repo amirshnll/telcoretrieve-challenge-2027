@@ -1,0 +1,5 @@
+2f0da8e66acbfc20ef20aa9b0a811b4d6cffd8966e483ad795f536f8a2a148e6  telco/transfer19.py
+f820dde74d4b1d4fbaef0c91ddefcf1f297ec48966f748e154b54b0e55e485ec  ../runs/p19transfer/answers.csv
+f1b8a7ad60349284cad3b79d02e0b4ce8fb02e7f5cb4008051c537c41512bac8  ../runs/p19transfer/manifest.json
+e20af16d0e50d0fef7e7ec54fab9ecb78c43ae55bd45df7c739ade265694bfd7  ../runs/p19transfer/provenance.jsonl
+ca2b77fe5d22e9b8ab76b25beeb45c0c5748c096c3d42f5cd941c333e5853671  ../runs/p19transfer/questions.csv

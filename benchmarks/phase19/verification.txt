@@ -1,0 +1,68 @@
+All checks passed!
+Success: no issues found in 359 source files
+483 passed in 35.70s
+359 files scanned for Python comments, Any names and em dashes
+Official file has 100 unlabeled items. Costs include the full recorded prompts.
+17s mean 122.71 max 229 over 100 66 mean passage 49.15
+MC mean 139.2 prompts changed 0 answers changed 0
+TF mean 106.22 prompts changed 0 answers changed 0
+18a mean 122.71 max 229 over 100 66 mean passage 49.15
+MC mean 139.2 prompts changed 0 answers changed 0
+TF mean 106.22 prompts changed 0 answers changed 0
+19a mean 99.24 max 174 over 100 47 mean passage 25.36
+MC mean 113.58 prompts changed 31 answers changed 6
+TF mean 84.9 prompts changed 31 answers changed 7
+Gate {'passed': False, 'accuracy_differences': [-4, -4, -4, -7], 'public_tokens': 9924, 'both_delta': -8, 'history_delta': -35, 'reproducible': True, 'confirmed': False}
+Paired success {'17s': {'both': 168, 'lost': 11, 'gained': 9, 'neither': 12}, '18a': {'both': 169, 'lost': 10, 'gained': 11, 'neither': 10}, '19': {'both': 161, 'lost': 14, 'gained': 12, 'neither': 13}}
+Savings {'saved': 2347, 'percent': 19.126395566783472, 'gain_if_equal': 0.6481773616056631, 'break_even_pp': 0.9259676594366616}
+main correct 179 179 175 trial mean 97.745
+alt correct 177 180 173 trial mean 102.055
+legacy correct 181 189 183 trial mean 110.985
+legacyalt correct 175 181 179 trial mean 110.98
+history correct 1634 1635 1600 trial mean 100.2418
+without_dev16 correct 1451 1450 1416 trial mean 100.8148
+transfer correct 189 188 185 trial mean 100.465
+Transfer {'gained': 2, 'lost': 5, 'changed': 7} 95 percent interval vs 18a [-4.0, 1.0362694300518134] prompts changed 26
+mc correct 98 98 96
+tf correct 91 90 89
+Score 91.57897318680855
+Errors {'compression': 7, 'generator': 8}
+System peaks while active including concurrent jobs {'cpu_pct': 54.3, 'ram_gib': 23.67792510986328, 'disk_gib': 38.28947067260742, 'gpu0_c': 53.0, 'gpu0_mib': 29516.0, 'gpu0_pct': 94.0, 'gpu1_c': 54.0, 'gpu1_mib': 29548.0, 'gpu1_pct': 94.0}
+19b mean 96.85 max 174 over 100 41 mean passage 22.96
+MC mean 110.22 prompts changed 28 answers changed 8
+TF mean 83.48 prompts changed 23 answers changed 8
+Gate {'passed': False, 'accuracy_differences': [0, 0, 3, 0], 'public_tokens': 9685, 'both_delta': -1, 'history_delta': -6, 'reproducible': True, 'confirmed': False}
+Paired success {'17s': {'both': 168, 'lost': 11, 'gained': 9, 'neither': 12}, '18a': {'both': 169, 'lost': 10, 'gained': 11, 'neither': 10}, '19': {'both': 168, 'lost': 11, 'gained': 12, 'neither': 9}}
+Savings {'saved': 2586, 'percent': 21.074077092331514, 'gain_if_equal': 0.7159853510176761, 'break_even_pp': 1.0228362157395374}
+main correct 179 179 179 trial mean 98.84
+alt correct 177 180 180 trial mean 103.7
+legacy correct 181 189 187 trial mean 112.42
+legacyalt correct 175 181 177 trial mean 111.395
+history correct 1634 1635 1629 trial mean 101.4368
+without_dev16 correct 1451 1450 1443 trial mean 102.0704
+transfer correct 189 188 187 trial mean 101.35
+Transfer {'gained': 1, 'lost': 2, 'changed': 3} 95 percent interval vs 18a [-2.3696682464454977, 1.0204081632653061] prompts changed 11
+mc correct 98 98 98
+tf correct 91 90 89
+Score 92.2540153466127
+Errors {'compression': 2, 'generator': 10, 'retrieval': 1}
+System peaks while active including concurrent jobs {'cpu_pct': 58.6, 'ram_gib': 24.408462524414062, 'disk_gib': 38.3023567199707, 'gpu0_c': 53.0, 'gpu0_mib': 29520.0, 'gpu0_pct': 92.0, 'gpu1_c': 55.0, 'gpu1_mib': 29548.0, 'gpu1_pct': 100.0}
+19c mean 99.45 max 174 over 100 47 mean passage 25.62
+MC mean 112.16 prompts changed 23 answers changed 8
+TF mean 86.74 prompts changed 19 answers changed 5
+Gate {'passed': False, 'accuracy_differences': [2, 2, 3, 0], 'public_tokens': 9945, 'both_delta': 0, 'history_delta': -2, 'reproducible': True, 'confirmed': False}
+Paired success {'17s': {'both': 168, 'lost': 11, 'gained': 9, 'neither': 12}, '18a': {'both': 169, 'lost': 10, 'gained': 11, 'neither': 10}, '19': {'both': 169, 'lost': 12, 'gained': 11, 'neither': 8}}
+Savings {'saved': 2326, 'percent': 18.955260369977996, 'gain_if_equal': 0.642235653048693, 'break_even_pp': 0.9174795043552758}
+main correct 179 179 181 trial mean 99.83
+alt correct 177 180 180 trial mean 103.93
+legacy correct 181 189 189 trial mean 112.635
+legacyalt correct 175 181 179 trial mean 112.28
+history correct 1634 1635 1633 trial mean 102.9538
+without_dev16 correct 1451 1450 1446 trial mean 103.6728
+transfer correct 189 188 186 trial mean 102.995
+Transfer {'gained': 0, 'lost': 2, 'changed': 2} 95 percent interval vs 18a [-2.525252525252525, 0.0] prompts changed 7
+mc correct 98 98 98
+tf correct 91 90 88
+Score 91.85774794201438
+Errors {'generator': 12, 'retrieval': 1, 'compression': 1}
+System peaks while active including concurrent jobs {'cpu_pct': 45.8, 'ram_gib': 30.014541625976562, 'disk_gib': 38.35505676269531, 'gpu0_c': 51.0, 'gpu0_mib': 31878.0, 'gpu0_pct': 87.0, 'gpu1_c': 54.0, 'gpu1_mib': 29522.0, 'gpu1_pct': 100.0}

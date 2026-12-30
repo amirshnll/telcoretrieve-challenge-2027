@@ -1,0 +1,102 @@
+{
+  "17s": {
+    "same_choice": 31,
+    "n": 50,
+    "audit": {
+      "calls": 50,
+      "rows": 50,
+      "tokens": 6960,
+      "submission_sha256": "1846db528c641047dbf4a4fffc936f9d82d738a5097ad86709cb61cd9e46f577"
+    },
+    "metrics": {
+      "count": 50,
+      "tokens": 6960,
+      "mean_tokens": 139.2,
+      "accuracy": null,
+      "overall": null,
+      "token_efficiency": 85.92802264456127,
+      "questions_sha256": "51dcd9d859ec323e57a4cc0e1d921f589e70eafbbac2fddc7ab813182a97294e",
+      "empty_answers": 0
+    }
+  },
+  "18a": {
+    "same_choice": 31,
+    "n": 50,
+    "audit": {
+      "calls": 50,
+      "rows": 50,
+      "tokens": 6960,
+      "submission_sha256": "1846db528c641047dbf4a4fffc936f9d82d738a5097ad86709cb61cd9e46f577"
+    },
+    "metrics": {
+      "count": 50,
+      "tokens": 6960,
+      "mean_tokens": 139.2,
+      "accuracy": null,
+      "overall": null,
+      "token_efficiency": 85.92802264456127,
+      "questions_sha256": "51dcd9d859ec323e57a4cc0e1d921f589e70eafbbac2fddc7ab813182a97294e",
+      "empty_answers": 0
+    }
+  },
+  "p19": {
+    "same_choice": 32,
+    "n": 50,
+    "audit": {
+      "calls": 50,
+      "rows": 50,
+      "tokens": 5679,
+      "submission_sha256": "dede86ea7073488df76c3330a86e4a91c2d89b0e802290adc56bffa63ab0dd18"
+    },
+    "metrics": {
+      "count": 50,
+      "tokens": 5679,
+      "mean_tokens": 113.58,
+      "accuracy": null,
+      "overall": null,
+      "token_efficiency": 88.21270678096266,
+      "questions_sha256": "51dcd9d859ec323e57a4cc0e1d921f589e70eafbbac2fddc7ab813182a97294e",
+      "empty_answers": 0
+    }
+  },
+  "b19": {
+    "same_choice": 26,
+    "n": 50,
+    "audit": {
+      "calls": 50,
+      "rows": 50,
+      "tokens": 5511,
+      "submission_sha256": "4213c228579e6aa4cb4c19e5eac46f46158dfd9dbb05ddb994792c5dd529bedf"
+    },
+    "metrics": {
+      "count": 50,
+      "tokens": 5511,
+      "mean_tokens": 110.22,
+      "accuracy": null,
+      "overall": null,
+      "token_efficiency": 88.52138051696487,
+      "questions_sha256": "51dcd9d859ec323e57a4cc0e1d921f589e70eafbbac2fddc7ab813182a97294e",
+      "empty_answers": 0
+    }
+  },
+  "c19": {
+    "same_choice": 30,
+    "n": 50,
+    "audit": {
+      "calls": 50,
+      "rows": 50,
+      "tokens": 5608,
+      "submission_sha256": "e32f7db9d5b7465752bf254dd9a650fba57c1e5b2753456168939a3437ec5ef1"
+    },
+    "metrics": {
+      "count": 50,
+      "tokens": 5608,
+      "mean_tokens": 112.16,
+      "accuracy": null,
+      "overall": null,
+      "token_efficiency": 88.34289515257338,
+      "questions_sha256": "51dcd9d859ec323e57a4cc0e1d921f589e70eafbbac2fddc7ab813182a97294e",
+      "empty_answers": 0
+    }
+  }
+}

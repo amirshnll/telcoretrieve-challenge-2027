@@ -1236,3 +1236,69 @@ Sample A uses units as selected on the previous 200 tasks and their rewrites. Th
 To run the original frozen phase eighteen policy alone, in a new namespace copy benchmarks/phase18/development.json to ../runs/p18decision.json. Activate the environment above and run CUDA_VISIBLE_DEVICES=0 python -m telco.runner18 official. Outputs remain in ../runs/p18public. No challenge entry has been made.
 
 To run the confirmed 18a candidate alone with the above environment and a fresh output directory, run CUDA_VISIBLE_DEVICES=0 python -m telco.candidate18 official. The output is stored in ../runs/a18public. No synthetic data or decision file is needed for this command. Run the report command only after reproducing the remaining runs.
+
+Phase nineteen
+
+Use the OVH environment and model revisions above in a detached background shell. Start from the completed phase eighteen runs in a separate workspace with no phase nineteen outputs. Keep prior traces, private CSV files, source database, corpus and model files in their original relative locations. Do not mix labeled and official sources. The original staging scripts distributed jobs by available GPU. This order reproduces the comparisons with sequential barriers for deterministic dependencies. Wait for the full suite before starting inference.
+
+set -eo pipefail
+source ../.venv/bin/activate
+export HF_HUB_OFFLINE=1 ANONYMIZED_TELEMETRY=False TOKENIZERS_PARALLELISM=false MPLBACKEND=Agg TRANSFORMERS_VERBOSITY=error PYTHONHASHSEED=1234 PYTHONPATH=.
+sha256sum --quiet -c benchmarks/phase18/release.sha256
+sha256sum --quiet -c benchmarks/phase19/release.sha256
+python -m flake8 tests telco
+ruff check tests telco
+mypy tests telco
+python -m pytest -q
+python -m telco.bank19
+sha256sum --quiet -c benchmarks/phase19/bank.sha256
+CUDA_VISIBLE_DEVICES=0 python -m telco.runner19 control-main &
+first=$!
+CUDA_VISIBLE_DEVICES=1 python -m telco.runner19 control-alt
+wait "$first"
+CUDA_VISIBLE_DEVICES=0 python -m telco.runner19 one three &
+first=$!
+CUDA_VISIBLE_DEVICES=1 python -m telco.runner19 two four
+wait "$first"
+python -m telco.select19
+python -m telco.reserve19
+python -m telco.precision19 decide
+python -m telco.transfer19
+sha256sum --quiet -c benchmarks/phase19/extra.sha256
+for engine in telco.runner19 telco.candidate19 telco.precision19; do
+    CUDA_VISIBLE_DEVICES=0 python -m "$engine" main alt legacy history &
+    first=$!
+    CUDA_VISIBLE_DEVICES=1 python -m "$engine" official repeat live
+    wait "$first"
+done
+CUDA_VISIBLE_DEVICES=0 python -m telco.rotation19
+CUDA_VISIBLE_DEVICES=0 python - <<'PY'
+from pathlib import Path
+from open_telco_rag.challenge.seed import set_all_seeds
+from telco.runner18 import evaluate
+from telco.runner15 import Run
+from telco.runner import DATA
+from telco.reliability import Meter
+set_all_seeds(1234)
+folder=Path("../runs")
+first=Run("p19transfer","","extra19stable","stable")
+second=Run("p19transfer","extra19stable","extra19align","align")
+model=Meter.load(DATA/"gemma","cuda:0")
+evaluate(folder,Run(first.bank,"",first.name,"stable"),model)
+evaluate(folder,second,model)
+PY
+CUDA_VISIBLE_DEVICES=0 python -m telco.precision19 transfer &
+first=$!
+CUDA_VISIBLE_DEVICES=1 python -m telco.confirm19 additional p19 b19
+wait "$first"
+for prefix in p19 b19 c19; do
+    python -m telco.confirm19 "$prefix" main alt legacy history official live transfer
+done
+python -m telco.phase19
+python -m telco.report19
+
+The p19, b19 and c19 prefixes denote 19a, 19b and 19c respectively. In study.json the 19 key inside each candidate refers to that candidate alone. The p19transfer directory holds the confirmation questions. Its first candidate writes into p19transfertrial. Development used p16blind and p18confirm/p18blind, 400 questions in total. The main panel contains 200 new items with a paired rewrite per item. These are not 400 independent facts. The 19a policy maximizes development accuracy subject to an aggregate official cost screen. The second policy minimizes changes to development prompts under the same budget. Both were fixed before reviewing the first panel. The third policy was designed after that review and selected the largest feasible evidence window using token counts. All three were fixed before the separate 200 item confirmation. This set excludes earlier facts and passages but comes from previously seen families of standards. No synthetic results are official scores.
+
+Check the recorded modes, prompt hashes through the per-run audits, answer counts, submission hashes, token counts and gate decisions. The selection lock files describe the original run. Elapsed times and hardware readings can vary. The order above fixes all choices before generating the evaluation outputs. The historical evaluation includes development overlap, with a second view excluding phase sixteen. Rotation is a separate sensitivity experiment with a single generator call on each reordered item. Each official run is audited independently. Never combine predictions across runs.
+
+For a standalone 19c evaluation, activate the environment above, copy benchmarks/phase19/c19choice.json to ../runs/c19choice.json in a fresh namespace and run CUDA_VISIBLE_DEVICES=0 python -m telco.precision19 official. This uses fresh retrieval and writes only to ../runs/c19official. Keep 18a available using the preceding standalone command. No automatic upload is performed.
