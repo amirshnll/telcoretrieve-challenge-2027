@@ -1,0 +1,106 @@
+{
+  "18a": {
+    "audit": {
+      "calls": 100,
+      "rows": 100,
+      "tokens": 12271,
+      "submission_sha256": "7787369b0f67fe6d9d3ef40a12a5d333f60f1ee96bf34eb4eaecf69229d50203"
+    },
+    "mean": 122.71,
+    "cyclic": {
+      "first": 31,
+      "same": 103,
+      "pairs": 155,
+      "all": 28,
+      "letter": 26,
+      "n": 50
+    },
+    "reverse_same": 32,
+    "reverse_drift": {
+      "changes": {
+        "prompt_only": 50
+      },
+      "answers": 31,
+      "prompts": 50,
+      "retrieval": 0
+    },
+    "vs21": {
+      "changes": {
+        "prompt_only": 65,
+        "unchanged": 35
+      },
+      "answers": 19,
+      "prompts": 65,
+      "retrieval": 0
+    }
+  },
+  "20c": {
+    "audit": {
+      "calls": 100,
+      "rows": 100,
+      "tokens": 9976,
+      "submission_sha256": "610a038f577a553be90f757f1cc6e2325b9cebbc40ed3f3ab0771d5c425b4b1c"
+    },
+    "mean": 99.76,
+    "cyclic": {
+      "first": 27,
+      "same": 97,
+      "pairs": 155,
+      "all": 24,
+      "letter": 26,
+      "n": 50
+    },
+    "reverse_same": 31,
+    "reverse_drift": {
+      "changes": {
+        "prompt_only": 50
+      },
+      "answers": 32,
+      "prompts": 50,
+      "retrieval": 0
+    },
+    "vs21": {
+      "changes": {
+        "prompt_only": 46,
+        "unchanged": 54
+      },
+      "answers": 16,
+      "prompts": 46,
+      "retrieval": 0
+    }
+  },
+  "21": {
+    "audit": {
+      "calls": 100,
+      "rows": 100,
+      "tokens": 9976,
+      "submission_sha256": "4d5e25b7b6ae5b1fb5b1b607e4f0db74f130038d17caa4f26e4e132e04f24841"
+    },
+    "mean": 99.76,
+    "cyclic": {
+      "first": 50,
+      "same": 155,
+      "pairs": 155,
+      "all": 50,
+      "letter": 0,
+      "n": 50
+    },
+    "reverse_same": 50,
+    "reverse_drift": {
+      "changes": {
+        "unchanged": 50
+      },
+      "answers": 39,
+      "prompts": 0,
+      "retrieval": 0
+    },
+    "vs21": {
+      "changes": {
+        "unchanged": 100
+      },
+      "answers": 0,
+      "prompts": 0,
+      "retrieval": 0
+    }
+  }
+}

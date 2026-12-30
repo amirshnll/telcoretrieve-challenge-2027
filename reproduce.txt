@@ -1423,3 +1423,89 @@ for bank,name,ref in (("../data/Test.csv","official","a18public"),("p20bank/prim
     table[name]=dict(stats)
 print(json.dumps(table,indent=2))
 PY
+
+Phase twenty one
+
+Use the phase twenty OVH workspace with its offline model snapshots, the same Test.csv,
+Rel-19 databases and the phase nineteen and twenty private traces and banks. Use a clean
+output namespace with no p21 entries in ../runs. Run the following in a background shell
+from the application directory. In production inference only the frozen choice and
+model assets are required. No labels or old predictions are used for that execution.
+
+set -eo pipefail
+umask 077
+source ../.venv/bin/activate
+export HF_HUB_OFFLINE=1 ANONYMIZED_TELEMETRY=False TOKENIZERS_PARALLELISM=false
+export MPLBACKEND=Agg TRANSFORMERS_VERBOSITY=error PYTHONHASHSEED=1234 PYTHONPATH=.
+sha256sum --quiet -c benchmarks/phase20/release.sha256
+sha256sum --quiet -c benchmarks/phase21/release.sha256
+python -m flake8 tests telco
+ruff check tests telco
+mypy tests telco
+python -m pytest -q
+CUDA_VISIBLE_DEVICES=0 python -u -m telco.trial21 first &
+p=$!
+CUDA_VISIBLE_DEVICES=1 python -u -m telco.trial21 second
+wait "$p"
+python -m telco.trial21 select
+cmp ../runs/p21choice.json benchmarks/phase21/choice.json
+python -u -m telco.bank21
+sha256sum --quiet -c benchmarks/phase21/bank.sha256
+CUDA_VISIBLE_DEVICES=0 python -u -m telco.run21 official order &
+p=$!
+CUDA_VISIBLE_DEVICES=1 python -u -m telco.run21 repeat primary stress confirmation
+wait "$p"
+CUDA_VISIBLE_DEVICES=0 python -u -m telco.run21 reverse &
+p=$!
+CUDA_VISIBLE_DEVICES=1 python -u -m telco.shift21
+wait "$p"
+CUDA_VISIBLE_DEVICES=0 python -u -m telco.run21 transfer &
+p=$!
+CUDA_VISIBLE_DEVICES=1 python -u -m telco.run21 cycle rewrite
+wait "$p"
+python -u -m telco.report21
+
+For only a new official run with an empty p21official directory name, use the same
+environment and copy benchmarks/phase21/choice.json to ../runs/p21choice.json, then run
+
+CUDA_VISIBLE_DEVICES=0 python -u -m telco.run21 official
+
+The policy uses the 20c support window of 26 and keeps the truth policy unchanged.
+First render an alphabetized draft with no model call. Rank options using the retrieved
+excerpt and deterministic tie breaks. Keep original order for possible cross references
+or duplicate text. Run Gemma once on the final prompt, return the original label of the
+model-selected option, and retain model.jsonl and mapping.jsonl beside the original
+prompts. The trace answer and generator adapter output use the original label space.
+Do not combine runs. The separate perturbation runs are development experiments only.
+
+Mode selection prioritizes the lower of two development counts, their sum, lower
+unlabelled public prompt cost under 10000 and finally the mode name in descending
+lexical order. Public accuracy is unknown. The reference and 20c use audited prior
+runs on the unchanged inputs. Reverse order and normalized questions use new control
+predictions. Retrieval is shared for controls because search uses the stem alone.
+The transfer and rewrite inputs contain 200 distinct facts in two wordings with
+identical targets. The 80 field cases are checked in batches of 40 to respect the
+earlier verifier. Citation sampling allows families with at most two prior occurrences.
+The check excludes earlier evidence, keys, document chunks and development families.
+Primary and stress are paired. Never add their counts as independent samples.
+The synthetic labels do not measure leaderboard accuracy. The report shows observed
+paired changes, exact tests and bootstrap intervals clustered by standard family.
+A strict comparison requires zero losses in net accuracy on each of five panels,
+all 155 cyclic and 50 reversed choices stable, deterministic repetition, no layout
+drift in the exhaustive prompt check and fewer than 10000 public tokens.
+The original runs overlapped independent jobs. Timing and resource peaks can vary.
+
+Aggregate export
+
+dest=benchmarks/phase21
+cp ../runs/p21choice.json "$dest/choice.json"
+cp ../runs/p21cycleprimary/report.json "$dest/placements.json"
+cp ../runs/p21bank/transfer/manifest.json "$dest/sample.json"
+for k in official repeat reverse; do
+    cp "../runs/p21$k/metrics.json" "$dest/$k-metrics.json"
+done
+sha256sum telco/*21.py tests/*21.py > "$dest/release.sha256"
+sha256sum ../runs/p21bank/*/* > "$dest/bank.sha256"
+
+The verification log and findings record the original OVH run. Keep the question
+banks, individual answers, mapping journals, prompts and traces off the repository.

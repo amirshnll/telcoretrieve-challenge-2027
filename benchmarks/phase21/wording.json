@@ -1,0 +1,26 @@
+{
+  "18a": {
+    "n": 200,
+    "both": 170,
+    "gained": 5,
+    "lost": 13,
+    "neither": 12,
+    "unchanged": 181
+  },
+  "20c": {
+    "n": 200,
+    "both": 187,
+    "gained": 1,
+    "lost": 5,
+    "neither": 7,
+    "unchanged": 193
+  },
+  "21": {
+    "n": 200,
+    "both": 187,
+    "gained": 2,
+    "lost": 5,
+    "neither": 6,
+    "unchanged": 193
+  }
+}

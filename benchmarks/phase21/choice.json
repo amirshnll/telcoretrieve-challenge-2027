@@ -1,0 +1,29 @@
+{
+  "trials": [
+    {
+      "mode": "alpha",
+      "first": 94,
+      "second": 99,
+      "tokens": 9976
+    },
+    {
+      "mode": "short",
+      "first": 93,
+      "second": 98,
+      "tokens": 9976
+    },
+    {
+      "mode": "front",
+      "first": 94,
+      "second": 99,
+      "tokens": 9976
+    },
+    {
+      "mode": "last",
+      "first": 93,
+      "second": 97,
+      "tokens": 9976
+    }
+  ],
+  "mode": "front"
+}

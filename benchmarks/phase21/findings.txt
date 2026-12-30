@@ -1,0 +1,35 @@
+Phase 21 uses the 20c truth and compression policies. The development tie between
+front and alpha was decided by the fixed lexical rule. Their two development counts
+were 94 and 99 out of 100 respectively for each mode.
+
+Official Test.csv, 100 unlabelled rows
+The 21 run used 9976 tokens, exactly matching 20c. Mean cost was 99.76, leaving
+24 tokens of headroom against the internal budget. All 100 predictions were present.
+Two live runs matched on the submission, prompt mappings and raw model records.
+There were 16 changed answers relative to 20c. There is no official accuracy estimate.
+
+For 50 multiple-choice questions, semantic agreement was 155 of 155 for cyclic
+shifts, versus 103 for 18a and 97 for 20c. Cyclic tests replayed the same retrieval.
+Reversal used a fresh search for 21, with the original retrieval for the controls.
+No retrieval differences were observed. Reversal agreement was 50, 32 and 31,
+respectively. The separate exhaustive test constructed 2460 layouts without calling
+Gemma and checked each final prompt and inverse label mapping. None required the
+order-sensitive fallback. Stability is a property of the representation. A stable
+incorrect choice is still wrong. On the labeled primary multiple-choice sample
+96 of 100 stems were correct in every cyclic position, versus 93 and 92.
+Normalization of typography changed one answer in 37 for each model policy.
+
+Transfer
+The 200 fresh facts come from 188 previously represented standard families, with
+no reuse of the checked historical chunks, keys or evidence. The table-heavy
+transfer distribution differs from the official one. The two wordings are paired.
+Their mean costs for 21 were 102.095 and 102.77 tokens. Both 20c and 21 answered
+192 original questions correctly. Under rewording 21 gained one correct answer
+over 20c. Each policy got 187 pairs entirely right, compared with 170 for 18a.
+The change relative to 20c does not establish an accuracy improvement.
+
+Decision
+Against 20c the correct-count changes for primary, stress, confirmation, transfer
+and rewrite were +4, -1, -1, 0 and +1. The no-regression criterion failed. Retain
+18a as reference and 21 as the order-stable experimental candidate. Retain the
+previous versions for comparison. No leaderboard submission or AMD run was made.

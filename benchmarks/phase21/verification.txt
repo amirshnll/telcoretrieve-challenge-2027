@@ -1,0 +1,36 @@
+All checks passed!
+Success: no issues found in 403 source files
+........................................................................ [ 13%]
+........................................................................ [ 26%]
+........................................................................ [ 40%]
+........................................................................ [ 53%]
+........................................................................ [ 67%]
+........................................................................ [ 80%]
+........................................................................ [ 94%]
+...............................                                          [100%]
+535 passed in 34.76s
+403 files verified
+DONE
+public 18a {'audit': {'calls': 100, 'rows': 100, 'tokens': 12271, 'submission_sha256': '7787369b0f67fe6d9d3ef40a12a5d333f60f1ee96bf34eb4eaecf69229d50203'}, 'mean': 122.71, 'cyclic': {'first': 31, 'same': 103, 'pairs': 155, 'all': 28, 'letter': 26, 'n': 50}, 'reverse_same': 32, 'reverse_drift': {'changes': Counter({'prompt_only': 50}), 'answers': 31, 'prompts': 50, 'retrieval': 0}, 'vs21': {'changes': Counter({'prompt_only': 65, 'unchanged': 35}), 'answers': 19, 'prompts': 65, 'retrieval': 0}}
+public 20c {'audit': {'calls': 100, 'rows': 100, 'tokens': 9976, 'submission_sha256': '610a038f577a553be90f757f1cc6e2325b9cebbc40ed3f3ab0771d5c425b4b1c'}, 'mean': 99.76, 'cyclic': {'first': 27, 'same': 97, 'pairs': 155, 'all': 24, 'letter': 26, 'n': 50}, 'reverse_same': 31, 'reverse_drift': {'changes': Counter({'prompt_only': 50}), 'answers': 32, 'prompts': 50, 'retrieval': 0}, 'vs21': {'changes': Counter({'unchanged': 54, 'prompt_only': 46}), 'answers': 16, 'prompts': 46, 'retrieval': 0}}
+public 21 {'audit': {'calls': 100, 'rows': 100, 'tokens': 9976, 'submission_sha256': '4d5e25b7b6ae5b1fb5b1b607e4f0db74f130038d17caa4f26e4e132e04f24841'}, 'mean': 99.76, 'cyclic': {'first': 50, 'same': 155, 'pairs': 155, 'all': 50, 'letter': 0, 'n': 50}, 'reverse_same': 50, 'reverse_drift': {'changes': Counter({'unchanged': 50}), 'answers': 39, 'prompts': 0, 'retrieval': 0}, 'vs21': {'changes': Counter({'unchanged': 100}), 'answers': 0, 'prompts': 0, 'retrieval': 0}}
+permutations {'layouts': 2460, 'different_prompts': 0, 'guarded': 0}
+primary 18a 185 TF 92 MC 93 mean 102.925 score 91.50971351365533 gained 5 lost 5
+primary 20c 181 TF 89 MC 92 mean 102.435 score 90.12348060497567 gained 4 lost 0
+primary 21 185 TF 89 MC 96 mean 102.435 score 91.52348060497567 gained 0 lost 0
+stress 18a 140 TF 43 MC 97 mean 106.255 score 75.66652723384453 gained 44 lost 4
+stress 20c 181 TF 84 MC 97 mean 105.755 score 90.03047773749549 gained 0 lost 1
+stress 21 180 TF 84 MC 96 mean 105.755 score 89.68047773749548 gained 0 lost 0
+confirmation 18a 167 TF 70 MC 97 mean 102.615 score 85.21842166037696 gained 17 lost 3
+confirmation 20c 182 TF 85 MC 97 mean 104.655 score 90.41122028376743 gained 0 lost 1
+confirmation 21 181 TF 85 MC 96 mean 104.655 score 90.06122028376743 gained 0 lost 0
+transfer 18a 183 TF 87 MC 96 mean 102.86 score 90.8115389459102 gained 12 lost 3
+transfer 20c 192 TF 96 MC 96 mean 102.095 score 93.98304160824287 gained 1 lost 1
+transfer 21 192 TF 96 MC 96 mean 102.095 score 93.98304160824287 gained 0 lost 0
+rewrite 18a 175 TF 79 MC 96 mean 101.75 score 88.0427501970055 gained 17 lost 3
+rewrite 20c 188 TF 91 MC 97 mean 102.77 score 92.56406687868005 gained 1 lost 0
+rewrite 21 189 TF 91 MC 98 mean 102.77 score 92.91406687868005 gained 0 lost 0
+wording {'18a': {'n': 200, 'both': 170, 'gained': 5, 'lost': 13, 'neither': 12, 'unchanged': 181}, '20c': {'n': 200, 'both': 187, 'gained': 1, 'lost': 5, 'neither': 7, 'unchanged': 193}, '21': {'n': 200, 'both': 187, 'gained': 2, 'lost': 5, 'neither': 6, 'unchanged': 193}}
+18a {'tokens': 9976, 'cyclic': 155, 'reverse': 50, 'repeat': True, 'gains': (0, 40, 14, 9, 14), 'passed': True}
+20c {'tokens': 9976, 'cyclic': 155, 'reverse': 50, 'repeat': True, 'gains': (4, -1, -1, 0, 1), 'passed': False}
+DONE

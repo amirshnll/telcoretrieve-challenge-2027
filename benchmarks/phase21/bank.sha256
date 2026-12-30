@@ -1,0 +1,8 @@
+11da8aff2c31aedcad7d94dbaae1c31b36946d1ea7ed6e7685f16624829891b9  ../runs/p21bank/rewrite/answers.csv
+d8ca4b477a6803e1ba4b1474c26918442140f62a339025d013e5847dfbabe638  ../runs/p21bank/rewrite/manifest.json
+35af010dd0be6c053681c71462e275eea886e4a5e2b87486eb09352663b56133  ../runs/p21bank/rewrite/provenance.jsonl
+da07715550aa96908cf39c3154e1092f9b9e6eb4df6728202a9a3733b1c383e7  ../runs/p21bank/rewrite/questions.csv
+d57ab92ced6cbaf0bfb131d8cd72fa902ad4c7e8374ced006db3d0fbd3472dcd  ../runs/p21bank/transfer/answers.csv
+90798b14a39a0d80a38d1ae588ad79e702078ed4a9c2dc5e1a689ae438e0c31a  ../runs/p21bank/transfer/manifest.json
+f63a81402c06c2feaa59700f59dc5b80d6d48f86c135f5b1d08b7e24f740b550  ../runs/p21bank/transfer/provenance.jsonl
+d985f4d12c6a787165f74ebbe3999ac4974095e427dd6b03aead8eec600f5575  ../runs/p21bank/transfer/questions.csv
