@@ -1,0 +1,138 @@
+{
+  "mode": "structured",
+  "trials": [
+    {
+      "mode": "base",
+      "mc": {
+        "first": 46,
+        "second": 45,
+        "both": 45
+      },
+      "tf": {
+        "first": 46,
+        "second": 46,
+        "both": 43
+      },
+      "public": 9963,
+      "first": 10265,
+      "second": 10066
+    },
+    {
+      "mode": "refs",
+      "mc": {
+        "first": 47,
+        "second": 46,
+        "both": 46
+      },
+      "tf": {
+        "first": 46,
+        "second": 46,
+        "both": 43
+      },
+      "public": 9963,
+      "first": 10284,
+      "second": 10085
+    },
+    {
+      "mode": "table",
+      "mc": {
+        "first": 46,
+        "second": 45,
+        "both": 45
+      },
+      "tf": {
+        "first": 46,
+        "second": 46,
+        "both": 43
+      },
+      "public": 9928,
+      "first": 10265,
+      "second": 10066
+    },
+    {
+      "mode": "heading",
+      "mc": {
+        "first": 46,
+        "second": 45,
+        "both": 45
+      },
+      "tf": {
+        "first": 45,
+        "second": 43,
+        "both": 42
+      },
+      "public": 9963,
+      "first": 10204,
+      "second": 10005
+    },
+    {
+      "mode": "structured",
+      "mc": {
+        "first": 47,
+        "second": 46,
+        "both": 46
+      },
+      "tf": {
+        "first": 46,
+        "second": 46,
+        "both": 43
+      },
+      "public": 9928,
+      "first": 10284,
+      "second": 10085
+    },
+    {
+      "mode": "target",
+      "mc": {
+        "first": 47,
+        "second": 46,
+        "both": 46
+      },
+      "tf": {
+        "first": 45,
+        "second": 43,
+        "both": 42
+      },
+      "public": 9963,
+      "first": 10223,
+      "second": 10024
+    },
+    {
+      "mode": "selective",
+      "mc": {
+        "first": 47,
+        "second": 46,
+        "both": 46
+      },
+      "tf": {
+        "first": 45,
+        "second": 43,
+        "both": 42
+      },
+      "public": 9928,
+      "first": 10223,
+      "second": 10024
+    }
+  ],
+  "cost": {
+    "base": 9963,
+    "refs": 9963,
+    "table": 9928,
+    "heading": 9963,
+    "structured": 9928,
+    "target": 9963,
+    "selective": 9928
+  },
+  "routes": {
+    "base.parent": 100,
+    "refs.parent": 100,
+    "table.parent": 93,
+    "heading.parent": 100,
+    "structured.parent": 93,
+    "target.parent": 100,
+    "selective.parent": 93,
+    "table.compact": 7,
+    "structured.compact": 7,
+    "selective.compact": 7
+  }
+}

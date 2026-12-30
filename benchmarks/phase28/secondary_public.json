@@ -1,0 +1,122 @@
+{
+  "audit": {
+    "calls": 100,
+    "rows": 100,
+    "tokens": 9928,
+    "submission_sha256": "61fdf814454d936db8475a4f3cba7ae6dfc89eaadbd72185224ed163d505d6bc"
+  },
+  "cyclic": {
+    "first": 50,
+    "same": 155,
+    "pairs": 155,
+    "all": 50,
+    "letter": 0,
+    "n": 50
+  },
+  "reverse": 50,
+  "repeat": true,
+  "effects": {
+    "unchanged": 93,
+    "changed_mc": 0,
+    "compact": 7,
+    "changed_tf": 0
+  },
+  "integrity": {
+    "official": {
+      "documents": 527,
+      "top5": {
+        "unmeasured": 89,
+        "dimension": 2,
+        "equivalent": 7,
+        "absent": 2
+      },
+      "prompt": {
+        "unmeasured": 89,
+        "absent": 5,
+        "equivalent": 5,
+        "dimension": 1
+      }
+    },
+    "repeat": {
+      "documents": 527,
+      "top5": {
+        "unmeasured": 89,
+        "dimension": 2,
+        "equivalent": 7,
+        "absent": 2
+      },
+      "prompt": {
+        "unmeasured": 89,
+        "absent": 5,
+        "equivalent": 5,
+        "dimension": 1
+      }
+    },
+    "reverse": {
+      "documents": 271,
+      "top5": {
+        "unmeasured": 47,
+        "equivalent": 2,
+        "absent": 1
+      },
+      "prompt": {
+        "unmeasured": 47,
+        "equivalent": 1,
+        "absent": 2
+      }
+    },
+    "0": {
+      "documents": 271,
+      "top5": {
+        "unmeasured": 47,
+        "equivalent": 2,
+        "absent": 1
+      },
+      "prompt": {
+        "unmeasured": 47,
+        "equivalent": 1,
+        "absent": 2
+      }
+    },
+    "1": {
+      "documents": 271,
+      "top5": {
+        "unmeasured": 47,
+        "equivalent": 2,
+        "absent": 1
+      },
+      "prompt": {
+        "unmeasured": 47,
+        "equivalent": 1,
+        "absent": 2
+      }
+    },
+    "2": {
+      "documents": 216,
+      "top5": {
+        "unmeasured": 37,
+        "equivalent": 2,
+        "absent": 1
+      },
+      "prompt": {
+        "unmeasured": 37,
+        "equivalent": 1,
+        "absent": 2
+      }
+    },
+    "3": {
+      "documents": 85,
+      "top5": {
+        "unmeasured": 14,
+        "absent": 1
+      },
+      "prompt": {
+        "unmeasured": 14,
+        "absent": 1
+      }
+    }
+  },
+  "layouts": 2460,
+  "drift": 0,
+  "passed": true
+}

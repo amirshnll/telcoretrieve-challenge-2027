@@ -1,0 +1,44 @@
+{
+  "27": {
+    "pairs": {
+      "other": 8,
+      "bound": 22
+    },
+    "documents": 1050,
+    "top5": {
+      "unmeasured": 185,
+      "equivalent": 11,
+      "dimension": 4
+    },
+    "prompt": {
+      "unmeasured": 185,
+      "equivalent": 11,
+      "dimension": 4
+    }
+  },
+  "28": {
+    "pairs": {
+      "other": 8,
+      "bound": 22
+    },
+    "documents": 1050,
+    "top5": {
+      "unmeasured": 185,
+      "equivalent": 11,
+      "dimension": 4
+    },
+    "prompt": {
+      "unmeasured": 185,
+      "equivalent": 11,
+      "dimension": 4
+    }
+  },
+  "agreement": {
+    "held": 182,
+    "missed": 18
+  },
+  "preservation": {
+    "same": 200
+  },
+  "changes": []
+}

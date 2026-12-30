@@ -1,0 +1,133 @@
+{
+  "n": 200,
+  "correct": 188,
+  "tokens": 21356,
+  "accuracy": 94.0,
+  "efficiency": 88.83964965822864,
+  "score": 92.45189489746859,
+  "first": 154,
+  "five": 190,
+  "supported": 197,
+  "retained": 165,
+  "errors": {
+    "retrieval": 2,
+    "generator": 4,
+    "compression": 6
+  },
+  "mean_tokens": 106.78,
+  "kinds": {
+    "mc": {
+      "n": 100,
+      "correct": 96,
+      "tokens": 11982,
+      "accuracy": 96.0,
+      "efficiency": 87.64513002412819,
+      "score": 93.49353900723844,
+      "first": 78,
+      "five": 98,
+      "supported": 100,
+      "retained": 77,
+      "errors": {
+        "compression": 4
+      },
+      "mean_tokens": 119.82
+    },
+    "tf": {
+      "n": 100,
+      "correct": 92,
+      "tokens": 9374,
+      "accuracy": 92.0,
+      "efficiency": 90.067179519783,
+      "score": 91.42015385593488,
+      "first": 76,
+      "five": 92,
+      "supported": 97,
+      "retained": 88,
+      "errors": {
+        "retrieval": 2,
+        "generator": 4,
+        "compression": 2
+      },
+      "mean_tokens": 93.74
+    }
+  },
+  "effects": {
+    "parent.held": 187,
+    "parent.tokens_saved": 0,
+    "parent.missed": 11,
+    "rows.held": 1,
+    "rows.tokens_saved": -8,
+    "compact.missed": 1,
+    "compact.tokens_saved": 5
+  },
+  "changes": {
+    "18a": {
+      "gained": 21,
+      "lost": 4,
+      "p": 0.0009105205535888672
+    },
+    "20c": {
+      "gained": 16,
+      "lost": 4,
+      "p": 0.01181793212890625
+    },
+    "21": {
+      "gained": 15,
+      "lost": 2,
+      "p": 0.002349853515625
+    },
+    "22": {
+      "gained": 20,
+      "lost": 3,
+      "p": 0.00048828125
+    },
+    "23": {
+      "gained": 8,
+      "lost": 1,
+      "p": 0.0390625
+    },
+    "24": {
+      "gained": 18,
+      "lost": 5,
+      "p": 0.010622024536132812
+    },
+    "25": {
+      "gained": 2,
+      "lost": 0,
+      "p": 0.5
+    },
+    "26": {
+      "gained": 0,
+      "lost": 0,
+      "p": 1.0
+    },
+    "27": {
+      "gained": 0,
+      "lost": 0,
+      "p": 1.0
+    },
+    "28": {
+      "gained": 0,
+      "lost": 0,
+      "p": 1.0
+    },
+    "28s": {
+      "gained": 0,
+      "lost": 0,
+      "p": 1.0
+    }
+  },
+  "integrity": {
+    "documents": 1047,
+    "top5": {
+      "unmeasured": 184,
+      "equivalent": 11,
+      "dimension": 5
+    },
+    "prompt": {
+      "unmeasured": 184,
+      "equivalent": 10,
+      "dimension": 6
+    }
+  }
+}

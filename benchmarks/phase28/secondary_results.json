@@ -1,0 +1,783 @@
+{
+  "mode": "structured",
+  "eligible": true,
+  "gates": {
+    "18a": {
+      "official": true,
+      "original_and_rewrite": [
+        186,
+        182
+      ],
+      "tf": [
+        91,
+        91
+      ],
+      "mc_delta": [
+        2,
+        6
+      ],
+      "tf_delta": [
+        4,
+        -1
+      ],
+      "both_delta": 9,
+      "previous": [
+        9,
+        7,
+        22,
+        16,
+        17,
+        14
+      ],
+      "evidence": [
+        6,
+        1
+      ],
+      "passed": false
+    },
+    "20c": {
+      "official": true,
+      "original_and_rewrite": [
+        186,
+        182
+      ],
+      "tf": [
+        91,
+        91
+      ],
+      "mc_delta": [
+        3,
+        4
+      ],
+      "tf_delta": [
+        1,
+        1
+      ],
+      "both_delta": 5,
+      "previous": [
+        8,
+        9,
+        21,
+        18,
+        12,
+        15
+      ],
+      "evidence": [
+        6,
+        1
+      ],
+      "passed": false
+    },
+    "21": {
+      "official": true,
+      "original_and_rewrite": [
+        186,
+        182
+      ],
+      "tf": [
+        91,
+        91
+      ],
+      "mc_delta": [
+        10,
+        10
+      ],
+      "tf_delta": [
+        1,
+        1
+      ],
+      "both_delta": 11,
+      "previous": [
+        4,
+        7,
+        19,
+        11,
+        13,
+        13
+      ],
+      "evidence": [
+        6,
+        1
+      ],
+      "passed": false
+    },
+    "22": {
+      "official": true,
+      "original_and_rewrite": [
+        186,
+        182
+      ],
+      "tf": [
+        91,
+        91
+      ],
+      "mc_delta": [
+        13,
+        10
+      ],
+      "tf_delta": [
+        8,
+        18
+      ],
+      "both_delta": 33,
+      "previous": [
+        8,
+        20,
+        17,
+        15,
+        17,
+        23
+      ],
+      "evidence": [
+        6,
+        1
+      ],
+      "passed": false
+    },
+    "23": {
+      "official": true,
+      "original_and_rewrite": [
+        186,
+        182
+      ],
+      "tf": [
+        91,
+        91
+      ],
+      "mc_delta": [
+        6,
+        4
+      ],
+      "tf_delta": [
+        -1,
+        -2
+      ],
+      "both_delta": 4,
+      "previous": [
+        1,
+        4,
+        8,
+        2,
+        7,
+        4
+      ],
+      "evidence": [
+        6,
+        1
+      ],
+      "passed": false
+    },
+    "24": {
+      "official": true,
+      "original_and_rewrite": [
+        186,
+        182
+      ],
+      "tf": [
+        91,
+        91
+      ],
+      "mc_delta": [
+        16,
+        10
+      ],
+      "tf_delta": [
+        -2,
+        0
+      ],
+      "both_delta": 14,
+      "previous": [
+        11,
+        11,
+        16,
+        3,
+        13,
+        8
+      ],
+      "evidence": [
+        6,
+        1
+      ],
+      "passed": false
+    },
+    "25": {
+      "official": true,
+      "original_and_rewrite": [
+        186,
+        182
+      ],
+      "tf": [
+        91,
+        91
+      ],
+      "mc_delta": [
+        1,
+        0
+      ],
+      "tf_delta": [
+        -1,
+        0
+      ],
+      "both_delta": 0,
+      "previous": [
+        -1,
+        1,
+        1,
+        0,
+        2,
+        1
+      ],
+      "evidence": [
+        6,
+        1
+      ],
+      "passed": false
+    },
+    "26": {
+      "official": true,
+      "original_and_rewrite": [
+        186,
+        182
+      ],
+      "tf": [
+        91,
+        91
+      ],
+      "mc_delta": [
+        0,
+        -1
+      ],
+      "tf_delta": [
+        -2,
+        1
+      ],
+      "both_delta": -2,
+      "previous": [
+        1,
+        2,
+        1,
+        2,
+        0,
+        1
+      ],
+      "evidence": [
+        0,
+        -1
+      ],
+      "passed": false
+    },
+    "27": {
+      "official": true,
+      "original_and_rewrite": [
+        186,
+        182
+      ],
+      "tf": [
+        91,
+        91
+      ],
+      "mc_delta": [
+        1,
+        0
+      ],
+      "tf_delta": [
+        -1,
+        0
+      ],
+      "both_delta": 0,
+      "previous": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "evidence": [
+        0,
+        0
+      ],
+      "passed": false
+    },
+    "28": {
+      "official": true,
+      "original_and_rewrite": [
+        186,
+        182
+      ],
+      "tf": [
+        91,
+        91
+      ],
+      "mc_delta": [
+        1,
+        0
+      ],
+      "tf_delta": [
+        -1,
+        0
+      ],
+      "both_delta": 0,
+      "previous": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "evidence": [
+        0,
+        0
+      ],
+      "passed": false
+    }
+  },
+  "aggregate": {
+    "n": 800,
+    "both": 717,
+    "same": 756,
+    "original": 748,
+    "rewrite": 729,
+    "lost": 31,
+    "gained": 12,
+    "kinds": {
+      "mc": {
+        "n": 400,
+        "both": 372,
+        "same": 384,
+        "original": 385,
+        "rewrite": 374,
+        "lost": 13,
+        "gained": 2
+      },
+      "tf": {
+        "n": 400,
+        "both": 345,
+        "same": 372,
+        "original": 363,
+        "rewrite": 355,
+        "lost": 18,
+        "gained": 10
+      }
+    },
+    "versus": {
+      "18a": {
+        "gained": 95,
+        "lost": 31,
+        "p": 9.610247655460742e-09
+      },
+      "20c": {
+        "gained": 75,
+        "lost": 21,
+        "p": 2.7069291882474876e-08
+      },
+      "21": {
+        "gained": 60,
+        "lost": 11,
+        "p": 2.633328534504438e-09
+      },
+      "22": {
+        "gained": 118,
+        "lost": 15,
+        "p": 5.094764728491509e-21
+      },
+      "23": {
+        "gained": 25,
+        "lost": 6,
+        "p": 0.0008779102936387062
+      },
+      "24": {
+        "gained": 72,
+        "lost": 19,
+        "p": 1.9671283608760133e-08
+      },
+      "25": {
+        "gained": 5,
+        "lost": 1,
+        "p": 0.21875
+      },
+      "26": {
+        "gained": 6,
+        "lost": 3,
+        "p": 0.5078125
+      },
+      "27": {
+        "gained": 2,
+        "lost": 1,
+        "p": 1.0
+      },
+      "28": {
+        "gained": 2,
+        "lost": 1,
+        "p": 1.0
+      }
+    },
+    "family_bootstrap": {
+      "families": 237,
+      "delta_pp": 0.125,
+      "ci95": [
+        -0.273224043715847,
+        0.5753781324767573
+      ]
+    }
+  },
+  "banks": {
+    "paired": {
+      "n": 200,
+      "both": 178,
+      "same": 188,
+      "original": 186,
+      "rewrite": 182,
+      "lost": 8,
+      "gained": 4,
+      "kinds": {
+        "mc": {
+          "n": 100,
+          "both": 90,
+          "same": 94,
+          "original": 95,
+          "rewrite": 91,
+          "lost": 5,
+          "gained": 1
+        },
+        "tf": {
+          "n": 100,
+          "both": 88,
+          "same": 94,
+          "original": 91,
+          "rewrite": 91,
+          "lost": 3,
+          "gained": 3
+        }
+      },
+      "versus": {
+        "18a": {
+          "gained": 17,
+          "lost": 8,
+          "p": 0.10775214433670044
+        },
+        "20c": {
+          "gained": 12,
+          "lost": 7,
+          "p": 0.359283447265625
+        },
+        "21": {
+          "gained": 14,
+          "lost": 3,
+          "p": 0.012725830078125
+        },
+        "22": {
+          "gained": 37,
+          "lost": 4,
+          "p": 1.0258372640237212e-07
+        },
+        "23": {
+          "gained": 6,
+          "lost": 2,
+          "p": 0.2890625
+        },
+        "24": {
+          "gained": 20,
+          "lost": 6,
+          "p": 0.009355306625366211
+        },
+        "25": {
+          "gained": 1,
+          "lost": 1,
+          "p": 1.0
+        },
+        "26": {
+          "gained": 0,
+          "lost": 2,
+          "p": 0.5
+        },
+        "27": {
+          "gained": 1,
+          "lost": 1,
+          "p": 1.0
+        },
+        "28": {
+          "gained": 1,
+          "lost": 1,
+          "p": 1.0
+        }
+      },
+      "family_bootstrap": {
+        "families": 113,
+        "delta_pp": 0.0,
+        "ci95": [
+          -1.477832512315271,
+          1.4853332348160162
+        ]
+      }
+    },
+    "previous_paired": {
+      "n": 200,
+      "both": 176,
+      "same": 191,
+      "original": 182,
+      "rewrite": 179,
+      "lost": 6,
+      "gained": 3,
+      "kinds": {
+        "mc": {
+          "n": 100,
+          "both": 92,
+          "same": 96,
+          "original": 96,
+          "rewrite": 92,
+          "lost": 4,
+          "gained": 0
+        },
+        "tf": {
+          "n": 100,
+          "both": 84,
+          "same": 95,
+          "original": 86,
+          "rewrite": 87,
+          "lost": 2,
+          "gained": 3
+        }
+      },
+      "versus": {
+        "18a": {
+          "gained": 24,
+          "lost": 11,
+          "p": 0.04095959151163697
+        },
+        "20c": {
+          "gained": 17,
+          "lost": 6,
+          "p": 0.03468966484069824
+        },
+        "21": {
+          "gained": 10,
+          "lost": 3,
+          "p": 0.09228515625
+        },
+        "22": {
+          "gained": 28,
+          "lost": 6,
+          "p": 0.00019512558355927467
+        },
+        "23": {
+          "gained": 6,
+          "lost": 2,
+          "p": 0.2890625
+        },
+        "24": {
+          "gained": 18,
+          "lost": 3,
+          "p": 0.0014896392822265625
+        },
+        "25": {
+          "gained": 1,
+          "lost": 0,
+          "p": 1.0
+        },
+        "26": {
+          "gained": 3,
+          "lost": 1,
+          "p": 0.625
+        },
+        "27": {
+          "gained": 0,
+          "lost": 0,
+          "p": 1.0
+        },
+        "28": {
+          "gained": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      },
+      "family_bootstrap": {
+        "families": 120,
+        "delta_pp": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "older_paired": {
+      "n": 200,
+      "both": 181,
+      "same": 187,
+      "original": 192,
+      "rewrite": 183,
+      "lost": 11,
+      "gained": 2,
+      "kinds": {
+        "mc": {
+          "n": 100,
+          "both": 95,
+          "same": 96,
+          "original": 98,
+          "rewrite": 96,
+          "lost": 3,
+          "gained": 1
+        },
+        "tf": {
+          "n": 100,
+          "both": 86,
+          "same": 91,
+          "original": 94,
+          "rewrite": 87,
+          "lost": 8,
+          "gained": 1
+        }
+      },
+      "versus": {
+        "18a": {
+          "gained": 30,
+          "lost": 7,
+          "p": 0.00019107642583549023
+        },
+        "20c": {
+          "gained": 27,
+          "lost": 4,
+          "p": 3.39532271027565e-05
+        },
+        "21": {
+          "gained": 20,
+          "lost": 3,
+          "p": 0.00048828125
+        },
+        "22": {
+          "gained": 26,
+          "lost": 3,
+          "p": 1.5236437320709229e-05
+        },
+        "23": {
+          "gained": 6,
+          "lost": 1,
+          "p": 0.125
+        },
+        "24": {
+          "gained": 14,
+          "lost": 3,
+          "p": 0.012725830078125
+        },
+        "25": {
+          "gained": 1,
+          "lost": 0,
+          "p": 1.0
+        },
+        "26": {
+          "gained": 2,
+          "lost": 0,
+          "p": 0.5
+        },
+        "27": {
+          "gained": 1,
+          "lost": 0,
+          "p": 1.0
+        },
+        "28": {
+          "gained": 1,
+          "lost": 0,
+          "p": 1.0
+        }
+      },
+      "family_bootstrap": {
+        "families": 122,
+        "delta_pp": 0.5,
+        "ci95": [
+          0.0,
+          1.5706806282722514
+        ]
+      }
+    },
+    "earliest_paired": {
+      "n": 200,
+      "both": 182,
+      "same": 190,
+      "original": 188,
+      "rewrite": 185,
+      "lost": 6,
+      "gained": 3,
+      "kinds": {
+        "mc": {
+          "n": 100,
+          "both": 95,
+          "same": 98,
+          "original": 96,
+          "rewrite": 95,
+          "lost": 1,
+          "gained": 0
+        },
+        "tf": {
+          "n": 100,
+          "both": 87,
+          "same": 92,
+          "original": 92,
+          "rewrite": 90,
+          "lost": 5,
+          "gained": 3
+        }
+      },
+      "versus": {
+        "18a": {
+          "gained": 24,
+          "lost": 5,
+          "p": 0.0005461126565933228
+        },
+        "20c": {
+          "gained": 19,
+          "lost": 4,
+          "p": 0.002599477767944336
+        },
+        "21": {
+          "gained": 16,
+          "lost": 2,
+          "p": 0.001312255859375
+        },
+        "22": {
+          "gained": 27,
+          "lost": 2,
+          "p": 1.6242265701293945e-06
+        },
+        "23": {
+          "gained": 7,
+          "lost": 1,
+          "p": 0.0703125
+        },
+        "24": {
+          "gained": 20,
+          "lost": 7,
+          "p": 0.0191572904586792
+        },
+        "25": {
+          "gained": 2,
+          "lost": 0,
+          "p": 0.5
+        },
+        "26": {
+          "gained": 1,
+          "lost": 0,
+          "p": 1.0
+        },
+        "27": {
+          "gained": 0,
+          "lost": 0,
+          "p": 1.0
+        },
+        "28": {
+          "gained": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      },
+      "family_bootstrap": {
+        "families": 121,
+        "delta_pp": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}

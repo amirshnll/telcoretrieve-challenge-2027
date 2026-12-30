@@ -1,0 +1,174 @@
+{
+  "mode": "base",
+  "trials": [
+    {
+      "mode": "base",
+      "mc": {
+        "first": 46,
+        "second": 45,
+        "both": 45
+      },
+      "tf": {
+        "first": 46,
+        "second": 46,
+        "both": 43
+      },
+      "public": 9963,
+      "first": 10265,
+      "second": 10066
+    },
+    {
+      "mode": "terms",
+      "mc": {
+        "first": 46,
+        "second": 45,
+        "both": 45
+      },
+      "tf": {
+        "first": 45,
+        "second": 44,
+        "both": 42
+      },
+      "public": 9963,
+      "first": 10285,
+      "second": 10086
+    },
+    {
+      "mode": "slots",
+      "mc": {
+        "first": 45,
+        "second": 45,
+        "both": 44
+      },
+      "tf": {
+        "first": 46,
+        "second": 46,
+        "both": 43
+      },
+      "public": 9963,
+      "first": 10231,
+      "second": 10071
+    },
+    {
+      "mode": "rows",
+      "mc": {
+        "first": 46,
+        "second": 45,
+        "both": 44
+      },
+      "tf": {
+        "first": 46,
+        "second": 46,
+        "both": 43
+      },
+      "public": 9963,
+      "first": 10342,
+      "second": 10143
+    },
+    {
+      "mode": "compact",
+      "mc": {
+        "first": 44,
+        "second": 39,
+        "both": 39
+      },
+      "tf": {
+        "first": 46,
+        "second": 43,
+        "both": 41
+      },
+      "public": 9582,
+      "first": 9960,
+      "second": 9749
+    },
+    {
+      "mode": "literal",
+      "mc": {
+        "first": 45,
+        "second": 45,
+        "both": 44
+      },
+      "tf": {
+        "first": 45,
+        "second": 44,
+        "both": 42
+      },
+      "public": 9963,
+      "first": 10251,
+      "second": 10091
+    },
+    {
+      "mode": "combined",
+      "mc": {
+        "first": 45,
+        "second": 45,
+        "both": 43
+      },
+      "tf": {
+        "first": 45,
+        "second": 44,
+        "both": 42
+      },
+      "public": 9963,
+      "first": 10328,
+      "second": 10168
+    },
+    {
+      "mode": "lean",
+      "mc": {
+        "first": 43,
+        "second": 41,
+        "both": 39
+      },
+      "tf": {
+        "first": 42,
+        "second": 42,
+        "both": 39
+      },
+      "public": 9582,
+      "first": 10108,
+      "second": 9935
+    },
+    {
+      "mode": "lean_terms",
+      "mc": {
+        "first": 44,
+        "second": 39,
+        "both": 39
+      },
+      "tf": {
+        "first": 42,
+        "second": 42,
+        "both": 39
+      },
+      "public": 9582,
+      "first": 10030,
+      "second": 9819
+    }
+  ],
+  "cost": {
+    "base": 9963,
+    "terms": 9963,
+    "slots": 9963,
+    "rows": 9963,
+    "compact": 9582,
+    "literal": 9963,
+    "combined": 9963,
+    "lean": 9582,
+    "lean_terms": 9582
+  },
+  "routes": {
+    "base.parent": 100,
+    "terms.parent": 100,
+    "slots.parent": 100,
+    "rows.parent": 100,
+    "compact.parent": 24,
+    "literal.parent": 100,
+    "combined.parent": 100,
+    "lean.parent": 24,
+    "lean_terms.parent": 24,
+    "compact.compact": 76,
+    "lean.compact": 76,
+    "lean_terms.compact": 76
+  }
+}

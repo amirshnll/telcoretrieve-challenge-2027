@@ -1,0 +1,125 @@
+Phase 28    Evidence retention and selective compression
+
+Decision
+
+Keep the existing release decision. The first selector retained phase 27.
+The second selector saved 35 input tokens across 100 competition questions
+without changing any decoded answer. Both candidates missed the internal
+accuracy requirements. No submission was sent. The competition labels and
+score remain unknown.
+
+Design
+
+Phase 27 fusion is the parent. All generation used the same local Gemma
+model, one request per item per independent run. The two retrieval branches
+and the answer mapping stayed fixed. Labelled comparisons used the parent's
+retrieval for the matching question and reloaded its exact passages from
+the index. Fresh controls were generated on OVH for both wordings of the
+200 new Rel-19 facts. No evaluation labels entered generation or selection.
+The release criteria and selection code were fixed before scoring.
+
+The bank contains 100 choice and 100 true or false items from 113 source
+families. It excludes development families and previously sampled evidence,
+source chunks and normalized fact keys. Four generic glossary labels were
+excluded to reduce the risk of treating a heading as a technical definition.
+There are 50 facts outside the phase 27 bank families and only one outside
+all previous sampled families. The 800 paired facts across four banks cover
+237 families. Of those, 114 appear in more than one bank. Treat the full
+history as descriptive. It cannot establish accuracy on unseen standards.
+
+Development
+
+Nine initial policies were tested on the same 100 development facts and
+their rewrites. The phase 27 baseline reproduced 92 and 91 correct, with
+88 correct on both. Replacing the glossary cue, reformatting paired
+table rows and extracting exact quantities did not retain both question
+types across wordings. Removing prompt headers wherever possible reduced
+the unlabelled input estimate from 9963 to 9582 tokens but reduced paired
+development accuracy to 80 out of 100.
+
+The second experiment used development errors to narrow the changes.
+There were seven policies including the reference. The structured policy
+formats row associations separately only for matching hierarchical
+references. It removes prompt headers only for pipe-delimited tables.
+A different TF heading instruction failed development selection. The
+structured policy had 93 and 92 correct, including 89 on both, one more
+than the baseline. This gain came from a single choice question. The
+secondary selection was frozen before scoring the fresh data.
+
+Matched evaluation
+
+Counts in the first three columns are out of 200. MC and TF use 100
+original questions each. The score uses original labelled accuracy and
+the input token count of that same synthetic run. Test tokens are the
+mean over the same 100 unlabelled competition inputs. Historical Test
+costs are from archived runs. The final column counts correct on both
+wordings out of 800 across all four banks.
+
+Version   Original  Rewrite  Both   MC   TF   Score    Test tokens  All both
+18a          180      177     169   93   87   89.5353     122.71       653
+20c          182      177     173   92   90   90.4321      99.76       663
+21           175      171     167   85   90   87.9821      99.76       668
+22           165      154     145   82   83   84.5922      99.76       614
+23           181      180     174   89   92   90.1520      99.85       698
+24           172      172     164   79   93   87.1082      94.87       664
+25           186      182     178   94   92   91.8541      99.85       713
+26           188      182     180   95   93   92.5520      98.28       714
+27           186      182     178   94   92   91.8583      99.63       716
+28           186      182     178   94   92   91.8583      99.63       716
+28s          186      182     178   95   91   91.8559      99.28       717
+
+The independent header removal diagnostic recorded 178 original, 169
+rewrite and 166 jointly correct. Its paired loss was 6 percentage points
+with a family bootstrap 95 percent interval from -10.20 to -2.04.
+The selective alternative instead matched the primary at 178 jointly
+correct on the new bank. Its paired difference had an interval from
+-1.48 to +1.49 points. Across all four banks, 28s reached 748 original,
+729 rewrite and 717 jointly correct. It gained two and lost one joint
+success versus 27. The net 0.125 point change had an interval from
+-0.27 to +0.58. These intervals use 10000 family resamples. The small
+increase occurred on a historical bank. There is no clear gain.
+
+On the new bank the primary matched all phase 27 prompts, retrieval
+records and answers. It averaged 102.975 and 102.525 input tokens per
+question, respectively. On the 50 facts outside the phase 27 families
+the two correct counts were 46 and 47. The secondary changed six prompts
+per wording. On the original it recovered one choice answer by removing
+headers and lost one TF answer by reformatting the rows. The rewrite had
+no answer changes. The longer row prompts cost 27 tokens per wording.
+Table header removal saved 10, resulting in a net increase of 17 on each
+synthetic panel. Public inputs used only the header removal route.
+
+The exact supporting text was in the top five for 195 of 200 original
+items and 193 of 200 rewrites. The fixed error classifier attributed
+3, 8 and 3 original errors to retrieval, compression and generation.
+On rewrites the counts were 3, 7 and 8. This heuristic checks literal
+support. A valid paraphrase or bound row may be counted as a compression
+miss. These categories are diagnostic and do not establish causality.
+
+Public checks and interpretation
+
+Each primary run contained 100 calls, with full rendered requests and
+one model answer per input. The two primary submissions were byte
+identical. The secondary replay matched the separate live run byte for
+byte in the submission, mapping and model journals. Seven header changes
+reduced the secondary mean from 99.63 to 99.28. All 100 answers agreed.
+The live times excluding model loading were 256.89 and 256.00 seconds
+for the two primary runs and 234.62 seconds for the secondary. Other
+workers overlapped these measurements. Speed differences are descriptive.
+
+Both policies retained 155 of 155 cyclic answer comparisons and all 50
+reversals. Rebuilding 2460 MC layouts yielded no prompt drift. A separate
+check compares all 100 public items, including TF. Only MC questions enter
+the order tests. The full verification ran with both GPUs available after
+an overlapping GPU test ran out of memory and a single-device test run
+could not see the second GPU. The final suite passed without exclusions.
+
+The internal gates require more than 184 correct on each wording and
+at least 93 of 100 TF correct on each, plus stability, budget, support
+and historical checks. Phase 28 had 92 and 91 TF. The secondary had
+91 and 91. Neither met the rewrite threshold of 185. The best original
+accuracy and paired result on the new sample among the reference
+versions belonged to phase 26. Phase 27 and the primary phase 28 have
+two more jointly correct facts than phase 26 over the four banks.
+The family bootstrap interval for that difference spans zero. These
+observations do not justify promoting either candidate.

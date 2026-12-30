@@ -1,0 +1,62 @@
+{
+  "official": {
+    "n": 100,
+    "mean_candidates": 8.75,
+    "mean_seconds": 1.1062702675606124,
+    "p95_seconds": 2.4822204960073577,
+    "depths": {
+      "10": 25,
+      "15": 25,
+      "5": 50
+    },
+    "weights": {
+      "0.72": 66,
+      "0.32": 17,
+      "0.48": 17
+    },
+    "multi": 1,
+    "numeric": 0,
+    "heading": 3,
+    "conflicting_docs": 0
+  },
+  "repeat": {
+    "n": 100,
+    "mean_candidates": 8.75,
+    "mean_seconds": 1.1048099072001059,
+    "p95_seconds": 2.5260686179972254,
+    "depths": {
+      "10": 25,
+      "15": 25,
+      "5": 50
+    },
+    "weights": {
+      "0.72": 66,
+      "0.32": 17,
+      "0.48": 17
+    },
+    "multi": 1,
+    "numeric": 0,
+    "heading": 3,
+    "conflicting_docs": 0
+  },
+  "reverse": {
+    "n": 50,
+    "mean_candidates": 9.5,
+    "mean_seconds": 1.2310048715386075,
+    "p95_seconds": 2.6222898209962295,
+    "depths": {
+      "10": 13,
+      "15": 16,
+      "5": 21
+    },
+    "weights": {
+      "0.72": 26,
+      "0.32": 12,
+      "0.48": 12
+    },
+    "multi": 0,
+    "numeric": 0,
+    "heading": 2,
+    "conflicting_docs": 0
+  }
+}

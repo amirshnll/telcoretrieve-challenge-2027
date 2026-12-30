@@ -1,0 +1,9 @@
+190aff8a3a70cec9a65aa541510bd1ef9809940aafb9ad9ad80530d8fe494b33  ../runs/p28bank/unseen.json
+f79cb77ef9eda99f663a62d4887775f04ef9bfef149dbaec56ac283583f1687a  ../runs/p28bank/original/answers.csv
+4afa26604d048d02613c9ffae589158a82fa1a1bf3c88e118fd015300d6bdd7f  ../runs/p28bank/original/manifest.json
+df61487b7e4561836583c1e8aa6b6287bf2e9ccd9b12658ef5eab12f557ad03d  ../runs/p28bank/original/provenance.jsonl
+a45f42633163ca692ee3d13a124b31e24e63303a21d5ddf0d28e299b5d4cb48a  ../runs/p28bank/original/questions.csv
+3bb9eebf78bcc87bc717290549b5a3567cc4cd952fcc23978cdf1fe038dac18a  ../runs/p28bank/rewrite/answers.csv
+57cc437863a2bca16327a8999f0df0d5273ec315803c9e2d367edd6f5cfecdbf  ../runs/p28bank/rewrite/manifest.json
+a02fb99c50079fe13a0929fe492429963d96a8a4564a59d50c39b9fde7c473bc  ../runs/p28bank/rewrite/provenance.jsonl
+93df883ee7dccdb00609ac95487549273cb93986a920029f944484901495bd3f  ../runs/p28bank/rewrite/questions.csv
