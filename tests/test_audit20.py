@@ -23,7 +23,7 @@ def test_folders() -> None:
     ]
     assert folders(plan("history", "a")[0])[1] == "b19prev9"
     assert folders(plan("transfer", "a")[0])[1] == "b19transfer"
-    assert folders(plan("main", "a")[0])[-1] == "b20main"
+    assert folders(plan("main", "a")[0])[-2:] == ["b20main", "c20main"]
     with pytest.raises(ValueError):
         view(Path("missing"), "wrong")
 
@@ -41,3 +41,12 @@ def test_robust() -> None:
     assert len(combined({"one": [A], "two": [B]})) == 2
     with pytest.raises(ValueError):
         combined({})
+
+
+def test_third_archive() -> None:
+    from telco.audit20 import Archive
+    from telco.support20 import Support
+
+    a = Archive(Path("x"), "c20", Support("20"), 9900)
+    assert a.jobs("primary")[0].name == "c20primary"
+    assert "c20primary" in folders(a.jobs("primary")[0])

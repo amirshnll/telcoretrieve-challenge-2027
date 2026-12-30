@@ -18,6 +18,7 @@ from telco.reserve19 import Balanced
 from telco.rotation19 import permutation, transform
 from telco.run20 import locked as first_choice
 from telco.runner import DATA, Builder
+from telco.support20 import Support, selection
 from telco.trial20 import run, unpack, write_set
 from telco.twenty import Policy
 
@@ -27,6 +28,7 @@ NAMES = {
     "19c": "c19official",
     "20a": "p20official",
     "20b": "b20official",
+    "20c": "c20official",
 }
 REUSED = {"18a": "18a", "19b": "b19", "19c": "c19"}
 Panel = tuple[list[Question], list[Snapshot]]
@@ -91,6 +93,8 @@ def policy(root: Path, label: str) -> Builder:
         return Policy(first_choice(root).mode)
     if label == "20b":
         return Guard(second_choice(root).mode)
+    if label == "20c":
+        return Support(selection(root)[0])
     raise ValueError("Unknown version")
 
 

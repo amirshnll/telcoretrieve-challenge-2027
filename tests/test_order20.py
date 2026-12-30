@@ -33,3 +33,9 @@ def test_response() -> None:
         stability([Q], [A], [panels[0], panels[0]])
     with pytest.raises(ValueError):
         stability([Q], [A], [([transform(Q, 1)], [Snapshot("R", [], [], "x", "C")]), panels[1]])
+
+
+def test_third_rotation() -> None:
+    from telco.order20 import NAMES
+
+    assert NAMES.get("20c") == "c20official"

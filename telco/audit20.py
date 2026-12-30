@@ -15,6 +15,7 @@ from telco.reconcile import Snapshot
 from telco.run20 import locked, plan
 from telco.runner15 import Run
 from telco.study19 import values
+from telco.support20 import Support, prepare, selection
 from telco.synthesis import Item
 from telco.twenty import Policy
 from telco.validation import Result
@@ -26,8 +27,8 @@ LABELS = tuple(NAMES)
 def folders(job: Run) -> list[str]:
     code = job.name[3:]
     if code in ("primary", "stress"):
-        return ["p20" + code + t for t in LABELS[:3]] + ["p20" + code, "b20" + code]
-    return [job.old] + [k + code for k in ("b19", "c19", "p20", "b20")]
+        return ["p20" + code + t for t in LABELS[:3]] + ["p20" + code, "b20" + code, "c20" + code]
+    return [job.old] + [k + code for k in ("b19", "c19", "p20", "b20", "c20")]
 
 
 def counts(group: list[Result]) -> dict[str, int]:
@@ -64,6 +65,8 @@ class Archive:
     tokens: int
 
     def jobs(self, k: str) -> list[Run]:
+        if self.prefix == "c20":
+            return prepare(k, self.strategy.mode)
         fn = plan if self.prefix == "p20" else runs
         return fn(k, self.strategy.mode)
 
@@ -130,6 +133,9 @@ def view(root: Path, label: str) -> Archive:
     if label == "b20":
         choice = other(root)
         return Archive(root, label, Guard(choice.mode), choice.tokens)
+    if label == "c20":
+        mode, tokens = selection(root)
+        return Archive(root, label, Support(mode), tokens)
     raise ValueError("Unknown group")
 
 
