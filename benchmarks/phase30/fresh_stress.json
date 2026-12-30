@@ -1,0 +1,46 @@
+{
+  "n": 200,
+  "paired": {
+    "30": {
+      "true": 187,
+      "false": 193,
+      "both": 180,
+      "only_true": 7,
+      "only_false": 13,
+      "neither": 0
+    },
+    "29": {
+      "true": 182,
+      "false": 190,
+      "both": 172,
+      "only_true": 10,
+      "only_false": 18,
+      "neither": 0
+    },
+    "28s": {
+      "true": 181,
+      "false": 184,
+      "both": 165,
+      "only_true": 16,
+      "only_false": 19,
+      "neither": 0
+    }
+  },
+  "change": {
+    "gained": 8,
+    "lost": 0,
+    "p": 0.0078125
+  },
+  "polarity": [
+    {
+      "gained": 5,
+      "lost": 0,
+      "p": 0.0625
+    },
+    {
+      "gained": 3,
+      "lost": 0,
+      "p": 0.25
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "29": {
+    "pairs": {
+      "bound": 21,
+      "other": 7,
+      "full": 1
+    },
+    "documents": 1038,
+    "top5": {
+      "unmeasured": 187,
+      "dimension": 8,
+      "equivalent": 5
+    },
+    "prompt": {
+      "unmeasured": 187,
+      "dimension": 8,
+      "equivalent": 5
+    }
+  },
+  "30": {
+    "pairs": {
+      "bound": 21,
+      "other": 7,
+      "full": 1
+    },
+    "documents": 1038,
+    "top5": {
+      "unmeasured": 187,
+      "dimension": 8,
+      "equivalent": 5
+    },
+    "prompt": {
+      "unmeasured": 187,
+      "dimension": 8,
+      "equivalent": 5
+    }
+  },
+  "agreement": {
+    "held": 184,
+    "missed": 11,
+    "gained": 5
+  },
+  "preservation": {
+    "same": 200
+  },
+  "changes": [
+    {
+      "type": "tf",
+      "topic": "pair",
+      "delta": 1,
+      "source": "same",
+      "route": "rows",
+      "loss": null,
+      "outcomes": [
+        "compression",
+        "correct"
+      ],
+      "ranks": [
+        1,
+        1
+      ]
+    },
+    {
+      "type": "tf",
+      "topic": "pair",
+      "delta": 1,
+      "source": "same",
+      "route": "rows",
+      "loss": null,
+      "outcomes": [
+        "compression",
+        "correct"
+      ],
+      "ranks": [
+        1,
+        1
+      ]
+    },
+    {
+      "type": "tf",
+      "topic": "sequence",
+      "delta": 1,
+      "source": "same",
+      "route": "actor",
+      "loss": null,
+      "outcomes": [
+        "generator",
+        "correct"
+      ],
+      "ranks": [
+        1,
+        1
+      ]
+    },
+    {
+      "type": "tf",
+      "topic": "number",
+      "delta": 1,
+      "source": "same",
+      "route": "quantity",
+      "loss": null,
+      "outcomes": [
+        "generator",
+        "correct"
+      ],
+      "ranks": [
+        1,
+        1
+      ]
+    },
+    {
+      "type": "tf",
+      "topic": "pair",
+      "delta": 1,
+      "source": "same",
+      "route": "rows",
+      "loss": null,
+      "outcomes": [
+        "compression",
+        "correct"
+      ],
+      "ranks": [
+        1,
+        1
+      ]
+    }
+  ]
+}

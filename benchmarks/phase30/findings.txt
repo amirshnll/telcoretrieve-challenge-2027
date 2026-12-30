@@ -1,0 +1,154 @@
+Phase 30    Verification of source roles, quantities and ordered values
+
+Matched final evaluation
+
+All 13 versions answered the same 200 new Rel-19 questions and their
+rewrites. A and B give correct counts on original and rewritten inputs.
+Both counts items answered correctly on both wordings. MC and TF use
+100 original questions each. TP and TN each have a denominator of 50.
+Score uses 70 percent accuracy and 30 percent token efficiency on A.
+HistA, HistB and Paired use 1200 facts across banks 25 through 30.
+Tokens is the input mean on the 100 unlabelled competition questions.
+
+Mode      A    B Both   MC   TF   TP   TN   Score  HistA  HistB Paired   Tokens
+18a     180  173  169   92   88   41   47  89.432   1050   1032    988   122.71
+20c     177  172  170   88   89   41   48  88.584   1053   1024   1000    99.76
+21      177  174  171   88   89   41   48  88.584   1049   1030   1005    99.76
+22      180  166  163   94   86   42   44  89.760   1038    971    934    99.76
+23      186  183  181   96   90   43   47  91.795   1092   1080   1054    99.85
+24      182  181  178   90   92   49   43  90.522   1040   1046   1002    94.87
+25      188  185  183   96   92   45   47  92.467   1115   1097   1075    99.85
+26      186  181  181   96   90   44   46  91.783   1114   1089   1074    98.28
+27      187  185  183   96   91   44   47  92.129   1116   1099   1079    99.63
+28      187  185  183   96   91   44   47  92.129   1116   1099   1079    99.63
+28s     187  185  183   96   91   44   47  92.129   1117   1100   1080    99.28
+29      189  187  185   96   93   44   49  92.826   1130   1116   1098    99.28
+30      191  188  186   96   95   46   49  93.518   1144   1122   1108    99.28
+
+Frozen design
+
+The candidate inherits the phase 29 bound policy, the phase 28s structured
+context and the phase 27 fusion retriever. The new cue quotes both values
+and asks for an identity comparison. The same instruction is used for
+a match and a mismatch. The policy checks the full procedure frame for
+actors, compatible dimensions for quantities and ordered adjacent keys
+for paired table entries. It retains the original prompt when evidence
+is ambiguous, the compressed context differs from the matched passage
+or the proposed prompt exceeds its budget. The retrieved evidence and
+multiple choice policy stayed fixed. No weights were trained.
+
+The selector ranked nine variants before candidate evaluation. Each
+variant saw 100 development examples with two wordings, 100 matched
+positive and negative statements and 50 matched procedure claims with a
+correct and a substituted actor. Procedure checks use the source chunk
+from the index to isolate verification. They cover 16 development families.
+Selection protected both polarities and both wordings, the multiple
+choice results, both contrast panels and the input budget. The chosen
+short mode improved paired binary accuracy from 48 to 49 of 50, paired
+contrast from 83 to 88 of 100 and actor verification from 44 to 50 of 50.
+Competition labels were unavailable. Only the cost of the prompts on
+the unlabelled inputs entered selection. No holdout results were used
+to select a subsequent variant.
+
+Regression check on bank 29
+
+The prior failure concerned an action with similar subject and recipient
+identifiers. The original source and claim agreed. Phase 29 rejected the
+claim in both wordings. The new prompt repaired both. The numbers of
+correct true responses went from 42 to 46 and from 46 to 48 of 50.
+Correct false responses went from 47 to 48 and held at 49. Original
+accuracy rose from 184 to 189 of 200 and rewrite accuracy from 189 to
+191. No previously correct answers were lost on either panel. Of the
+five original repairs, three involved a table, one a quantity and one
+the acting entity. The two rewritten repairs involved the quantity and
+the acting entity. This bank was used to diagnose the prior failure.
+
+New bank
+
+The new sample covers 75 families and 76 specifications. Its seed was
+300317. Previously used evidence, chunks, fact keys and development
+families were excluded. Of 32 facts outside bank 29 families, 31 and
+29 were correct, versus 30 and 29 for the parent. Every sampled family
+had appeared somewhere in the earlier evaluation history. The held out
+unit is the fact. Rewrites of the same fact are correlated observations.
+Results on new standards or unlabelled competition data remain uncertain.
+
+On original wording the two gains were positive claims involving table
+entries. True recall rose from 44 to 46 of 50 and false recall stayed at
+49. On rewrites the one gain involved a quantity. True recall rose from
+45 to 46 and false recall stayed at 48. No previous successes were lost.
+The original nine misses comprise five compression, three retrieval and
+one generation error by the project diagnostics. The twelve rewrite
+misses comprise eight compression, one retrieval and three generation
+errors. Evidence support in the top five was unchanged at 191 and 190.
+Input means on the two synthetic panels reached 106.200 and 105.415.
+
+Decision and uncertainty
+
+The short policy passes the frozen internal criteria versus phase 29.
+It exceeds 184 correct per panel and reaches the binary threshold of
+93 per wording. The choice results, true and false counts, paired
+successes, top five support and all ten historical panel totals were
+retained or improved. The competition consistency checks passed.
+This is the recommended final research configuration.
+
+The fresh paired gain was one of 200, with no losses. The two sided
+exact paired p value is 1.0. The family bootstrap interval for the
+gain spans 0.00 to 1.60 percentage points. Answer agreement on the
+two fresh wordings fell from 194 to 193 of 200 despite the gain in
+paired correctness. The new bank alone provides limited evidence.
+
+Across six banks the paired count rose from 1098 to 1108 of 1200.
+There were ten gains and zero losses. The family bootstrap interval
+for the gain spans 0.33 to 1.43 points across 10000 draws. The exact
+paired p value is 0.00195. There are 261 families, of which 145 occur
+in multiple banks. The retrospective aggregate includes bank 29 and
+the new bank. It does not constitute a second independent experiment.
+Agreement on both wordings held at 1149 of 1200. Across 2400 inputs,
+20 answers improved without losing any successes. Ten repairs used
+table pairs, eight used quantities and two used the acting entity.
+Correct true responses rose from 265 to 276 of 300 on originals and
+from 263 to 269 on rewrites. Correct false responses rose from 289 to
+292 and held at 291. No changes were made to the multiple choice path.
+
+Opposing claims
+
+Each fact was also probed as two binary statements with opposite labels.
+Both statements use the same retrieved evidence from the original item.
+On bank 29 the true count rose from 173 to 184, the false count from
+190 to 196 and the paired count from 163 to 180 out of 200. On the new
+bank these counts rose from 182 to 187, 190 to 193 and 172 to 180. No
+paired successes were lost in either probe. The probes isolate verification
+given fixed passages. They reuse the facts in the main evaluation.
+
+Competition inputs and reproduction
+
+The main and repeat runs used live fusion retrieval and took 258.18 and
+256.18 seconds respectively. There were 100 recorded generator calls
+per run, 100 answers, zero empty answers and 9928 input tokens. The mean
+was 99.28 and token efficiency was 89.5415. The 100 competition inputs
+kept the parent prompts. The submission was identical to phase 29. All
+2460 layout checks, 155 cyclic comparisons and 50 reversals passed.
+No predictions were combined or replaced. No submission was sent.
+Competition labels, accuracy and score are unknown.
+
+A new offline directory contained the Python package, frozen choices,
+tuning profile, Test.csv and model and index assets. No prior predictions
+were staged. A pristine copy of the pinned SQLite file was downloaded
+and verified in a separate directory. Two of 1071066 blocks differed
+in the used SQLite database. The four changed bytes in block one were
+in the SQLite header. Block four belonged to acquire_write. Direct
+comparison found identical contents for all 1072821 embeddings records
+and 11801031 metadata records. The other pinned index and model hashes
+passed. The isolated run with a freshly verified store reproduced the
+submission, model journal and option mapping byte for byte.
+
+All 873 tests passed on OVH. Flake8, Ruff and mypy passed and the source
+scan covered 654 Python files. Prompts and per-question records remain
+private on the server. The isolated recipe in reproduce.txt uses the
+same pinned offline assets. Both V100S GPUs were exercised. No AMD run
+was performed.
+The 3259 monitor samples in the main experiment show peak GPU temperatures
+of 56 and 57 degrees Celsius, 29628 MiB peak memory on each GPU, peak RAM
+of 28.43 GiB and 52.72 GiB disk in use. CPU and both GPU utilization
+peaked at 100 percent. This summary excludes the isolated reproduction.

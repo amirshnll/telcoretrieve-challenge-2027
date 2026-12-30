@@ -1,0 +1,306 @@
+{
+  "mode": "short",
+  "trials": [
+    {
+      "mode": "base",
+      "mc": {
+        "first": 47,
+        "second": 46,
+        "both": 46
+      },
+      "tf": {
+        "first": 49,
+        "second": 49,
+        "both": 48
+      },
+      "stress": {
+        "first": 88,
+        "second": 95,
+        "both": 83
+      },
+      "public": 9928,
+      "tokens": 49384,
+      "actors": {
+        "first": 44,
+        "second": 50,
+        "both": 44
+      },
+      "split": [
+        24,
+        25,
+        25,
+        24
+      ]
+    },
+    {
+      "mode": "literal",
+      "mc": {
+        "first": 47,
+        "second": 46,
+        "both": 46
+      },
+      "tf": {
+        "first": 49,
+        "second": 49,
+        "both": 48
+      },
+      "stress": {
+        "first": 88,
+        "second": 95,
+        "both": 83
+      },
+      "public": 9928,
+      "tokens": 49493,
+      "actors": {
+        "first": 50,
+        "second": 49,
+        "both": 49
+      },
+      "split": [
+        24,
+        25,
+        25,
+        24
+      ]
+    },
+    {
+      "mode": "subject",
+      "mc": {
+        "first": 47,
+        "second": 46,
+        "both": 46
+      },
+      "tf": {
+        "first": 49,
+        "second": 49,
+        "both": 48
+      },
+      "stress": {
+        "first": 88,
+        "second": 95,
+        "both": 83
+      },
+      "public": 9928,
+      "tokens": 49953,
+      "actors": {
+        "first": 50,
+        "second": 50,
+        "both": 50
+      },
+      "split": [
+        24,
+        25,
+        25,
+        24
+      ]
+    },
+    {
+      "mode": "brief",
+      "mc": {
+        "first": 47,
+        "second": 46,
+        "both": 46
+      },
+      "tf": {
+        "first": 49,
+        "second": 49,
+        "both": 48
+      },
+      "stress": {
+        "first": 88,
+        "second": 95,
+        "both": 83
+      },
+      "public": 9928,
+      "tokens": 48803,
+      "actors": {
+        "first": 50,
+        "second": 50,
+        "both": 50
+      },
+      "split": [
+        24,
+        25,
+        25,
+        24
+      ]
+    },
+    {
+      "mode": "values",
+      "mc": {
+        "first": 47,
+        "second": 46,
+        "both": 46
+      },
+      "tf": {
+        "first": 49,
+        "second": 49,
+        "both": 48
+      },
+      "stress": {
+        "first": 91,
+        "second": 95,
+        "both": 86
+      },
+      "public": 9928,
+      "tokens": 49743,
+      "actors": {
+        "first": 50,
+        "second": 49,
+        "both": 49
+      },
+      "split": [
+        24,
+        25,
+        25,
+        24
+      ]
+    },
+    {
+      "mode": "pairs",
+      "mc": {
+        "first": 47,
+        "second": 46,
+        "both": 46
+      },
+      "tf": {
+        "first": 49,
+        "second": 49,
+        "both": 48
+      },
+      "stress": {
+        "first": 89,
+        "second": 95,
+        "both": 84
+      },
+      "public": 9928,
+      "tokens": 49647,
+      "actors": {
+        "first": 50,
+        "second": 49,
+        "both": 49
+      },
+      "split": [
+        24,
+        25,
+        25,
+        24
+      ]
+    },
+    {
+      "mode": "full",
+      "mc": {
+        "first": 47,
+        "second": 46,
+        "both": 46
+      },
+      "tf": {
+        "first": 49,
+        "second": 49,
+        "both": 48
+      },
+      "stress": {
+        "first": 91,
+        "second": 95,
+        "both": 86
+      },
+      "public": 9928,
+      "tokens": 49887,
+      "actors": {
+        "first": 50,
+        "second": 49,
+        "both": 49
+      },
+      "split": [
+        24,
+        25,
+        25,
+        24
+      ]
+    },
+    {
+      "mode": "scoped",
+      "mc": {
+        "first": 47,
+        "second": 46,
+        "both": 46
+      },
+      "tf": {
+        "first": 49,
+        "second": 49,
+        "both": 48
+      },
+      "stress": {
+        "first": 90,
+        "second": 95,
+        "both": 85
+      },
+      "public": 9928,
+      "tokens": 50430,
+      "actors": {
+        "first": 50,
+        "second": 50,
+        "both": 50
+      },
+      "split": [
+        24,
+        25,
+        25,
+        24
+      ]
+    },
+    {
+      "mode": "short",
+      "mc": {
+        "first": 47,
+        "second": 46,
+        "both": 46
+      },
+      "tf": {
+        "first": 50,
+        "second": 49,
+        "both": 49
+      },
+      "stress": {
+        "first": 93,
+        "second": 95,
+        "both": 88
+      },
+      "public": 9928,
+      "tokens": 48944,
+      "actors": {
+        "first": 50,
+        "second": 50,
+        "both": 50
+      },
+      "split": [
+        25,
+        25,
+        25,
+        24
+      ]
+    }
+  ],
+  "cost": {
+    "base": 9928,
+    "literal": 9928,
+    "subject": 9928,
+    "brief": 9928,
+    "values": 9928,
+    "pairs": 9928,
+    "full": 9928,
+    "scoped": 9928,
+    "short": 9928
+  },
+  "routes": {
+    "base.parent": 100,
+    "literal.parent": 100,
+    "subject.parent": 100,
+    "brief.parent": 100,
+    "values.parent": 100,
+    "pairs.parent": 100,
+    "full.parent": 100,
+    "scoped.parent": 100,
+    "short.parent": 100
+  }
+}

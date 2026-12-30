@@ -1,0 +1,9 @@
+2d2ef181bb9c82128e11ffe4ff7c92e73565861b3c9e2fff70d5dfadae61e87b  ../runs/p30bank/unseen.json
+ded7d27a3c0df211dff9625ee2bb05ffa528f819bf9fa73eff605c92fc66b914  ../runs/p30bank/original/answers.csv
+836fa5a0d4070db3ce80fbc2b490a5de7b3065ee4f78ba8ef093d58ac483df1a  ../runs/p30bank/original/manifest.json
+965e7b679a6ddea9d8d5e0686da09ba8f3ad1e894271023d41f7426298f60497  ../runs/p30bank/original/provenance.jsonl
+ebe91d301fe84f81f8a06a036e79478180d233d4f85fc22956d7d149bde80207  ../runs/p30bank/original/questions.csv
+a1d1de4933d8842a6acc7999a34652931e7164a18518097f67e0084ac17fcca6  ../runs/p30bank/rewrite/answers.csv
+9399bdbf606329ed1055d6ba0bf26d01fb035ac71adc1b46921b56e90d6ddce1  ../runs/p30bank/rewrite/manifest.json
+8957f1e3bf5f69004c1fd131df7cd683b74b086a2ab0404293c8d75b5db0f25e  ../runs/p30bank/rewrite/provenance.jsonl
+73b4f65dd22dcc7c35cab9a3bd20457e8d475fd087c3daf158e9f0aa1098ff79  ../runs/p30bank/rewrite/questions.csv

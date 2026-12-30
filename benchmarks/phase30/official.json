@@ -1,0 +1,152 @@
+{
+  "audit": {
+    "calls": 100,
+    "rows": 100,
+    "tokens": 9928,
+    "submission_sha256": "61fdf814454d936db8475a4f3cba7ae6dfc89eaadbd72185224ed163d505d6bc"
+  },
+  "types": {
+    "mc.same": 50,
+    "tf.same": 50
+  },
+  "repeat": true,
+  "cyclic": {
+    "first": 50,
+    "same": 155,
+    "pairs": 155,
+    "all": 50,
+    "letter": 0,
+    "n": 50
+  },
+  "reverse": 50,
+  "routes": {
+    "parent": 100
+  },
+  "effects": {
+    "unchanged": 100,
+    "unchanged_answer_changes": 0
+  },
+  "tokens_saved": {
+    "unchanged": 0,
+    "body": 0
+  },
+  "changes": {
+    "18a": {
+      "changes": {
+        "prompt_only": 67,
+        "unchanged": 31,
+        "retrieval_and_prompt": 2
+      },
+      "answers": 20,
+      "prompts": 69,
+      "retrieval": 2
+    },
+    "20c": {
+      "changes": {
+        "prompt_only": 49,
+        "unchanged": 49,
+        "retrieval_and_prompt": 2
+      },
+      "answers": 17,
+      "prompts": 51,
+      "retrieval": 2
+    },
+    "21": {
+      "changes": {
+        "unchanged": 91,
+        "prompt_only": 7,
+        "retrieval_and_prompt": 2
+      },
+      "answers": 1,
+      "prompts": 9,
+      "retrieval": 2
+    },
+    "22": {
+      "changes": {
+        "unchanged": 91,
+        "prompt_only": 7,
+        "retrieval_and_prompt": 2
+      },
+      "answers": 1,
+      "prompts": 9,
+      "retrieval": 2
+    },
+    "23": {
+      "changes": {
+        "unchanged": 92,
+        "prompt_only": 6,
+        "retrieval_and_prompt": 2
+      },
+      "answers": 1,
+      "prompts": 8,
+      "retrieval": 2
+    },
+    "24": {
+      "changes": {
+        "unchanged": 25,
+        "prompt_only": 73,
+        "retrieval_only": 1,
+        "retrieval_and_prompt": 1
+      },
+      "answers": 17,
+      "prompts": 74,
+      "retrieval": 2
+    },
+    "25": {
+      "changes": {
+        "unchanged": 92,
+        "prompt_only": 6,
+        "retrieval_and_prompt": 2
+      },
+      "answers": 1,
+      "prompts": 8,
+      "retrieval": 2
+    },
+    "26": {
+      "changes": {
+        "retrieval_only": 31,
+        "retrieval_and_prompt": 19,
+        "unchanged": 49,
+        "prompt_only": 1
+      },
+      "answers": 6,
+      "prompts": 20,
+      "retrieval": 50
+    },
+    "27": {
+      "changes": {
+        "unchanged": 93,
+        "prompt_only": 7
+      },
+      "answers": 0,
+      "prompts": 7,
+      "retrieval": 0
+    },
+    "28": {
+      "changes": {
+        "unchanged": 93,
+        "prompt_only": 7
+      },
+      "answers": 0,
+      "prompts": 7,
+      "retrieval": 0
+    },
+    "29": {
+      "changes": {
+        "unchanged": 100
+      },
+      "answers": 0,
+      "prompts": 0,
+      "retrieval": 0
+    },
+    "28s": {
+      "changes": {
+        "unchanged": 100
+      },
+      "answers": 0,
+      "prompts": 0,
+      "retrieval": 0
+    }
+  },
+  "passed": true
+}

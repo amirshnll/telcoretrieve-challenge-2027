@@ -1,0 +1,2653 @@
+{
+  "18a": {
+    "n": 200,
+    "correct": 180,
+    "tokens": 22950,
+    "accuracy": 90.0,
+    "efficiency": 88.10572687224669,
+    "score": 89.431718061674,
+    "first": 164,
+    "five": 181,
+    "supported": 186,
+    "retained": 170,
+    "errors": {
+      "compression": 7,
+      "generator": 8,
+      "retrieval": 5
+    },
+    "mean_tokens": 114.75,
+    "confusion": {
+      "tp": 41,
+      "tn": 47,
+      "fp": 3,
+      "fn": 9
+    },
+    "retrieval": {
+      "mrr5": 0.8508333333333331,
+      "doc5": 181,
+      "support5": 185
+    },
+    "kinds": {
+      "mc": {
+        "n": 100,
+        "correct": 92,
+        "tokens": 13127,
+        "accuracy": 92.0,
+        "efficiency": 86.62243826877413,
+        "score": 90.38673148063224,
+        "first": 81,
+        "five": 92,
+        "supported": 94,
+        "retained": 82,
+        "errors": {
+          "retrieval": 1,
+          "compression": 5,
+          "generator": 2
+        },
+        "mean_tokens": 131.27
+      },
+      "tf": {
+        "n": 100,
+        "correct": 88,
+        "tokens": 9823,
+        "accuracy": 88.0,
+        "efficiency": 89.6406989865328,
+        "score": 88.49220969595983,
+        "first": 83,
+        "five": 89,
+        "supported": 92,
+        "retained": 88,
+        "errors": {
+          "compression": 2,
+          "generator": 6,
+          "retrieval": 4
+        },
+        "mean_tokens": 98.23
+      }
+    },
+    "sources": {
+      "condition": {
+        "n": 29,
+        "correct": 29,
+        "tokens": 3406,
+        "accuracy": 100.0,
+        "efficiency": 87.85999429712004,
+        "score": 96.357998289136,
+        "first": 27,
+        "five": 29,
+        "supported": 29,
+        "retained": 28,
+        "errors": {},
+        "mean_tokens": 117.44827586206897,
+        "mrr5": 0.9511494252873564,
+        "doc5": 29,
+        "support5": 29
+      },
+      "gloss": {
+        "n": 23,
+        "correct": 19,
+        "tokens": 2162,
+        "accuracy": 82.6086956521739,
+        "efficiency": 90.04237288135593,
+        "score": 84.8387988209285,
+        "first": 21,
+        "five": 22,
+        "supported": 23,
+        "retained": 23,
+        "errors": {
+          "generator": 4
+        },
+        "mean_tokens": 94,
+        "mrr5": 0.9275362318840581,
+        "doc5": 22,
+        "support5": 22
+      },
+      "number": {
+        "n": 41,
+        "correct": 41,
+        "tokens": 5430,
+        "accuracy": 100.0,
+        "efficiency": 86.519364448858,
+        "score": 95.9558093346574,
+        "first": 31,
+        "five": 34,
+        "supported": 37,
+        "retained": 37,
+        "errors": {},
+        "mean_tokens": 132.4390243902439,
+        "mrr5": 0.7865853658536586,
+        "doc5": 34,
+        "support5": 37
+      },
+      "pair": {
+        "n": 30,
+        "correct": 19,
+        "tokens": 4323,
+        "accuracy": 63.333333333333336,
+        "efficiency": 85.50447641082386,
+        "score": 69.98467625658049,
+        "first": 24,
+        "five": 27,
+        "supported": 28,
+        "retained": 13,
+        "errors": {
+          "compression": 7,
+          "retrieval": 2,
+          "generator": 2
+        },
+        "mean_tokens": 144.1,
+        "mrr5": 0.8361111111111111,
+        "doc5": 27,
+        "support5": 28
+      },
+      "rule": {
+        "n": 66,
+        "correct": 61,
+        "tokens": 6344,
+        "accuracy": 92.42424242424242,
+        "efficiency": 89.8404970853885,
+        "score": 91.64911882258625,
+        "first": 51,
+        "five": 59,
+        "supported": 59,
+        "retained": 59,
+        "errors": {
+          "generator": 2,
+          "retrieval": 3
+        },
+        "mean_tokens": 96.12121212121212,
+        "mrr5": 0.8169191919191919,
+        "doc5": 59,
+        "support5": 59
+      },
+      "sequence": {
+        "n": 11,
+        "correct": 11,
+        "tokens": 1285,
+        "accuracy": 100.0,
+        "efficiency": 87.91725434884815,
+        "score": 96.37517630465445,
+        "first": 10,
+        "five": 10,
+        "supported": 10,
+        "retained": 10,
+        "errors": {},
+        "mean_tokens": 116.81818181818181,
+        "mrr5": 0.9090909090909091,
+        "doc5": 10,
+        "support5": 10
+      }
+    },
+    "to30": {
+      "gained": 13,
+      "lost": 2,
+      "p": 0.00738525390625,
+      "ci95": {
+        "accuracy_pp": [
+          2.0100502512562812,
+          9.5
+        ],
+        "score": [
+          1.6442314289106403,
+          6.898543316139133
+        ],
+        "token_savings_pct": [
+          3.7603053808071887,
+          11.196296487979513
+        ]
+      }
+    }
+  },
+  "20c": {
+    "n": 200,
+    "correct": 177,
+    "tokens": 21482,
+    "accuracy": 88.5,
+    "efficiency": 88.78119092133987,
+    "score": 88.58435727640196,
+    "first": 164,
+    "five": 181,
+    "supported": 186,
+    "retained": 159,
+    "errors": {
+      "generator": 6,
+      "retrieval": 4,
+      "compression": 13
+    },
+    "mean_tokens": 107.41,
+    "confusion": {
+      "tp": 41,
+      "tn": 48,
+      "fp": 2,
+      "fn": 9
+    },
+    "retrieval": {
+      "mrr5": 0.8508333333333331,
+      "doc5": 181,
+      "support5": 185
+    },
+    "kinds": {
+      "mc": {
+        "n": 100,
+        "correct": 88,
+        "tokens": 11835,
+        "accuracy": 88.0,
+        "efficiency": 87.77817937729127,
+        "score": 87.93345381318737,
+        "first": 81,
+        "five": 92,
+        "supported": 94,
+        "retained": 73,
+        "errors": {
+          "retrieval": 1,
+          "compression": 10,
+          "generator": 1
+        },
+        "mean_tokens": 118.35
+      },
+      "tf": {
+        "n": 100,
+        "correct": 89,
+        "tokens": 9647,
+        "accuracy": 89.0,
+        "efficiency": 89.80738956332478,
+        "score": 89.24221686899743,
+        "first": 83,
+        "five": 89,
+        "supported": 92,
+        "retained": 86,
+        "errors": {
+          "generator": 5,
+          "compression": 3,
+          "retrieval": 3
+        },
+        "mean_tokens": 96.47
+      }
+    },
+    "sources": {
+      "condition": {
+        "n": 29,
+        "correct": 29,
+        "tokens": 3276,
+        "accuracy": 100.0,
+        "efficiency": 88.26899663396118,
+        "score": 96.48069899018836,
+        "first": 27,
+        "five": 29,
+        "supported": 29,
+        "retained": 27,
+        "errors": {},
+        "mean_tokens": 112.96551724137932,
+        "mrr5": 0.9511494252873564,
+        "doc5": 29,
+        "support5": 29
+      },
+      "gloss": {
+        "n": 23,
+        "correct": 20,
+        "tokens": 2286,
+        "accuracy": 86.95652173913044,
+        "efficiency": 89.53104964279171,
+        "score": 87.72888011022881,
+        "first": 21,
+        "five": 22,
+        "supported": 23,
+        "retained": 23,
+        "errors": {
+          "generator": 3
+        },
+        "mean_tokens": 99.3913043478261,
+        "mrr5": 0.9275362318840581,
+        "doc5": 22,
+        "support5": 22
+      },
+      "number": {
+        "n": 41,
+        "correct": 41,
+        "tokens": 5404,
+        "accuracy": 100.0,
+        "efficiency": 86.57524718040443,
+        "score": 95.97257415412133,
+        "first": 31,
+        "five": 34,
+        "supported": 37,
+        "retained": 37,
+        "errors": {},
+        "mean_tokens": 131.8048780487805,
+        "mrr5": 0.7865853658536586,
+        "doc5": 34,
+        "support5": 37
+      },
+      "pair": {
+        "n": 30,
+        "correct": 16,
+        "tokens": 2972,
+        "accuracy": 53.333333333333336,
+        "efficiency": 89.5616746277044,
+        "score": 64.20183572164466,
+        "first": 24,
+        "five": 27,
+        "supported": 28,
+        "retained": 3,
+        "errors": {
+          "compression": 13,
+          "generator": 1
+        },
+        "mean_tokens": 99.06666666666666,
+        "mrr5": 0.8361111111111111,
+        "doc5": 27,
+        "support5": 28
+      },
+      "rule": {
+        "n": 66,
+        "correct": 61,
+        "tokens": 6402,
+        "accuracy": 92.42424242424242,
+        "efficiency": 89.7571277719113,
+        "score": 91.62410802854308,
+        "first": 51,
+        "five": 59,
+        "supported": 59,
+        "retained": 59,
+        "errors": {
+          "generator": 2,
+          "retrieval": 3
+        },
+        "mean_tokens": 97,
+        "mrr5": 0.8169191919191919,
+        "doc5": 59,
+        "support5": 59
+      },
+      "sequence": {
+        "n": 11,
+        "correct": 10,
+        "tokens": 1142,
+        "accuracy": 90.9090909090909,
+        "efficiency": 89.11551658406405,
+        "score": 90.37101861158285,
+        "first": 10,
+        "five": 10,
+        "supported": 10,
+        "retained": 10,
+        "errors": {
+          "retrieval": 1
+        },
+        "mean_tokens": 103.81818181818181,
+        "mrr5": 0.9090909090909091,
+        "doc5": 10,
+        "support5": 10
+      }
+    },
+    "to30": {
+      "gained": 15,
+      "lost": 1,
+      "p": 0.000518798828125,
+      "ci95": {
+        "accuracy_pp": [
+          3.3175355450236967,
+          11.557788944723619
+        ],
+        "score": [
+          2.3593765466993144,
+          8.123347776841541
+        ],
+        "token_savings_pct": [
+          -0.370662745025516,
+          2.673773519970013
+        ]
+      }
+    }
+  },
+  "21": {
+    "n": 200,
+    "correct": 177,
+    "tokens": 21482,
+    "accuracy": 88.5,
+    "efficiency": 88.78119092133987,
+    "score": 88.58435727640196,
+    "first": 164,
+    "five": 181,
+    "supported": 186,
+    "retained": 159,
+    "errors": {
+      "generator": 5,
+      "compression": 14,
+      "retrieval": 4
+    },
+    "mean_tokens": 107.41,
+    "confusion": {
+      "tp": 41,
+      "tn": 48,
+      "fp": 2,
+      "fn": 9
+    },
+    "retrieval": {
+      "mrr5": 0.8508333333333331,
+      "doc5": 181,
+      "support5": 185
+    },
+    "kinds": {
+      "mc": {
+        "n": 100,
+        "correct": 88,
+        "tokens": 11835,
+        "accuracy": 88.0,
+        "efficiency": 87.77817937729127,
+        "score": 87.93345381318737,
+        "first": 81,
+        "five": 92,
+        "supported": 94,
+        "retained": 73,
+        "errors": {
+          "compression": 11,
+          "retrieval": 1
+        },
+        "mean_tokens": 118.35
+      },
+      "tf": {
+        "n": 100,
+        "correct": 89,
+        "tokens": 9647,
+        "accuracy": 89.0,
+        "efficiency": 89.80738956332478,
+        "score": 89.24221686899743,
+        "first": 83,
+        "five": 89,
+        "supported": 92,
+        "retained": 86,
+        "errors": {
+          "generator": 5,
+          "compression": 3,
+          "retrieval": 3
+        },
+        "mean_tokens": 96.47
+      }
+    },
+    "sources": {
+      "condition": {
+        "n": 29,
+        "correct": 29,
+        "tokens": 3276,
+        "accuracy": 100.0,
+        "efficiency": 88.26899663396118,
+        "score": 96.48069899018836,
+        "first": 27,
+        "five": 29,
+        "supported": 29,
+        "retained": 27,
+        "errors": {},
+        "mean_tokens": 112.96551724137932,
+        "mrr5": 0.9511494252873564,
+        "doc5": 29,
+        "support5": 29
+      },
+      "gloss": {
+        "n": 23,
+        "correct": 21,
+        "tokens": 2286,
+        "accuracy": 91.30434782608695,
+        "efficiency": 89.53104964279171,
+        "score": 90.77235837109838,
+        "first": 21,
+        "five": 22,
+        "supported": 23,
+        "retained": 23,
+        "errors": {
+          "generator": 2
+        },
+        "mean_tokens": 99.3913043478261,
+        "mrr5": 0.9275362318840581,
+        "doc5": 22,
+        "support5": 22
+      },
+      "number": {
+        "n": 41,
+        "correct": 41,
+        "tokens": 5404,
+        "accuracy": 100.0,
+        "efficiency": 86.57524718040443,
+        "score": 95.97257415412133,
+        "first": 31,
+        "five": 34,
+        "supported": 37,
+        "retained": 37,
+        "errors": {},
+        "mean_tokens": 131.8048780487805,
+        "mrr5": 0.7865853658536586,
+        "doc5": 34,
+        "support5": 37
+      },
+      "pair": {
+        "n": 30,
+        "correct": 14,
+        "tokens": 2972,
+        "accuracy": 46.666666666666664,
+        "efficiency": 89.5616746277044,
+        "score": 59.535169054977985,
+        "first": 24,
+        "five": 27,
+        "supported": 28,
+        "retained": 3,
+        "errors": {
+          "compression": 14,
+          "retrieval": 1,
+          "generator": 1
+        },
+        "mean_tokens": 99.06666666666666,
+        "mrr5": 0.8361111111111111,
+        "doc5": 27,
+        "support5": 28
+      },
+      "rule": {
+        "n": 66,
+        "correct": 61,
+        "tokens": 6402,
+        "accuracy": 92.42424242424242,
+        "efficiency": 89.7571277719113,
+        "score": 91.62410802854308,
+        "first": 51,
+        "five": 59,
+        "supported": 59,
+        "retained": 59,
+        "errors": {
+          "generator": 2,
+          "retrieval": 3
+        },
+        "mean_tokens": 97,
+        "mrr5": 0.8169191919191919,
+        "doc5": 59,
+        "support5": 59
+      },
+      "sequence": {
+        "n": 11,
+        "correct": 11,
+        "tokens": 1142,
+        "accuracy": 100.0,
+        "efficiency": 89.11551658406405,
+        "score": 96.73465497521921,
+        "first": 10,
+        "five": 10,
+        "supported": 10,
+        "retained": 10,
+        "errors": {},
+        "mean_tokens": 103.81818181818181,
+        "mrr5": 0.9090909090909091,
+        "doc5": 10,
+        "support5": 10
+      }
+    },
+    "to30": {
+      "gained": 15,
+      "lost": 1,
+      "p": 0.000518798828125,
+      "ci95": {
+        "accuracy_pp": [
+          3.0,
+          11.666666666666666
+        ],
+        "score": [
+          2.1263097480215394,
+          8.18079284197751
+        ],
+        "token_savings_pct": [
+          -0.370662745025516,
+          2.673773519970013
+        ]
+      }
+    }
+  },
+  "22": {
+    "n": 200,
+    "correct": 180,
+    "tokens": 20581,
+    "accuracy": 90.0,
+    "efficiency": 89.20091719531328,
+    "score": 89.76027515859397,
+    "first": 164,
+    "five": 181,
+    "supported": 192,
+    "retained": 160,
+    "errors": {
+      "generator": 9,
+      "compression": 8,
+      "retrieval": 3
+    },
+    "mean_tokens": 102.905,
+    "confusion": {
+      "tp": 42,
+      "tn": 44,
+      "fp": 6,
+      "fn": 8
+    },
+    "retrieval": {
+      "mrr5": 0.8508333333333331,
+      "doc5": 181,
+      "support5": 185
+    },
+    "kinds": {
+      "mc": {
+        "n": 100,
+        "correct": 94,
+        "tokens": 11146,
+        "accuracy": 94.0,
+        "efficiency": 88.40721402866474,
+        "score": 92.32216420859942,
+        "first": 81,
+        "five": 92,
+        "supported": 98,
+        "retained": 75,
+        "errors": {
+          "compression": 4,
+          "generator": 2
+        },
+        "mean_tokens": 111.46
+      },
+      "tf": {
+        "n": 100,
+        "correct": 86,
+        "tokens": 9435,
+        "accuracy": 86.0,
+        "efficiency": 90.00900090009002,
+        "score": 87.202700270027,
+        "first": 83,
+        "five": 89,
+        "supported": 94,
+        "retained": 85,
+        "errors": {
+          "generator": 7,
+          "compression": 4,
+          "retrieval": 3
+        },
+        "mean_tokens": 94.35
+      }
+    },
+    "sources": {
+      "condition": {
+        "n": 29,
+        "correct": 29,
+        "tokens": 3125,
+        "accuracy": 100.0,
+        "efficiency": 88.74887488748875,
+        "score": 96.62466246624663,
+        "first": 27,
+        "five": 29,
+        "supported": 29,
+        "retained": 28,
+        "errors": {},
+        "mean_tokens": 107.75862068965517,
+        "mrr5": 0.9511494252873564,
+        "doc5": 29,
+        "support5": 29
+      },
+      "gloss": {
+        "n": 23,
+        "correct": 20,
+        "tokens": 2276,
+        "accuracy": 86.95652173913044,
+        "efficiency": 89.57207000824704,
+        "score": 87.74118621986541,
+        "first": 21,
+        "five": 22,
+        "supported": 23,
+        "retained": 23,
+        "errors": {
+          "generator": 3
+        },
+        "mean_tokens": 98.95652173913044,
+        "mrr5": 0.9275362318840581,
+        "doc5": 22,
+        "support5": 22
+      },
+      "number": {
+        "n": 41,
+        "correct": 40,
+        "tokens": 5232,
+        "accuracy": 97.5609756097561,
+        "efficiency": 86.9467591437553,
+        "score": 94.37671066995586,
+        "first": 31,
+        "five": 34,
+        "supported": 39,
+        "retained": 39,
+        "errors": {
+          "generator": 1
+        },
+        "mean_tokens": 127.60975609756098,
+        "mrr5": 0.7865853658536586,
+        "doc5": 34,
+        "support5": 37
+      },
+      "pair": {
+        "n": 30,
+        "correct": 22,
+        "tokens": 2744,
+        "accuracy": 73.33333333333333,
+        "efficiency": 90.28466222914601,
+        "score": 78.41873200207714,
+        "first": 24,
+        "five": 27,
+        "supported": 30,
+        "retained": 0,
+        "errors": {
+          "compression": 8
+        },
+        "mean_tokens": 91.46666666666667,
+        "mrr5": 0.8361111111111111,
+        "doc5": 27,
+        "support5": 28
+      },
+      "rule": {
+        "n": 66,
+        "correct": 58,
+        "tokens": 6117,
+        "accuracy": 87.87878787878788,
+        "efficiency": 90.1682819808091,
+        "score": 88.56563610939423,
+        "first": 51,
+        "five": 59,
+        "supported": 60,
+        "retained": 59,
+        "errors": {
+          "generator": 5,
+          "retrieval": 3
+        },
+        "mean_tokens": 92.68181818181819,
+        "mrr5": 0.8169191919191919,
+        "doc5": 59,
+        "support5": 59
+      },
+      "sequence": {
+        "n": 11,
+        "correct": 11,
+        "tokens": 1087,
+        "accuracy": 100.0,
+        "efficiency": 89.58512982657852,
+        "score": 96.87553894797355,
+        "first": 10,
+        "five": 10,
+        "supported": 11,
+        "retained": 11,
+        "errors": {},
+        "mean_tokens": 98.81818181818181,
+        "mrr5": 0.9090909090909091,
+        "doc5": 10,
+        "support5": 10
+      }
+    },
+    "to30": {
+      "gained": 13,
+      "lost": 2,
+      "p": 0.00738525390625,
+      "ci95": {
+        "accuracy_pp": [
+          1.6216216216216217,
+          9.66183574879227
+        ],
+        "score": [
+          1.045818662922715,
+          6.667785509331752
+        ],
+        "token_savings_pct": [
+          -4.691063447981774,
+          -1.8418191901274454
+        ]
+      }
+    }
+  },
+  "23": {
+    "n": 200,
+    "correct": 186,
+    "tokens": 21046,
+    "accuracy": 93.0,
+    "efficiency": 88.98380494749955,
+    "score": 91.79514148424985,
+    "first": 164,
+    "five": 181,
+    "supported": 192,
+    "retained": 157,
+    "errors": {
+      "compression": 8,
+      "generator": 3,
+      "retrieval": 3
+    },
+    "mean_tokens": 105.23,
+    "confusion": {
+      "tp": 43,
+      "tn": 47,
+      "fp": 3,
+      "fn": 7
+    },
+    "retrieval": {
+      "mrr5": 0.8508333333333331,
+      "doc5": 181,
+      "support5": 185
+    },
+    "kinds": {
+      "mc": {
+        "n": 100,
+        "correct": 96,
+        "tokens": 11675,
+        "accuracy": 96.0,
+        "efficiency": 87.92345487457978,
+        "score": 93.57703646237393,
+        "first": 81,
+        "five": 92,
+        "supported": 98,
+        "retained": 71,
+        "errors": {
+          "compression": 4
+        },
+        "mean_tokens": 116.75
+      },
+      "tf": {
+        "n": 100,
+        "correct": 90,
+        "tokens": 9371,
+        "accuracy": 90.0,
+        "efficiency": 90.07004270379672,
+        "score": 90.021012811139,
+        "first": 83,
+        "five": 89,
+        "supported": 94,
+        "retained": 86,
+        "errors": {
+          "compression": 4,
+          "generator": 3,
+          "retrieval": 3
+        },
+        "mean_tokens": 93.71
+      }
+    },
+    "sources": {
+      "condition": {
+        "n": 29,
+        "correct": 29,
+        "tokens": 3303,
+        "accuracy": 100.0,
+        "efficiency": 88.18373698708547,
+        "score": 96.45512109612564,
+        "first": 27,
+        "five": 29,
+        "supported": 29,
+        "retained": 27,
+        "errors": {},
+        "mean_tokens": 113.89655172413794,
+        "mrr5": 0.9511494252873564,
+        "doc5": 29,
+        "support5": 29
+      },
+      "gloss": {
+        "n": 23,
+        "correct": 21,
+        "tokens": 2286,
+        "accuracy": 91.30434782608695,
+        "efficiency": 89.53104964279171,
+        "score": 90.77235837109838,
+        "first": 21,
+        "five": 22,
+        "supported": 23,
+        "retained": 23,
+        "errors": {
+          "generator": 2
+        },
+        "mean_tokens": 99.3913043478261,
+        "mrr5": 0.9275362318840581,
+        "doc5": 22,
+        "support5": 22
+      },
+      "number": {
+        "n": 41,
+        "correct": 41,
+        "tokens": 5404,
+        "accuracy": 100.0,
+        "efficiency": 86.57524718040443,
+        "score": 95.97257415412133,
+        "first": 31,
+        "five": 34,
+        "supported": 39,
+        "retained": 37,
+        "errors": {},
+        "mean_tokens": 131.8048780487805,
+        "mrr5": 0.7865853658536586,
+        "doc5": 34,
+        "support5": 37
+      },
+      "pair": {
+        "n": 30,
+        "correct": 22,
+        "tokens": 2744,
+        "accuracy": 73.33333333333333,
+        "efficiency": 90.28466222914601,
+        "score": 78.41873200207714,
+        "first": 24,
+        "five": 27,
+        "supported": 30,
+        "retained": 0,
+        "errors": {
+          "compression": 8
+        },
+        "mean_tokens": 91.46666666666667,
+        "mrr5": 0.8361111111111111,
+        "doc5": 27,
+        "support5": 28
+      },
+      "rule": {
+        "n": 66,
+        "correct": 62,
+        "tokens": 6167,
+        "accuracy": 93.93939393939394,
+        "efficiency": 90.095877431063,
+        "score": 92.78633898689465,
+        "first": 51,
+        "five": 59,
+        "supported": 60,
+        "retained": 60,
+        "errors": {
+          "generator": 1,
+          "retrieval": 3
+        },
+        "mean_tokens": 93.43939393939394,
+        "mrr5": 0.8169191919191919,
+        "doc5": 59,
+        "support5": 59
+      },
+      "sequence": {
+        "n": 11,
+        "correct": 11,
+        "tokens": 1142,
+        "accuracy": 100.0,
+        "efficiency": 89.11551658406405,
+        "score": 96.73465497521921,
+        "first": 10,
+        "five": 10,
+        "supported": 11,
+        "retained": 10,
+        "errors": {},
+        "mean_tokens": 103.81818181818181,
+        "mrr5": 0.9090909090909091,
+        "doc5": 10,
+        "support5": 10
+      }
+    },
+    "to30": {
+      "gained": 7,
+      "lost": 2,
+      "p": 0.1796875,
+      "ci95": {
+        "accuracy_pp": [
+          -0.926142263759086,
+          6.435696681256104
+        ],
+        "score": [
+          -0.6682025509829888,
+          4.48119682296989
+        ],
+        "token_savings_pct": [
+          -2.1371902988392777,
+          0.5396828678574497
+        ]
+      }
+    }
+  },
+  "24": {
+    "n": 200,
+    "correct": 182,
+    "tokens": 20142,
+    "accuracy": 91.0,
+    "efficiency": 89.40686434349065,
+    "score": 90.52205930304719,
+    "first": 164,
+    "five": 181,
+    "supported": 192,
+    "retained": 121,
+    "errors": {
+      "retrieval": 1,
+      "compression": 12,
+      "generator": 5
+    },
+    "mean_tokens": 100.71,
+    "confusion": {
+      "tp": 49,
+      "tn": 43,
+      "fp": 7,
+      "fn": 1
+    },
+    "retrieval": {
+      "mrr5": 0.8508333333333331,
+      "doc5": 181,
+      "support5": 185
+    },
+    "kinds": {
+      "mc": {
+        "n": 100,
+        "correct": 90,
+        "tokens": 10880,
+        "accuracy": 90.0,
+        "efficiency": 88.65248226950355,
+        "score": 89.59574468085106,
+        "first": 81,
+        "five": 92,
+        "supported": 98,
+        "retained": 40,
+        "errors": {
+          "compression": 8,
+          "generator": 2
+        },
+        "mean_tokens": 108.8
+      },
+      "tf": {
+        "n": 100,
+        "correct": 92,
+        "tokens": 9262,
+        "accuracy": 92.0,
+        "efficiency": 90.17419532791581,
+        "score": 91.45225859837473,
+        "first": 83,
+        "five": 89,
+        "supported": 94,
+        "retained": 81,
+        "errors": {
+          "retrieval": 1,
+          "compression": 4,
+          "generator": 3
+        },
+        "mean_tokens": 92.62
+      }
+    },
+    "sources": {
+      "condition": {
+        "n": 29,
+        "correct": 29,
+        "tokens": 3044,
+        "accuracy": 100.0,
+        "efficiency": 89.00844948364266,
+        "score": 96.7025348450928,
+        "first": 27,
+        "five": 29,
+        "supported": 29,
+        "retained": 11,
+        "errors": {},
+        "mean_tokens": 104.96551724137932,
+        "mrr5": 0.9511494252873564,
+        "doc5": 29,
+        "support5": 29
+      },
+      "gloss": {
+        "n": 23,
+        "correct": 19,
+        "tokens": 2163,
+        "accuracy": 82.6086956521739,
+        "efficiency": 90.038225947589,
+        "score": 84.83755474079842,
+        "first": 21,
+        "five": 22,
+        "supported": 23,
+        "retained": 15,
+        "errors": {
+          "compression": 2,
+          "generator": 2
+        },
+        "mean_tokens": 94.04347826086956,
+        "mrr5": 0.9275362318840581,
+        "doc5": 22,
+        "support5": 22
+      },
+      "number": {
+        "n": 41,
+        "correct": 39,
+        "tokens": 5168,
+        "accuracy": 95.1219512195122,
+        "efficiency": 87.0858113848768,
+        "score": 92.71110926912158,
+        "first": 31,
+        "five": 34,
+        "supported": 39,
+        "retained": 38,
+        "errors": {
+          "generator": 2
+        },
+        "mean_tokens": 126.04878048780488,
+        "mrr5": 0.7865853658536586,
+        "doc5": 34,
+        "support5": 37
+      },
+      "pair": {
+        "n": 30,
+        "correct": 23,
+        "tokens": 2790,
+        "accuracy": 76.66666666666667,
+        "efficiency": 90.13785790031814,
+        "score": 80.70802403676211,
+        "first": 24,
+        "five": 27,
+        "supported": 30,
+        "retained": 0,
+        "errors": {
+          "compression": 7
+        },
+        "mean_tokens": 93,
+        "mrr5": 0.8361111111111111,
+        "doc5": 27,
+        "support5": 28
+      },
+      "rule": {
+        "n": 66,
+        "correct": 64,
+        "tokens": 5947,
+        "accuracy": 96.96969696969697,
+        "efficiency": 90.41533031411672,
+        "score": 95.00338697302288,
+        "first": 51,
+        "five": 59,
+        "supported": 60,
+        "retained": 54,
+        "errors": {
+          "retrieval": 1,
+          "generator": 1
+        },
+        "mean_tokens": 90.10606060606061,
+        "mrr5": 0.8169191919191919,
+        "doc5": 59,
+        "support5": 59
+      },
+      "sequence": {
+        "n": 11,
+        "correct": 8,
+        "tokens": 1030,
+        "accuracy": 72.72727272727273,
+        "efficiency": 90.07707129094412,
+        "score": 77.93221229637415,
+        "first": 10,
+        "five": 10,
+        "supported": 11,
+        "retained": 3,
+        "errors": {
+          "compression": 3
+        },
+        "mean_tokens": 93.63636363636364,
+        "mrr5": 0.9090909090909091,
+        "doc5": 10,
+        "support5": 10
+      }
+    },
+    "to30": {
+      "gained": 13,
+      "lost": 4,
+      "p": 0.049041748046875,
+      "ci95": {
+        "accuracy_pp": [
+          0.6368418930903814,
+          8.287292817679559
+        ],
+        "score": [
+          0.285544703418635,
+          5.630383104112503
+        ],
+        "token_savings_pct": [
+          -7.254516067518024,
+          -3.851457122482837
+        ]
+      }
+    }
+  },
+  "25": {
+    "n": 200,
+    "correct": 188,
+    "tokens": 21246,
+    "accuracy": 94.0,
+    "efficiency": 88.89074804178911,
+    "score": 92.46722441253672,
+    "first": 164,
+    "five": 181,
+    "supported": 192,
+    "retained": 160,
+    "errors": {
+      "compression": 6,
+      "generator": 3,
+      "retrieval": 3
+    },
+    "mean_tokens": 106.23,
+    "confusion": {
+      "tp": 45,
+      "tn": 47,
+      "fp": 3,
+      "fn": 5
+    },
+    "retrieval": {
+      "mrr5": 0.8508333333333331,
+      "doc5": 181,
+      "support5": 185
+    },
+    "kinds": {
+      "mc": {
+        "n": 100,
+        "correct": 96,
+        "tokens": 11848,
+        "accuracy": 96.0,
+        "efficiency": 87.76639682801917,
+        "score": 93.52991904840573,
+        "first": 81,
+        "five": 92,
+        "supported": 98,
+        "retained": 74,
+        "errors": {
+          "compression": 4
+        },
+        "mean_tokens": 118.48
+      },
+      "tf": {
+        "n": 100,
+        "correct": 92,
+        "tokens": 9398,
+        "accuracy": 92.0,
+        "efficiency": 90.04428059916523,
+        "score": 91.41328417974955,
+        "first": 83,
+        "five": 89,
+        "supported": 94,
+        "retained": 86,
+        "errors": {
+          "compression": 2,
+          "generator": 3,
+          "retrieval": 3
+        },
+        "mean_tokens": 93.98
+      }
+    },
+    "sources": {
+      "condition": {
+        "n": 29,
+        "correct": 29,
+        "tokens": 3310,
+        "accuracy": 100.0,
+        "efficiency": 88.16165951359085,
+        "score": 96.44849785407726,
+        "first": 27,
+        "five": 29,
+        "supported": 29,
+        "retained": 28,
+        "errors": {},
+        "mean_tokens": 114.13793103448276,
+        "mrr5": 0.9511494252873564,
+        "doc5": 29,
+        "support5": 29
+      },
+      "gloss": {
+        "n": 23,
+        "correct": 21,
+        "tokens": 2373,
+        "accuracy": 91.30434782608695,
+        "efficiency": 89.1757514938649,
+        "score": 90.66576892642033,
+        "first": 21,
+        "five": 22,
+        "supported": 23,
+        "retained": 23,
+        "errors": {
+          "generator": 2
+        },
+        "mean_tokens": 103.17391304347827,
+        "mrr5": 0.9275362318840581,
+        "doc5": 22,
+        "support5": 22
+      },
+      "number": {
+        "n": 41,
+        "correct": 41,
+        "tokens": 5437,
+        "accuracy": 100.0,
+        "efficiency": 86.50433142204682,
+        "score": 95.95129942661404,
+        "first": 31,
+        "five": 34,
+        "supported": 39,
+        "retained": 39,
+        "errors": {},
+        "mean_tokens": 132.609756097561,
+        "mrr5": 0.7865853658536586,
+        "doc5": 34,
+        "support5": 37
+      },
+      "pair": {
+        "n": 30,
+        "correct": 24,
+        "tokens": 2791,
+        "accuracy": 80.0,
+        "efficiency": 90.13467180375385,
+        "score": 83.04040154112616,
+        "first": 24,
+        "five": 27,
+        "supported": 30,
+        "retained": 0,
+        "errors": {
+          "compression": 6
+        },
+        "mean_tokens": 93.03333333333333,
+        "mrr5": 0.8361111111111111,
+        "doc5": 27,
+        "support5": 28
+      },
+      "rule": {
+        "n": 66,
+        "correct": 62,
+        "tokens": 6193,
+        "accuracy": 93.93939393939394,
+        "efficiency": 90.05827300017658,
+        "score": 92.77505765762872,
+        "first": 51,
+        "five": 59,
+        "supported": 60,
+        "retained": 60,
+        "errors": {
+          "generator": 1,
+          "retrieval": 3
+        },
+        "mean_tokens": 93.83333333333333,
+        "mrr5": 0.8169191919191919,
+        "doc5": 59,
+        "support5": 59
+      },
+      "sequence": {
+        "n": 11,
+        "correct": 11,
+        "tokens": 1142,
+        "accuracy": 100.0,
+        "efficiency": 89.11551658406405,
+        "score": 96.73465497521921,
+        "first": 10,
+        "five": 10,
+        "supported": 11,
+        "retained": 10,
+        "errors": {},
+        "mean_tokens": 103.81818181818181,
+        "mrr5": 0.9090909090909091,
+        "doc5": 10,
+        "support5": 10
+      }
+    },
+    "to30": {
+      "gained": 3,
+      "lost": 0,
+      "p": 0.25,
+      "ci95": {
+        "accuracy_pp": [
+          0.0,
+          3.3980582524271843
+        ],
+        "score": [
+          0.006134190767012663,
+          2.368057041428131
+        ],
+        "token_savings_pct": [
+          -0.5536508119990518,
+          0.7753722378213492
+        ]
+      }
+    }
+  },
+  "26": {
+    "n": 200,
+    "correct": 186,
+    "tokens": 21130,
+    "accuracy": 93.0,
+    "efficiency": 88.94469732642703,
+    "score": 91.78340919792811,
+    "first": 173,
+    "five": 188,
+    "supported": 191,
+    "retained": 160,
+    "errors": {
+      "compression": 8,
+      "generator": 2,
+      "retrieval": 4
+    },
+    "mean_tokens": 105.65,
+    "confusion": {
+      "tp": 44,
+      "tn": 46,
+      "fp": 4,
+      "fn": 6
+    },
+    "retrieval": {
+      "mrr5": 0.8916666666666667,
+      "doc5": 188,
+      "support5": 191
+    },
+    "kinds": {
+      "mc": {
+        "n": 100,
+        "correct": 96,
+        "tokens": 11781,
+        "accuracy": 96.0,
+        "efficiency": 87.82715615668364,
+        "score": 93.54814684700509,
+        "first": 88,
+        "five": 98,
+        "supported": 99,
+        "retained": 76,
+        "errors": {
+          "compression": 4
+        },
+        "mean_tokens": 117.81
+      },
+      "tf": {
+        "n": 100,
+        "correct": 90,
+        "tokens": 9349,
+        "accuracy": 90.0,
+        "efficiency": 90.09104495013196,
+        "score": 90.02731348503958,
+        "first": 85,
+        "five": 90,
+        "supported": 92,
+        "retained": 84,
+        "errors": {
+          "compression": 4,
+          "generator": 2,
+          "retrieval": 4
+        },
+        "mean_tokens": 93.49
+      }
+    },
+    "sources": {
+      "condition": {
+        "n": 29,
+        "correct": 29,
+        "tokens": 3310,
+        "accuracy": 100.0,
+        "efficiency": 88.16165951359085,
+        "score": 96.44849785407726,
+        "first": 27,
+        "five": 29,
+        "supported": 29,
+        "retained": 28,
+        "errors": {},
+        "mean_tokens": 114.13793103448276,
+        "mrr5": 0.9482758620689655,
+        "doc5": 29,
+        "support5": 29
+      },
+      "gloss": {
+        "n": 23,
+        "correct": 21,
+        "tokens": 2349,
+        "accuracy": 91.30434782608695,
+        "efficiency": 89.27348280743414,
+        "score": 90.6950883204911,
+        "first": 21,
+        "five": 22,
+        "supported": 22,
+        "retained": 22,
+        "errors": {
+          "retrieval": 1,
+          "generator": 1
+        },
+        "mean_tokens": 102.1304347826087,
+        "mrr5": 0.9275362318840581,
+        "doc5": 22,
+        "support5": 22
+      },
+      "number": {
+        "n": 41,
+        "correct": 41,
+        "tokens": 5357,
+        "accuracy": 100.0,
+        "efficiency": 86.67644937448704,
+        "score": 96.00293481234611,
+        "first": 36,
+        "five": 40,
+        "supported": 41,
+        "retained": 41,
+        "errors": {},
+        "mean_tokens": 130.65853658536585,
+        "mrr5": 0.9166666666666665,
+        "doc5": 40,
+        "support5": 41
+      },
+      "pair": {
+        "n": 30,
+        "correct": 22,
+        "tokens": 2792,
+        "accuracy": 73.33333333333333,
+        "efficiency": 90.13148593241905,
+        "score": 78.37277911305904,
+        "first": 28,
+        "five": 28,
+        "supported": 30,
+        "retained": 0,
+        "errors": {
+          "compression": 8
+        },
+        "mean_tokens": 93.06666666666666,
+        "mrr5": 0.9333333333333333,
+        "doc5": 28,
+        "support5": 30
+      },
+      "rule": {
+        "n": 66,
+        "correct": 62,
+        "tokens": 6180,
+        "accuracy": 93.93939393939394,
+        "efficiency": 90.07707129094412,
+        "score": 92.78069714485899,
+        "first": 51,
+        "five": 59,
+        "supported": 59,
+        "retained": 59,
+        "errors": {
+          "generator": 1,
+          "retrieval": 3
+        },
+        "mean_tokens": 93.63636363636364,
+        "mrr5": 0.816919191919192,
+        "doc5": 59,
+        "support5": 59
+      },
+      "sequence": {
+        "n": 11,
+        "correct": 11,
+        "tokens": 1142,
+        "accuracy": 100.0,
+        "efficiency": 89.11551658406405,
+        "score": 96.73465497521921,
+        "first": 10,
+        "five": 10,
+        "supported": 10,
+        "retained": 10,
+        "errors": {},
+        "mean_tokens": 103.81818181818181,
+        "mrr5": 0.9090909090909091,
+        "doc5": 10,
+        "support5": 10
+      }
+    },
+    "to30": {
+      "gained": 5,
+      "lost": 0,
+      "p": 0.0625,
+      "ci95": {
+        "accuracy_pp": [
+          0.546448087431694,
+          4.7368421052631575
+        ],
+        "score": [
+          0.3749636400937374,
+          3.292516185218455
+        ],
+        "token_savings_pct": [
+          -1.0507897598032456,
+          -0.06818458343713144
+        ]
+      }
+    }
+  },
+  "27": {
+    "n": 200,
+    "correct": 187,
+    "tokens": 21161,
+    "accuracy": 93.5,
+    "efficiency": 88.93027343443485,
+    "score": 92.12908203033047,
+    "first": 170,
+    "five": 187,
+    "supported": 194,
+    "retained": 162,
+    "errors": {
+      "compression": 7,
+      "generator": 3,
+      "retrieval": 3
+    },
+    "mean_tokens": 105.805,
+    "confusion": {
+      "tp": 44,
+      "tn": 47,
+      "fp": 3,
+      "fn": 6
+    },
+    "retrieval": {
+      "mrr5": 0.8808333333333331,
+      "doc5": 187,
+      "support5": 191
+    },
+    "kinds": {
+      "mc": {
+        "n": 100,
+        "correct": 96,
+        "tokens": 11768,
+        "accuracy": 96.0,
+        "efficiency": 87.83895502645503,
+        "score": 93.5516865079365,
+        "first": 85,
+        "five": 96,
+        "supported": 100,
+        "retained": 76,
+        "errors": {
+          "compression": 4
+        },
+        "mean_tokens": 117.68
+      },
+      "tf": {
+        "n": 100,
+        "correct": 91,
+        "tokens": 9393,
+        "accuracy": 91.0,
+        "efficiency": 90.04905024737003,
+        "score": 90.714715074211,
+        "first": 85,
+        "five": 91,
+        "supported": 94,
+        "retained": 86,
+        "errors": {
+          "compression": 3,
+          "generator": 3,
+          "retrieval": 3
+        },
+        "mean_tokens": 93.93
+      }
+    },
+    "sources": {
+      "condition": {
+        "n": 29,
+        "correct": 29,
+        "tokens": 3310,
+        "accuracy": 100.0,
+        "efficiency": 88.16165951359085,
+        "score": 96.44849785407726,
+        "first": 27,
+        "five": 29,
+        "supported": 29,
+        "retained": 28,
+        "errors": {},
+        "mean_tokens": 114.13793103448276,
+        "mrr5": 0.9511494252873564,
+        "doc5": 29,
+        "support5": 29
+      },
+      "gloss": {
+        "n": 23,
+        "correct": 21,
+        "tokens": 2373,
+        "accuracy": 91.30434782608695,
+        "efficiency": 89.1757514938649,
+        "score": 90.66576892642033,
+        "first": 21,
+        "five": 22,
+        "supported": 23,
+        "retained": 23,
+        "errors": {
+          "generator": 2
+        },
+        "mean_tokens": 103.17391304347827,
+        "mrr5": 0.9275362318840581,
+        "doc5": 22,
+        "support5": 22
+      },
+      "number": {
+        "n": 41,
+        "correct": 41,
+        "tokens": 5357,
+        "accuracy": 100.0,
+        "efficiency": 86.67644937448704,
+        "score": 96.00293481234611,
+        "first": 34,
+        "five": 37,
+        "supported": 41,
+        "retained": 41,
+        "errors": {},
+        "mean_tokens": 130.65853658536585,
+        "mrr5": 0.8597560975609756,
+        "doc5": 37,
+        "support5": 41
+      },
+      "pair": {
+        "n": 30,
+        "correct": 23,
+        "tokens": 2786,
+        "accuracy": 76.66666666666667,
+        "efficiency": 90.15060453934808,
+        "score": 80.71184802847108,
+        "first": 27,
+        "five": 30,
+        "supported": 30,
+        "retained": 0,
+        "errors": {
+          "compression": 7
+        },
+        "mean_tokens": 92.86666666666666,
+        "mrr5": 0.9361111111111112,
+        "doc5": 30,
+        "support5": 30
+      },
+      "rule": {
+        "n": 66,
+        "correct": 62,
+        "tokens": 6193,
+        "accuracy": 93.93939393939394,
+        "efficiency": 90.05827300017658,
+        "score": 92.77505765762872,
+        "first": 51,
+        "five": 59,
+        "supported": 60,
+        "retained": 60,
+        "errors": {
+          "generator": 1,
+          "retrieval": 3
+        },
+        "mean_tokens": 93.83333333333333,
+        "mrr5": 0.8169191919191919,
+        "doc5": 59,
+        "support5": 59
+      },
+      "sequence": {
+        "n": 11,
+        "correct": 11,
+        "tokens": 1142,
+        "accuracy": 100.0,
+        "efficiency": 89.11551658406405,
+        "score": 96.73465497521921,
+        "first": 10,
+        "five": 10,
+        "supported": 11,
+        "retained": 10,
+        "errors": {},
+        "mean_tokens": 103.81818181818181,
+        "mrr5": 0.9090909090909091,
+        "doc5": 10,
+        "support5": 10
+      }
+    },
+    "to30": {
+      "gained": 4,
+      "lost": 0,
+      "p": 0.125,
+      "ci95": {
+        "accuracy_pp": [
+          0.4716981132075472,
+          4.022988505747127
+        ],
+        "score": [
+          0.3240537169058956,
+          2.7997299938015003
+        ],
+        "token_savings_pct": [
+          -0.7042941795413836,
+          -0.08935142064021559
+        ]
+      }
+    }
+  },
+  "28": {
+    "n": 200,
+    "correct": 187,
+    "tokens": 21161,
+    "accuracy": 93.5,
+    "efficiency": 88.93027343443485,
+    "score": 92.12908203033047,
+    "first": 170,
+    "five": 187,
+    "supported": 194,
+    "retained": 162,
+    "errors": {
+      "compression": 7,
+      "generator": 3,
+      "retrieval": 3
+    },
+    "mean_tokens": 105.805,
+    "confusion": {
+      "tp": 44,
+      "tn": 47,
+      "fp": 3,
+      "fn": 6
+    },
+    "retrieval": {
+      "mrr5": 0.8808333333333331,
+      "doc5": 187,
+      "support5": 191
+    },
+    "kinds": {
+      "mc": {
+        "n": 100,
+        "correct": 96,
+        "tokens": 11768,
+        "accuracy": 96.0,
+        "efficiency": 87.83895502645503,
+        "score": 93.5516865079365,
+        "first": 85,
+        "five": 96,
+        "supported": 100,
+        "retained": 76,
+        "errors": {
+          "compression": 4
+        },
+        "mean_tokens": 117.68
+      },
+      "tf": {
+        "n": 100,
+        "correct": 91,
+        "tokens": 9393,
+        "accuracy": 91.0,
+        "efficiency": 90.04905024737003,
+        "score": 90.714715074211,
+        "first": 85,
+        "five": 91,
+        "supported": 94,
+        "retained": 86,
+        "errors": {
+          "compression": 3,
+          "generator": 3,
+          "retrieval": 3
+        },
+        "mean_tokens": 93.93
+      }
+    },
+    "sources": {
+      "condition": {
+        "n": 29,
+        "correct": 29,
+        "tokens": 3310,
+        "accuracy": 100.0,
+        "efficiency": 88.16165951359085,
+        "score": 96.44849785407726,
+        "first": 27,
+        "five": 29,
+        "supported": 29,
+        "retained": 28,
+        "errors": {},
+        "mean_tokens": 114.13793103448276,
+        "mrr5": 0.9511494252873564,
+        "doc5": 29,
+        "support5": 29
+      },
+      "gloss": {
+        "n": 23,
+        "correct": 21,
+        "tokens": 2373,
+        "accuracy": 91.30434782608695,
+        "efficiency": 89.1757514938649,
+        "score": 90.66576892642033,
+        "first": 21,
+        "five": 22,
+        "supported": 23,
+        "retained": 23,
+        "errors": {
+          "generator": 2
+        },
+        "mean_tokens": 103.17391304347827,
+        "mrr5": 0.9275362318840581,
+        "doc5": 22,
+        "support5": 22
+      },
+      "number": {
+        "n": 41,
+        "correct": 41,
+        "tokens": 5357,
+        "accuracy": 100.0,
+        "efficiency": 86.67644937448704,
+        "score": 96.00293481234611,
+        "first": 34,
+        "five": 37,
+        "supported": 41,
+        "retained": 41,
+        "errors": {},
+        "mean_tokens": 130.65853658536585,
+        "mrr5": 0.8597560975609756,
+        "doc5": 37,
+        "support5": 41
+      },
+      "pair": {
+        "n": 30,
+        "correct": 23,
+        "tokens": 2786,
+        "accuracy": 76.66666666666667,
+        "efficiency": 90.15060453934808,
+        "score": 80.71184802847108,
+        "first": 27,
+        "five": 30,
+        "supported": 30,
+        "retained": 0,
+        "errors": {
+          "compression": 7
+        },
+        "mean_tokens": 92.86666666666666,
+        "mrr5": 0.9361111111111112,
+        "doc5": 30,
+        "support5": 30
+      },
+      "rule": {
+        "n": 66,
+        "correct": 62,
+        "tokens": 6193,
+        "accuracy": 93.93939393939394,
+        "efficiency": 90.05827300017658,
+        "score": 92.77505765762872,
+        "first": 51,
+        "five": 59,
+        "supported": 60,
+        "retained": 60,
+        "errors": {
+          "generator": 1,
+          "retrieval": 3
+        },
+        "mean_tokens": 93.83333333333333,
+        "mrr5": 0.8169191919191919,
+        "doc5": 59,
+        "support5": 59
+      },
+      "sequence": {
+        "n": 11,
+        "correct": 11,
+        "tokens": 1142,
+        "accuracy": 100.0,
+        "efficiency": 89.11551658406405,
+        "score": 96.73465497521921,
+        "first": 10,
+        "five": 10,
+        "supported": 11,
+        "retained": 10,
+        "errors": {},
+        "mean_tokens": 103.81818181818181,
+        "mrr5": 0.9090909090909091,
+        "doc5": 10,
+        "support5": 10
+      }
+    },
+    "to30": {
+      "gained": 4,
+      "lost": 0,
+      "p": 0.125,
+      "ci95": {
+        "accuracy_pp": [
+          0.4716981132075472,
+          4.022988505747127
+        ],
+        "score": [
+          0.3240537169058956,
+          2.7997299938015003
+        ],
+        "token_savings_pct": [
+          -0.7042941795413836,
+          -0.08935142064021559
+        ]
+      }
+    }
+  },
+  "28s": {
+    "n": 200,
+    "correct": 187,
+    "tokens": 21161,
+    "accuracy": 93.5,
+    "efficiency": 88.93027343443485,
+    "score": 92.12908203033047,
+    "first": 170,
+    "five": 187,
+    "supported": 194,
+    "retained": 162,
+    "errors": {
+      "compression": 7,
+      "generator": 3,
+      "retrieval": 3
+    },
+    "mean_tokens": 105.805,
+    "confusion": {
+      "tp": 44,
+      "tn": 47,
+      "fp": 3,
+      "fn": 6
+    },
+    "retrieval": {
+      "mrr5": 0.8808333333333331,
+      "doc5": 187,
+      "support5": 191
+    },
+    "kinds": {
+      "mc": {
+        "n": 100,
+        "correct": 96,
+        "tokens": 11768,
+        "accuracy": 96.0,
+        "efficiency": 87.83895502645503,
+        "score": 93.5516865079365,
+        "first": 85,
+        "five": 96,
+        "supported": 100,
+        "retained": 76,
+        "errors": {
+          "compression": 4
+        },
+        "mean_tokens": 117.68
+      },
+      "tf": {
+        "n": 100,
+        "correct": 91,
+        "tokens": 9393,
+        "accuracy": 91.0,
+        "efficiency": 90.04905024737003,
+        "score": 90.714715074211,
+        "first": 85,
+        "five": 91,
+        "supported": 94,
+        "retained": 86,
+        "errors": {
+          "compression": 3,
+          "generator": 3,
+          "retrieval": 3
+        },
+        "mean_tokens": 93.93
+      }
+    },
+    "sources": {
+      "condition": {
+        "n": 29,
+        "correct": 29,
+        "tokens": 3310,
+        "accuracy": 100.0,
+        "efficiency": 88.16165951359085,
+        "score": 96.44849785407726,
+        "first": 27,
+        "five": 29,
+        "supported": 29,
+        "retained": 28,
+        "errors": {},
+        "mean_tokens": 114.13793103448276,
+        "mrr5": 0.9511494252873564,
+        "doc5": 29,
+        "support5": 29
+      },
+      "gloss": {
+        "n": 23,
+        "correct": 21,
+        "tokens": 2373,
+        "accuracy": 91.30434782608695,
+        "efficiency": 89.1757514938649,
+        "score": 90.66576892642033,
+        "first": 21,
+        "five": 22,
+        "supported": 23,
+        "retained": 23,
+        "errors": {
+          "generator": 2
+        },
+        "mean_tokens": 103.17391304347827,
+        "mrr5": 0.9275362318840581,
+        "doc5": 22,
+        "support5": 22
+      },
+      "number": {
+        "n": 41,
+        "correct": 41,
+        "tokens": 5357,
+        "accuracy": 100.0,
+        "efficiency": 86.67644937448704,
+        "score": 96.00293481234611,
+        "first": 34,
+        "five": 37,
+        "supported": 41,
+        "retained": 41,
+        "errors": {},
+        "mean_tokens": 130.65853658536585,
+        "mrr5": 0.8597560975609756,
+        "doc5": 37,
+        "support5": 41
+      },
+      "pair": {
+        "n": 30,
+        "correct": 23,
+        "tokens": 2786,
+        "accuracy": 76.66666666666667,
+        "efficiency": 90.15060453934808,
+        "score": 80.71184802847108,
+        "first": 27,
+        "five": 30,
+        "supported": 30,
+        "retained": 0,
+        "errors": {
+          "compression": 7
+        },
+        "mean_tokens": 92.86666666666666,
+        "mrr5": 0.9361111111111112,
+        "doc5": 30,
+        "support5": 30
+      },
+      "rule": {
+        "n": 66,
+        "correct": 62,
+        "tokens": 6193,
+        "accuracy": 93.93939393939394,
+        "efficiency": 90.05827300017658,
+        "score": 92.77505765762872,
+        "first": 51,
+        "five": 59,
+        "supported": 60,
+        "retained": 60,
+        "errors": {
+          "generator": 1,
+          "retrieval": 3
+        },
+        "mean_tokens": 93.83333333333333,
+        "mrr5": 0.8169191919191919,
+        "doc5": 59,
+        "support5": 59
+      },
+      "sequence": {
+        "n": 11,
+        "correct": 11,
+        "tokens": 1142,
+        "accuracy": 100.0,
+        "efficiency": 89.11551658406405,
+        "score": 96.73465497521921,
+        "first": 10,
+        "five": 10,
+        "supported": 11,
+        "retained": 10,
+        "errors": {},
+        "mean_tokens": 103.81818181818181,
+        "mrr5": 0.9090909090909091,
+        "doc5": 10,
+        "support5": 10
+      }
+    },
+    "to30": {
+      "gained": 4,
+      "lost": 0,
+      "p": 0.125,
+      "ci95": {
+        "accuracy_pp": [
+          0.4716981132075472,
+          4.022988505747127
+        ],
+        "score": [
+          0.3240537169058956,
+          2.7997299938015003
+        ],
+        "token_savings_pct": [
+          -0.7042941795413836,
+          -0.08935142064021559
+        ]
+      }
+    }
+  },
+  "29": {
+    "n": 200,
+    "correct": 189,
+    "tokens": 21183,
+    "accuracy": 94.5,
+    "efficiency": 88.92003996171208,
+    "score": 92.82601198851361,
+    "first": 170,
+    "five": 187,
+    "supported": 194,
+    "retained": 162,
+    "errors": {
+      "compression": 7,
+      "generator": 1,
+      "retrieval": 3
+    },
+    "mean_tokens": 105.915,
+    "confusion": {
+      "tp": 44,
+      "tn": 49,
+      "fp": 1,
+      "fn": 6
+    },
+    "retrieval": {
+      "mrr5": 0.8808333333333331,
+      "doc5": 187,
+      "support5": 191
+    },
+    "kinds": {
+      "mc": {
+        "n": 100,
+        "correct": 96,
+        "tokens": 11768,
+        "accuracy": 96.0,
+        "efficiency": 87.83895502645503,
+        "score": 93.5516865079365,
+        "first": 85,
+        "five": 96,
+        "supported": 100,
+        "retained": 76,
+        "errors": {
+          "compression": 4
+        },
+        "mean_tokens": 117.68
+      },
+      "tf": {
+        "n": 100,
+        "correct": 93,
+        "tokens": 9415,
+        "accuracy": 93.0,
+        "efficiency": 90.02806757400836,
+        "score": 92.1084202722025,
+        "first": 85,
+        "five": 91,
+        "supported": 94,
+        "retained": 86,
+        "errors": {
+          "compression": 3,
+          "generator": 1,
+          "retrieval": 3
+        },
+        "mean_tokens": 94.15
+      }
+    },
+    "sources": {
+      "condition": {
+        "n": 29,
+        "correct": 29,
+        "tokens": 3310,
+        "accuracy": 100.0,
+        "efficiency": 88.16165951359085,
+        "score": 96.44849785407726,
+        "first": 27,
+        "five": 29,
+        "supported": 29,
+        "retained": 28,
+        "errors": {},
+        "mean_tokens": 114.13793103448276,
+        "mrr5": 0.9511494252873564,
+        "doc5": 29,
+        "support5": 29
+      },
+      "gloss": {
+        "n": 23,
+        "correct": 23,
+        "tokens": 2375,
+        "accuracy": 100.0,
+        "efficiency": 89.16761687571265,
+        "score": 96.7502850627138,
+        "first": 21,
+        "five": 22,
+        "supported": 23,
+        "retained": 23,
+        "errors": {},
+        "mean_tokens": 103.26086956521739,
+        "mrr5": 0.9275362318840581,
+        "doc5": 22,
+        "support5": 22
+      },
+      "number": {
+        "n": 41,
+        "correct": 41,
+        "tokens": 5357,
+        "accuracy": 100.0,
+        "efficiency": 86.67644937448704,
+        "score": 96.00293481234611,
+        "first": 34,
+        "five": 37,
+        "supported": 41,
+        "retained": 41,
+        "errors": {},
+        "mean_tokens": 130.65853658536585,
+        "mrr5": 0.8597560975609756,
+        "doc5": 37,
+        "support5": 41
+      },
+      "pair": {
+        "n": 30,
+        "correct": 23,
+        "tokens": 2786,
+        "accuracy": 76.66666666666667,
+        "efficiency": 90.15060453934808,
+        "score": 80.71184802847108,
+        "first": 27,
+        "five": 30,
+        "supported": 30,
+        "retained": 0,
+        "errors": {
+          "compression": 7
+        },
+        "mean_tokens": 92.86666666666666,
+        "mrr5": 0.9361111111111112,
+        "doc5": 30,
+        "support5": 30
+      },
+      "rule": {
+        "n": 66,
+        "correct": 62,
+        "tokens": 6193,
+        "accuracy": 93.93939393939394,
+        "efficiency": 90.05827300017658,
+        "score": 92.77505765762872,
+        "first": 51,
+        "five": 59,
+        "supported": 60,
+        "retained": 60,
+        "errors": {
+          "generator": 1,
+          "retrieval": 3
+        },
+        "mean_tokens": 93.83333333333333,
+        "mrr5": 0.8169191919191919,
+        "doc5": 59,
+        "support5": 59
+      },
+      "sequence": {
+        "n": 11,
+        "correct": 11,
+        "tokens": 1162,
+        "accuracy": 100.0,
+        "efficiency": 88.94596651445967,
+        "score": 96.6837899543379,
+        "first": 10,
+        "five": 10,
+        "supported": 11,
+        "retained": 10,
+        "errors": {},
+        "mean_tokens": 105.63636363636364,
+        "mrr5": 0.9090909090909091,
+        "doc5": 10,
+        "support5": 10
+      }
+    },
+    "to30": {
+      "gained": 2,
+      "lost": 0,
+      "p": 0.5,
+      "ci95": {
+        "accuracy_pp": [
+          0.0,
+          2.577319587628866
+        ],
+        "score": [
+          -0.007163702908604352,
+          1.7885726636454866
+        ],
+        "token_savings_pct": [
+          -0.6034569485937332,
+          0.019800810064566465
+        ]
+      }
+    }
+  },
+  "30": {
+    "n": 200,
+    "correct": 191,
+    "tokens": 21240,
+    "accuracy": 95.5,
+    "efficiency": 88.89353691696297,
+    "score": 93.51806107508888,
+    "first": 170,
+    "five": 187,
+    "supported": 194,
+    "retained": 162,
+    "errors": {
+      "compression": 5,
+      "generator": 1,
+      "retrieval": 3
+    },
+    "mean_tokens": 106.2,
+    "confusion": {
+      "tp": 46,
+      "tn": 49,
+      "fp": 1,
+      "fn": 4
+    },
+    "retrieval": {
+      "mrr5": 0.8808333333333331,
+      "doc5": 187,
+      "support5": 191
+    },
+    "kinds": {
+      "mc": {
+        "n": 100,
+        "correct": 96,
+        "tokens": 11768,
+        "accuracy": 96.0,
+        "efficiency": 87.83895502645503,
+        "score": 93.5516865079365,
+        "first": 85,
+        "five": 96,
+        "supported": 100,
+        "retained": 76,
+        "errors": {
+          "compression": 4
+        },
+        "mean_tokens": 117.68
+      },
+      "tf": {
+        "n": 100,
+        "correct": 95,
+        "tokens": 9472,
+        "accuracy": 95.0,
+        "efficiency": 89.97374883563384,
+        "score": 93.49212465069016,
+        "first": 85,
+        "five": 91,
+        "supported": 94,
+        "retained": 86,
+        "errors": {
+          "compression": 1,
+          "generator": 1,
+          "retrieval": 3
+        },
+        "mean_tokens": 94.72
+      }
+    },
+    "sources": {
+      "condition": {
+        "n": 29,
+        "correct": 29,
+        "tokens": 3310,
+        "accuracy": 100.0,
+        "efficiency": 88.16165951359085,
+        "score": 96.44849785407726,
+        "first": 27,
+        "five": 29,
+        "supported": 29,
+        "retained": 28,
+        "errors": {},
+        "mean_tokens": 114.13793103448276,
+        "mrr5": 0.9511494252873564,
+        "doc5": 29,
+        "support5": 29
+      },
+      "gloss": {
+        "n": 23,
+        "correct": 23,
+        "tokens": 2375,
+        "accuracy": 100.0,
+        "efficiency": 89.16761687571265,
+        "score": 96.7502850627138,
+        "first": 21,
+        "five": 22,
+        "supported": 23,
+        "retained": 23,
+        "errors": {},
+        "mean_tokens": 103.26086956521739,
+        "mrr5": 0.9275362318840581,
+        "doc5": 22,
+        "support5": 22
+      },
+      "number": {
+        "n": 41,
+        "correct": 41,
+        "tokens": 5344,
+        "accuracy": 100.0,
+        "efficiency": 86.7044832562074,
+        "score": 96.01134497686222,
+        "first": 34,
+        "five": 37,
+        "supported": 41,
+        "retained": 41,
+        "errors": {},
+        "mean_tokens": 130.34146341463415,
+        "mrr5": 0.8597560975609756,
+        "doc5": 37,
+        "support5": 41
+      },
+      "pair": {
+        "n": 30,
+        "correct": 25,
+        "tokens": 2865,
+        "accuracy": 83.33333333333333,
+        "efficiency": 89.8995240613432,
+        "score": 85.3031905517363,
+        "first": 27,
+        "five": 30,
+        "supported": 30,
+        "retained": 0,
+        "errors": {
+          "compression": 5
+        },
+        "mean_tokens": 95.5,
+        "mrr5": 0.9361111111111112,
+        "doc5": 30,
+        "support5": 30
+      },
+      "rule": {
+        "n": 66,
+        "correct": 62,
+        "tokens": 6193,
+        "accuracy": 93.93939393939394,
+        "efficiency": 90.05827300017658,
+        "score": 92.77505765762872,
+        "first": 51,
+        "five": 59,
+        "supported": 60,
+        "retained": 60,
+        "errors": {
+          "generator": 1,
+          "retrieval": 3
+        },
+        "mean_tokens": 93.83333333333333,
+        "mrr5": 0.8169191919191919,
+        "doc5": 59,
+        "support5": 59
+      },
+      "sequence": {
+        "n": 11,
+        "correct": 11,
+        "tokens": 1153,
+        "accuracy": 100.0,
+        "efficiency": 89.02218413786537,
+        "score": 96.70665524135961,
+        "first": 10,
+        "five": 10,
+        "supported": 11,
+        "retained": 10,
+        "errors": {},
+        "mean_tokens": 104.81818181818181,
+        "mrr5": 0.9090909090909091,
+        "doc5": 10,
+        "support5": 10
+      }
+    },
+    "to30": {
+      "gained": 0,
+      "lost": 0,
+      "p": 1.0,
+      "ci95": {
+        "accuracy_pp": [
+          0.0,
+          0.0
+        ],
+        "score": [
+          0.0,
+          0.0
+        ],
+        "token_savings_pct": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "shared": {
+    "n": 1,
+    "outcomes": {
+      "compression": 1
+    }
+  },
+  "repairs": {
+    "missed": 0,
+    "fixed": 0,
+    "new": 0,
+    "remaining": 0
+  },
+  "calibration": {
+    "29": {
+      "count": 100,
+      "brier": 0.053604974561830755,
+      "ece": 0.05550880908966061,
+      "bins": {
+        "6": {
+          "count": 1,
+          "probability": 0.6867902874946594,
+          "accuracy": 0.0
+        },
+        "7": {
+          "count": 3,
+          "probability": 0.7770840724309286,
+          "accuracy": 0.3333333333333333
+        },
+        "8": {
+          "count": 1,
+          "probability": 0.815232515335083,
+          "accuracy": 0.0
+        },
+        "9": {
+          "count": 95,
+          "probability": 0.9970274304088793,
+          "accuracy": 0.968421052631579
+        }
+      }
+    },
+    "30": {
+      "count": 100,
+      "brier": 0.040554653716816984,
+      "ece": 0.041132764816284216,
+      "bins": {
+        "6": {
+          "count": 1,
+          "probability": 0.6867902874946594,
+          "accuracy": 0.0
+        },
+        "7": {
+          "count": 2,
+          "probability": 0.7690731287002563,
+          "accuracy": 0.5
+        },
+        "9": {
+          "count": 97,
+          "probability": 0.9988488653271469,
+          "accuracy": 0.9690721649484536
+        }
+      }
+    }
+  },
+  "routes": {
+    "parent.correct": 170,
+    "rows.correct": 5,
+    "quantity.correct": 13,
+    "parent.compression": 5,
+    "budget.correct": 1,
+    "parent.generator": 1,
+    "actor.correct": 2,
+    "parent.retrieval": 3
+  },
+  "prompt_changes": {
+    "unchanged": 180,
+    "prompt_only": 20
+  },
+  "transitions": {
+    "present.kept": 183,
+    "absent.kept": 6,
+    "present.missed": 6,
+    "present.fixed": 2,
+    "absent.missed": 3
+  },
+  "effects": {
+    "parent.held": 170,
+    "parent.tokens_saved": 0,
+    "rows.held": 3,
+    "rows.tokens_saved": -79,
+    "quantity.held": 13,
+    "quantity.tokens_saved": 13,
+    "parent.missed": 9,
+    "rows.gained": 2,
+    "budget.held": 1,
+    "budget.tokens_saved": 0,
+    "actor.held": 2,
+    "actor.tokens_saved": 9
+  }
+}

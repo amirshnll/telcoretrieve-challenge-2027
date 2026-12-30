@@ -1,0 +1,94 @@
+{
+  "29": {
+    "pairs": {
+      "bound": 23,
+      "other": 6
+    },
+    "documents": 1052,
+    "top5": {
+      "unmeasured": 188,
+      "equivalent": 9,
+      "dimension": 3
+    },
+    "prompt": {
+      "unmeasured": 188,
+      "equivalent": 7,
+      "dimension": 5
+    }
+  },
+  "30": {
+    "pairs": {
+      "bound": 23,
+      "other": 6
+    },
+    "documents": 1052,
+    "top5": {
+      "unmeasured": 188,
+      "equivalent": 9,
+      "dimension": 3
+    },
+    "prompt": {
+      "unmeasured": 188,
+      "equivalent": 7,
+      "dimension": 5
+    }
+  },
+  "agreement": {
+    "held": 188,
+    "missed": 9,
+    "gained": 3
+  },
+  "preservation": {
+    "same": 200
+  },
+  "changes": [
+    {
+      "type": "tf",
+      "topic": "pair",
+      "delta": 1,
+      "source": "same",
+      "route": "rows",
+      "loss": null,
+      "outcomes": [
+        "compression",
+        "correct"
+      ],
+      "ranks": [
+        1,
+        1
+      ]
+    },
+    {
+      "type": "tf",
+      "topic": "number",
+      "delta": 1,
+      "source": "same",
+      "route": "quantity",
+      "loss": null,
+      "outcomes": [
+        "generator",
+        "correct"
+      ],
+      "ranks": [
+        1,
+        1
+      ]
+    },
+    {
+      "type": "tf",
+      "topic": "pair",
+      "delta": 1,
+      "source": "same",
+      "route": "rows",
+      "loss": null,
+      "outcomes": [
+        "compression",
+        "correct"
+      ],
+      "ranks": [
+        1,
+        1
+      ]
+    }
+  ]
+}

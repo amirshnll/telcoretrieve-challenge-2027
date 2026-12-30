@@ -1,0 +1,13 @@
+{
+  "different_pages": 2,
+  "first_block": 0,
+  "blocks": 1071066,
+  "block_bytes": 4096,
+  "original": "b01505f7c78479b3469707e2f261c7e201d4cee074e2d7358bab58a1d18a9d4f",
+  "active": "08b5b91a0e1214e714e249ff3d184769749eacb433846c6fe47b4e6add519a90",
+  "equal": true,
+  "rows": {
+    "embeddings": 1072821,
+    "embedding_metadata": 11801031
+  }
+}
