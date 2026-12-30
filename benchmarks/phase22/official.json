@@ -1,0 +1,55 @@
+{
+  "cost": 9976,
+  "cyclic": {
+    "first": 50,
+    "same": 155,
+    "pairs": 155,
+    "all": 50,
+    "letter": 0,
+    "n": 50
+  },
+  "reverse": 50,
+  "repeat": true,
+  "audit": {
+    "calls": 100,
+    "rows": 100,
+    "tokens": 9976,
+    "submission_sha256": "4d5e25b7b6ae5b1fb5b1b607e4f0db74f130038d17caa4f26e4e132e04f24841"
+  },
+  "changes": {
+    "18a": {
+      "changes": {
+        "prompt_only": 65,
+        "unchanged": 35
+      },
+      "answers": 19,
+      "prompts": 65,
+      "retrieval": 0
+    },
+    "20c": {
+      "changes": {
+        "prompt_only": 46,
+        "unchanged": 54
+      },
+      "answers": 16,
+      "prompts": 46,
+      "retrieval": 0
+    },
+    "21": {
+      "changes": {
+        "unchanged": 100
+      },
+      "answers": 0,
+      "prompts": 0,
+      "retrieval": 0
+    }
+  },
+  "reversed": {
+    "changes": {
+      "unchanged": 50
+    },
+    "answers": 39,
+    "prompts": 0,
+    "retrieval": 0
+  }
+}

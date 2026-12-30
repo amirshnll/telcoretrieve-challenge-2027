@@ -1509,3 +1509,116 @@ sha256sum ../runs/p21bank/*/* > "$dest/bank.sha256"
 
 The verification log and findings record the original OVH run. Keep the question
 banks, individual answers, mapping journals, prompts and traces off the repository.
+
+Phase twenty two
+
+Use a clean p22 namespace in the same private OVH workspace after phase twenty one.
+The generative model, embeddings, reranker and existing indexes are unchanged. No
+fine tuning is used. Keep all private sources, traces, prompts, CSVs and call logs
+on the server. Run in a background shell in the application folder. Independent
+jobs can overlap between barriers. Resource peaks and elapsed times may vary.
+
+set -eo pipefail
+umask 077
+source ../.venv/bin/activate
+export HF_HUB_OFFLINE=1 ANONYMIZED_TELEMETRY=False TOKENIZERS_PARALLELISM=false
+export MPLBACKEND=Agg TRANSFORMERS_VERBOSITY=error PYTHONHASHSEED=1234 PYTHONPATH=.
+dest=benchmarks/phase22
+mkdir -p "$dest"
+sha256sum --quiet -c benchmarks/phase21/release.sha256
+sha256sum --quiet -c "$dest/release.sha256"
+python -m flake8 tests telco
+ruff check tests telco
+mypy tests telco
+python -m pytest -q
+python -u -m telco.source22
+python -u -m telco.bank22
+sha256sum --quiet -c "$dest/bank.sha256"
+python -u -m telco.logic22
+CUDA_VISIBLE_DEVICES=0 python -u -m telco.control22 dev &
+p=$!
+CUDA_VISIBLE_DEVICES=1 python -u -m telco.control22 blind
+wait "$p"
+python -m telco.run22 screen
+CUDA_VISIBLE_DEVICES=0 python -u -m telco.run22 develop
+CUDA_VISIBLE_DEVICES=0 python -u -m telco.bound22
+CUDA_VISIBLE_DEVICES=0 python -u -m telco.blend22
+sha256sum --quiet -c "$dest/freeze.sha256"
+(
+export CUDA_VISIBLE_DEVICES=0
+python -u -m telco.run22 official cycle
+python -u -m telco.run22 blind primary stress confirmation
+) &
+p=$!
+(
+export CUDA_VISIBLE_DEVICES=1
+python -u -m telco.run22 repeat
+python -u -m telco.run22 reverse transfer rewrite
+python -u -c "from telco.logic22 import evaluate; evaluate()"
+)
+wait "$p"
+python -u -m telco.report22 layouts
+python -u -m telco.report22 report
+CUDA_VISIBLE_DEVICES=0 python -u -m telco.style22 22 21 &
+p=$!
+CUDA_VISIBLE_DEVICES=1 python -u -m telco.style22 18a 20c
+wait "$p"
+
+Single official inference in a clean run namespace with the same environment and
+offline assets only requires the policy decisions from this phase. Set dest as above.
+Use empty output paths to preserve earlier journals.
+
+cp "$dest/p22selected.json" "$dest/p22frozen.json" ../runs/
+CUDA_VISIBLE_DEVICES=0 python -u -m telco.run22 official
+
+Methods and limits
+
+Question formats and the eight heuristic intent classes are matched jointly to
+unlabelled Test.csv counts. These classes do not guarantee matching semantics.
+Each newly selected source is verified against the database. Historical documents
+are excluded at chunk level. Families are disjoint between the new development
+and blind samples. Historical evaluation families can recur. The filtered
+diagnostic excludes generic headings from the glossary. Keep the full set as
+the primary comparison. The extraction and distractor labels are synthetic.
+
+The first exploratory trials tested three budgets. Development failures led to
+a second comparison with explicit role matching. The final choice compares the
+winner of that second stage against a hybrid with the 21 truth fallback. Maximize
+total correct on development, then the lower of MC and TF counts, then minimize
+public prompt cost under 10000. No blind results are used for that choice.
+Do not treat the exploratory development score as a holdout result.
+
+The 18a run retrieves from scratch for new samples. The other versions start
+with the same retrieved text. Phase 22 can append additional scoped Rel-19 hits.
+Official and repeat are independent live runs. The reverse order run retrieves
+again. The cyclic trials replay the live retrieval. Exhaustive layouts test
+prompt and mapping invariance without additional generation. Each independent
+experiment calls Gemma once per row. The style test holds retrieved passages
+fixed within each version while rewording the same 200 questions. The 60 logic
+items are 30 original clauses and their paired reversals, counted by clause as
+well as by row. Compare tests use paired exact counts and family resampling.
+The older stress panel shares facts with primary. The older rewrite panel shares
+facts with transfer. Do not pool dependent tests as independent accuracy samples.
+
+The release gate requires stability across all 155 cyclic variants and 50
+reversals, identical repeated outputs, no permutation drift, fewer than 10000
+tokens on the official questions, no drop on any of five prior panels and
+strict improvement on blind. The gate is evaluated against each control.
+
+python -u -m telco.coverage22
+python -u -m telco.breakdown22
+
+Aggregate export after complete evaluations
+
+for name in p22choice p22frozen p22selected; do
+    cp "../runs/$name.json" "$dest/"
+done
+for name in official repeat reverse; do
+    cp "../runs/p22$name/metrics.json" "$dest/$name-metrics.json"
+done
+cp ../runs/p22bank/dev/manifest.json "$dest/dev-profile.json"
+cp ../runs/p22bank/blind/manifest.json "$dest/blind-profile.json"
+sha256sum telco/*22.py tests/*22.py > "$dest/release.sha256"
+
+The verification log and findings describe the original run. Public answers
+and the actual prompt and inference journals stay on OVH.

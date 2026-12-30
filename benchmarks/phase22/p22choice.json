@@ -1,0 +1,23 @@
+{
+  "trials": [
+    {
+      "mode": "compact",
+      "mc": 43,
+      "tf": 33,
+      "cost": 9917
+    },
+    {
+      "mode": "verify",
+      "mc": 42,
+      "tf": 28,
+      "cost": 9939
+    },
+    {
+      "mode": "scope",
+      "mc": 42,
+      "tf": 28,
+      "cost": 9953
+    }
+  ],
+  "mode": "compact"
+}

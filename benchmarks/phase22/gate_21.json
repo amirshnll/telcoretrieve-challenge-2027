@@ -1,0 +1,26 @@
+{
+  "cost": 9976,
+  "rotated": 155,
+  "reverse": 50,
+  "repeat": true,
+  "drift": 0,
+  "old": [
+    -4,
+    -4,
+    -5,
+    1,
+    1
+  ],
+  "new": 6,
+  "passed": false,
+  "deltas": {
+    "dev": 0,
+    "primary": -4,
+    "stress": -4,
+    "confirmation": -5,
+    "transfer": 1,
+    "rewrite": 1,
+    "blind": 6,
+    "logic": 0
+  }
+}

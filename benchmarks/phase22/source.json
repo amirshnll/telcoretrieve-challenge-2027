@@ -1,0 +1,254 @@
+{
+  "condition": {
+    "models": {
+      "18a": {
+        "original": 43,
+        "rewrite": 44,
+        "both": 43,
+        "same": 49,
+        "n": 50
+      },
+      "20c": {
+        "original": 43,
+        "rewrite": 44,
+        "both": 43,
+        "same": 49,
+        "n": 50
+      },
+      "21": {
+        "original": 44,
+        "rewrite": 45,
+        "both": 44,
+        "same": 49,
+        "n": 50
+      },
+      "22": {
+        "original": 48,
+        "rewrite": 48,
+        "both": 48,
+        "same": 50,
+        "n": 50
+      }
+    },
+    "gained": 5,
+    "lost": 1,
+    "errors22": {
+      "generator": 2
+    },
+    "shared": {
+      "shared": 6,
+      "fixed": 5,
+      "remaining": 1
+    }
+  },
+  "gloss": {
+    "models": {
+      "18a": {
+        "original": 17,
+        "rewrite": 17,
+        "both": 12,
+        "same": 14,
+        "n": 24
+      },
+      "20c": {
+        "original": 20,
+        "rewrite": 15,
+        "both": 14,
+        "same": 17,
+        "n": 24
+      },
+      "21": {
+        "original": 20,
+        "rewrite": 16,
+        "both": 15,
+        "same": 18,
+        "n": 24
+      },
+      "22": {
+        "original": 20,
+        "rewrite": 16,
+        "both": 15,
+        "same": 18,
+        "n": 24
+      }
+    },
+    "gained": 0,
+    "lost": 0,
+    "errors22": {
+      "generator": 4
+    },
+    "shared": {
+      "shared": 3,
+      "fixed": 0,
+      "remaining": 3
+    }
+  },
+  "number": {
+    "models": {
+      "18a": {
+        "original": 73,
+        "rewrite": 70,
+        "both": 68,
+        "same": 69,
+        "n": 76
+      },
+      "20c": {
+        "original": 72,
+        "rewrite": 71,
+        "both": 69,
+        "same": 71,
+        "n": 76
+      },
+      "21": {
+        "original": 72,
+        "rewrite": 74,
+        "both": 72,
+        "same": 74,
+        "n": 76
+      },
+      "22": {
+        "original": 69,
+        "rewrite": 71,
+        "both": 68,
+        "same": 72,
+        "n": 76
+      }
+    },
+    "gained": 1,
+    "lost": 4,
+    "errors22": {
+      "generator": 4,
+      "retrieval": 1,
+      "compression": 2
+    },
+    "shared": {
+      "shared": 3,
+      "fixed": 1,
+      "remaining": 2
+    }
+  },
+  "pair": {
+    "models": {
+      "18a": {
+        "original": 20,
+        "rewrite": 21,
+        "both": 20,
+        "same": 27,
+        "n": 29
+      },
+      "20c": {
+        "original": 19,
+        "rewrite": 21,
+        "both": 19,
+        "same": 25,
+        "n": 29
+      },
+      "21": {
+        "original": 21,
+        "rewrite": 22,
+        "both": 21,
+        "same": 28,
+        "n": 29
+      },
+      "22": {
+        "original": 26,
+        "rewrite": 25,
+        "both": 24,
+        "same": 26,
+        "n": 29
+      }
+    },
+    "gained": 5,
+    "lost": 0,
+    "errors22": {
+      "compression": 3
+    },
+    "shared": {
+      "shared": 6,
+      "fixed": 4,
+      "remaining": 2
+    }
+  },
+  "rule": {
+    "models": {
+      "18a": {
+        "original": 8,
+        "rewrite": 11,
+        "both": 8,
+        "same": 9,
+        "n": 12
+      },
+      "20c": {
+        "original": 11,
+        "rewrite": 11,
+        "both": 11,
+        "same": 12,
+        "n": 12
+      },
+      "21": {
+        "original": 11,
+        "rewrite": 11,
+        "both": 11,
+        "same": 12,
+        "n": 12
+      },
+      "22": {
+        "original": 11,
+        "rewrite": 2,
+        "both": 2,
+        "same": 3,
+        "n": 12
+      }
+    },
+    "gained": 0,
+    "lost": 0,
+    "errors22": {
+      "generator": 1
+    },
+    "shared": {
+      "shared": 1,
+      "fixed": 0,
+      "remaining": 1
+    }
+  },
+  "sequence": {
+    "models": {
+      "18a": {
+        "original": 9,
+        "rewrite": 9,
+        "both": 9,
+        "same": 9,
+        "n": 9
+      },
+      "20c": {
+        "original": 9,
+        "rewrite": 9,
+        "both": 9,
+        "same": 9,
+        "n": 9
+      },
+      "21": {
+        "original": 9,
+        "rewrite": 9,
+        "both": 9,
+        "same": 9,
+        "n": 9
+      },
+      "22": {
+        "original": 9,
+        "rewrite": 9,
+        "both": 9,
+        "same": 9,
+        "n": 9
+      }
+    },
+    "gained": 0,
+    "lost": 0,
+    "errors22": {},
+    "shared": {
+      "shared": 0,
+      "fixed": 0,
+      "remaining": 0
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "trials": [
+    {
+      "mode": "roles",
+      "mc": 44,
+      "tf": 41,
+      "cost": 9976
+    },
+    {
+      "mode": "hybrid",
+      "mc": 43,
+      "tf": 42,
+      "cost": 9976
+    }
+  ],
+  "mode": "hybrid"
+}

@@ -1,0 +1,77 @@
+All checks passed!
+Success: no issues found in 428 source files
+........................................................................ [ 12%]
+........................................................................ [ 25%]
+........................................................................ [ 38%]
+........................................................................ [ 50%]
+........................................................................ [ 63%]
+........................................................................ [ 76%]
+........................................................................ [ 89%]
+..............................................................           [100%]
+566 passed in 35.60s
+428 files verified
+DONE
+{'layouts': 2460, 'drift': 0, 'guarded': 0}
+DONE
+official {'base': 95, 'numeric': 2, 'table': 2, 'rule': 1} {'unchanged': 100}
+primary {'base': 123, 'numeric': 25, 'table': 38, 'added_support': 1, 'rule': 14} {'unchanged': 189, 'answer': 4, 'prompt': 7}
+stress {'base': 123, 'numeric': 25, 'outer_negation': 100, 'table': 38, 'added_support': 1, 'rule': 14} {'unchanged': 189, 'answer': 4, 'prompt': 7}
+confirmation {'base': 118, 'numeric': 20, 'outer_negation': 50, 'table': 35, 'rule': 27, 'added_support': 5} {'unchanged': 162, 'prompt': 33, 'answer': 5}
+transfer {'table': 73, 'base': 117, 'rule': 10, 'added_support': 5} {'unchanged': 187, 'retrieval_only': 2, 'prompt': 10, 'answer': 1}
+rewrite {'table': 74, 'base': 115, 'rule': 11, 'added_support': 5} {'unchanged': 188, 'prompt': 11, 'answer': 1}
+dev {'rule': 35, 'base': 24, 'table': 11, 'numeric': 30, 'added_support': 8} {'prompt': 48, 'unchanged': 46, 'answer': 6}
+blind {'numeric': 72, 'rule': 59, 'table': 28, 'added_support': 23, 'base': 41} {'unchanged': 93, 'prompt': 91, 'answer': 16}
+logic {'rule': 28, 'base': 31, 'numeric': 1} {'prompt': 28, 'unchanged': 32}
+DONE
+...                                                                      [100%]
+3 passed in 5.04s
+source condition 44 48 50
+source gloss 20 20 24
+source number 72 69 76
+source pair 21 26 29
+source rule 11 11 12
+source sequence 9 9 9
+wording prefix 3 3 3
+wording substitution 174 180 197
+DONE
+official {'cost': 9976, 'cyclic': {'first': 50, 'same': 155, 'pairs': 155, 'all': 50, 'letter': 0, 'n': 50}, 'reverse': 50, 'repeat': True, 'audit': {'calls': 100, 'rows': 100, 'tokens': 9976, 'submission_sha256': '4d5e25b7b6ae5b1fb5b1b607e4f0db74f130038d17caa4f26e4e132e04f24841'}, 'changes': {'18a': {'changes': Counter({'prompt_only': 65, 'unchanged': 35}), 'answers': 19, 'prompts': 65, 'retrieval': 0}, '20c': {'changes': Counter({'unchanged': 54, 'prompt_only': 46}), 'answers': 16, 'prompts': 46, 'retrieval': 0}, '21': {'changes': Counter({'unchanged': 100}), 'answers': 0, 'prompts': 0, 'retrieval': 0}}, 'reversed': {'changes': Counter({'unchanged': 50}), 'answers': 39, 'prompts': 0, 'retrieval': 0}}
+dev 18a 88 100 mean 108.21 score 88.2121 TF 43 MC 45
+dev 20c 85 100 mean 101.76 score 86.2925 TF 41 MC 44
+dev 21 85 100 mean 101.76 score 86.2925 TF 41 MC 44
+dev 22 85 100 mean 98.34 score 86.3891 TF 42 MC 43
+primary 18a 185 200 mean 102.925 score 91.5097 TF 92 MC 93
+primary 20c 181 200 mean 102.435 score 90.1235 TF 89 MC 92
+primary 21 185 200 mean 102.435 score 91.5235 TF 89 MC 96
+primary 22 181 200 mean 101.985 score 90.1361 TF 89 MC 92
+stress 18a 140 200 mean 106.255 score 75.6665 TF 43 MC 97
+stress 20c 181 200 mean 105.755 score 90.0305 TF 84 MC 97
+stress 21 180 200 mean 105.755 score 89.6805 TF 84 MC 96
+stress 22 176 200 mean 105.305 score 88.293 TF 84 MC 92
+confirmation 18a 167 200 mean 102.615 score 85.2184 TF 70 MC 97
+confirmation 20c 182 200 mean 104.655 score 90.4112 TF 85 MC 97
+confirmation 21 181 200 mean 104.655 score 90.0612 TF 85 MC 96
+confirmation 22 176 200 mean 102.09 score 88.3832 TF 83 MC 93
+transfer 18a 183 200 mean 102.86 score 90.8115 TF 87 MC 96
+transfer 20c 192 200 mean 102.095 score 93.983 TF 96 MC 96
+transfer 21 192 200 mean 102.095 score 93.983 TF 96 MC 96
+transfer 22 193 200 mean 101.14 score 94.3599 TF 97 MC 96
+rewrite 18a 175 200 mean 101.75 score 88.0428 TF 79 MC 96
+rewrite 20c 188 200 mean 102.77 score 92.5641 TF 91 MC 97
+rewrite 21 189 200 mean 102.77 score 92.9141 TF 91 MC 98
+rewrite 22 190 200 mean 101.94 score 93.2874 TF 92 MC 98
+blind 18a 170 200 mean 109.605 score 86.0734 TF 80 MC 90
+blind 20c 174 200 mean 105.95 score 87.575 TF 86 MC 88
+blind 21 177 200 mean 105.95 score 88.625 TF 86 MC 91
+blind 22 183 200 mean 102.445 score 90.8232 TF 91 MC 92
+logic 18a 57 60 mean 112.13333333333334 score 93.0036 TF 57 MC 0
+logic 20c 58 60 mean 109.8 score 94.2347 TF 58 MC 0
+logic 21 58 60 mean 109.8 score 94.2347 TF 58 MC 0
+logic 22 58 60 mean 101.21666666666667 score 94.4744 TF 58 MC 0
+18a {'dev': -3, 'primary': -4, 'stress': 36, 'confirmation': 9, 'transfer': 10, 'rewrite': 15, 'blind': 13, 'logic': 1} False
+20c {'dev': 0, 'primary': 0, 'stress': -5, 'confirmation': -6, 'transfer': 1, 'rewrite': 2, 'blind': 9, 'logic': 0} False
+21 {'dev': 0, 'primary': -4, 'stress': -4, 'confirmation': -5, 'transfer': 1, 'rewrite': 1, 'blind': 6, 'logic': 0} False
+DONE
+22 Counter({'n': 200, 'original': 183, 'same': 178, 'rewrite': 171, 'both': 166})
+21 Counter({'n': 200, 'same': 190, 'original': 177, 'rewrite': 177, 'both': 172})
+18a Counter({'n': 200, 'same': 177, 'rewrite': 172, 'original': 170, 'both': 160})
+20c Counter({'n': 200, 'same': 183, 'original': 174, 'rewrite': 171, 'both': 165})

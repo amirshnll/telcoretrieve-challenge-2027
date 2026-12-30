@@ -1,0 +1,86 @@
+{
+  "prefix": {
+    "models": {
+      "18a": {
+        "original": 3,
+        "rewrite": 3,
+        "both": 3,
+        "same": 3,
+        "n": 3
+      },
+      "20c": {
+        "original": 3,
+        "rewrite": 3,
+        "both": 3,
+        "same": 3,
+        "n": 3
+      },
+      "21": {
+        "original": 3,
+        "rewrite": 3,
+        "both": 3,
+        "same": 3,
+        "n": 3
+      },
+      "22": {
+        "original": 3,
+        "rewrite": 3,
+        "both": 3,
+        "same": 3,
+        "n": 3
+      }
+    },
+    "gained": 0,
+    "lost": 0,
+    "errors22": {},
+    "shared": {
+      "shared": 0,
+      "fixed": 0,
+      "remaining": 0
+    }
+  },
+  "substitution": {
+    "models": {
+      "18a": {
+        "original": 167,
+        "rewrite": 169,
+        "both": 157,
+        "same": 174,
+        "n": 197
+      },
+      "20c": {
+        "original": 171,
+        "rewrite": 168,
+        "both": 162,
+        "same": 180,
+        "n": 197
+      },
+      "21": {
+        "original": 174,
+        "rewrite": 174,
+        "both": 169,
+        "same": 187,
+        "n": 197
+      },
+      "22": {
+        "original": 180,
+        "rewrite": 168,
+        "both": 163,
+        "same": 175,
+        "n": 197
+      }
+    },
+    "gained": 11,
+    "lost": 5,
+    "errors22": {
+      "generator": 11,
+      "compression": 5,
+      "retrieval": 1
+    },
+    "shared": {
+      "shared": 19,
+      "fixed": 10,
+      "remaining": 9
+    }
+  }
+}

@@ -1,0 +1,406 @@
+{
+  "dev": {
+    "shared": {
+      "shared": 8,
+      "fixed": 1,
+      "remaining": 7
+    },
+    "outcomes21": {
+      "compression": 2,
+      "generator": 5,
+      "fixed": 1
+    },
+    "profile": {
+      "n": 100,
+      "choices": {
+        "5": 15,
+        "0": 50,
+        "3": 10,
+        "4": 25
+      },
+      "intent": {
+        "entity": 18,
+        "sequence": 7,
+        "general": 17,
+        "table": 15,
+        "numeric": 19,
+        "normative": 14,
+        "condition": 3,
+        "definition": 7
+      },
+      "mean_stem_tokens": 29.33,
+      "median_stem_tokens": 28.0,
+      "suffix": 100,
+      "legacy_suffix_retained": 100,
+      "quoted": 5,
+      "numbered_table": 1,
+      "gap": 0,
+      "unicode_changed": 0,
+      "specs": 70,
+      "mc": 50
+    },
+    "intent_tv": 0.0,
+    "drift": {
+      "changes": {
+        "prompt_only": 54,
+        "unchanged": 46
+      },
+      "answers": 6,
+      "prompts": 54,
+      "retrieval": 0
+    }
+  },
+  "primary": {
+    "shared": {
+      "shared": 10,
+      "fixed": 0,
+      "remaining": 10
+    },
+    "outcomes21": {
+      "generator": 5,
+      "compression": 3,
+      "retrieval": 2
+    },
+    "profile": {
+      "n": 200,
+      "choices": {
+        "4": 50,
+        "0": 100,
+        "5": 30,
+        "3": 20
+      },
+      "intent": {
+        "numeric": 58,
+        "entity": 38,
+        "definition": 23,
+        "sequence": 1,
+        "general": 49,
+        "normative": 25,
+        "condition": 1,
+        "table": 5
+      },
+      "mean_stem_tokens": 25.12,
+      "median_stem_tokens": 24.5,
+      "suffix": 200,
+      "legacy_suffix_retained": 200,
+      "quoted": 56,
+      "numbered_table": 0,
+      "gap": 0,
+      "unicode_changed": 1,
+      "specs": 179,
+      "mc": 100
+    },
+    "intent_tv": 0.22999999999999998,
+    "drift": {
+      "changes": {
+        "unchanged": 189,
+        "prompt_only": 11
+      },
+      "answers": 4,
+      "prompts": 11,
+      "retrieval": 0
+    }
+  },
+  "stress": {
+    "shared": {
+      "shared": 16,
+      "fixed": 0,
+      "remaining": 16
+    },
+    "outcomes21": {
+      "generator": 12,
+      "retrieval": 2,
+      "compression": 2
+    },
+    "profile": {
+      "n": 200,
+      "choices": {
+        "4": 50,
+        "0": 100,
+        "5": 30,
+        "3": 20
+      },
+      "intent": {
+        "numeric": 58,
+        "entity": 38,
+        "definition": 23,
+        "sequence": 1,
+        "general": 49,
+        "normative": 25,
+        "condition": 1,
+        "table": 5
+      },
+      "mean_stem_tokens": 27.845,
+      "median_stem_tokens": 27.0,
+      "suffix": 200,
+      "legacy_suffix_retained": 200,
+      "quoted": 56,
+      "numbered_table": 0,
+      "gap": 0,
+      "unicode_changed": 1,
+      "specs": 179,
+      "mc": 100
+    },
+    "intent_tv": 0.22999999999999998,
+    "drift": {
+      "changes": {
+        "unchanged": 189,
+        "prompt_only": 11
+      },
+      "answers": 4,
+      "prompts": 11,
+      "retrieval": 0
+    }
+  },
+  "confirmation": {
+    "shared": {
+      "shared": 16,
+      "fixed": 0,
+      "remaining": 16
+    },
+    "outcomes21": {
+      "compression": 2,
+      "generator": 13,
+      "retrieval": 1
+    },
+    "profile": {
+      "n": 200,
+      "choices": {
+        "0": 100,
+        "4": 50,
+        "5": 30,
+        "3": 20
+      },
+      "intent": {
+        "entity": 35,
+        "numeric": 32,
+        "normative": 27,
+        "definition": 39,
+        "general": 53,
+        "condition": 2,
+        "sequence": 5,
+        "table": 7
+      },
+      "mean_stem_tokens": 25.265,
+      "median_stem_tokens": 25.0,
+      "suffix": 200,
+      "legacy_suffix_retained": 200,
+      "quoted": 61,
+      "numbered_table": 2,
+      "gap": 0,
+      "unicode_changed": 0,
+      "specs": 172,
+      "mc": 100
+    },
+    "intent_tv": 0.22,
+    "drift": {
+      "changes": {
+        "unchanged": 162,
+        "prompt_only": 38
+      },
+      "answers": 5,
+      "prompts": 38,
+      "retrieval": 0
+    }
+  },
+  "transfer": {
+    "shared": {
+      "shared": 5,
+      "fixed": 0,
+      "remaining": 5
+    },
+    "outcomes21": {
+      "generator": 2,
+      "retrieval": 2,
+      "compression": 1
+    },
+    "profile": {
+      "n": 200,
+      "choices": {
+        "4": 50,
+        "0": 100,
+        "3": 20,
+        "5": 30
+      },
+      "intent": {
+        "table": 84,
+        "condition": 3,
+        "entity": 29,
+        "general": 38,
+        "definition": 21,
+        "numeric": 22,
+        "normative": 2,
+        "sequence": 1
+      },
+      "mean_stem_tokens": 25.305,
+      "median_stem_tokens": 24.0,
+      "suffix": 200,
+      "legacy_suffix_retained": 200,
+      "quoted": 121,
+      "numbered_table": 1,
+      "gap": 0,
+      "unicode_changed": 1,
+      "specs": 188,
+      "mc": 100
+    },
+    "intent_tv": 0.325,
+    "drift": {
+      "changes": {
+        "unchanged": 187,
+        "retrieval_only": 2,
+        "prompt_only": 9,
+        "retrieval_and_prompt": 2
+      },
+      "answers": 1,
+      "prompts": 11,
+      "retrieval": 4
+    }
+  },
+  "rewrite": {
+    "shared": {
+      "shared": 8,
+      "fixed": 0,
+      "remaining": 8
+    },
+    "outcomes21": {
+      "generator": 5,
+      "retrieval": 2,
+      "compression": 1
+    },
+    "profile": {
+      "n": 200,
+      "choices": {
+        "4": 50,
+        "0": 100,
+        "3": 20,
+        "5": 30
+      },
+      "intent": {
+        "table": 84,
+        "definition": 20,
+        "numeric": 23,
+        "general": 45,
+        "normative": 4,
+        "condition": 4,
+        "entity": 19,
+        "sequence": 1
+      },
+      "mean_stem_tokens": 24.975,
+      "median_stem_tokens": 24.5,
+      "suffix": 200,
+      "legacy_suffix_retained": 200,
+      "quoted": 41,
+      "numbered_table": 1,
+      "gap": 0,
+      "unicode_changed": 1,
+      "specs": 188,
+      "mc": 100
+    },
+    "intent_tv": 0.355,
+    "drift": {
+      "changes": {
+        "unchanged": 188,
+        "retrieval_and_prompt": 2,
+        "prompt_only": 10
+      },
+      "answers": 1,
+      "prompts": 12,
+      "retrieval": 2
+    }
+  },
+  "blind": {
+    "shared": {
+      "shared": 19,
+      "fixed": 10,
+      "remaining": 9
+    },
+    "outcomes21": {
+      "fixed": 10,
+      "compression": 3,
+      "retrieval": 1,
+      "generator": 5
+    },
+    "profile": {
+      "n": 200,
+      "choices": {
+        "0": 100,
+        "3": 20,
+        "4": 50,
+        "5": 30
+      },
+      "intent": {
+        "table": 30,
+        "numeric": 38,
+        "normative": 28,
+        "entity": 36,
+        "condition": 6,
+        "sequence": 14,
+        "definition": 14,
+        "general": 34
+      },
+      "mean_stem_tokens": 30.795,
+      "median_stem_tokens": 29.0,
+      "suffix": 200,
+      "legacy_suffix_retained": 200,
+      "quoted": 16,
+      "numbered_table": 1,
+      "gap": 0,
+      "unicode_changed": 7,
+      "specs": 137,
+      "mc": 100
+    },
+    "intent_tv": 0.0,
+    "drift": {
+      "changes": {
+        "unchanged": 93,
+        "prompt_only": 106,
+        "retrieval_and_prompt": 1
+      },
+      "answers": 16,
+      "prompts": 107,
+      "retrieval": 1
+    }
+  },
+  "logic": {
+    "shared": {
+      "shared": 1,
+      "fixed": 0,
+      "remaining": 1
+    },
+    "outcomes21": {
+      "generator": 1
+    },
+    "profile": {
+      "n": 60,
+      "choices": {
+        "0": 60
+      },
+      "intent": {
+        "table": 10,
+        "normative": 44,
+        "numeric": 6
+      },
+      "mean_stem_tokens": 28.533333333333335,
+      "median_stem_tokens": 29.0,
+      "suffix": 60,
+      "legacy_suffix_retained": 60,
+      "quoted": 4,
+      "numbered_table": 8,
+      "gap": 0,
+      "unicode_changed": 0,
+      "specs": 20,
+      "mc": 0
+    },
+    "intent_tv": 0.6100000000000001,
+    "drift": {
+      "changes": {
+        "prompt_only": 27,
+        "unchanged": 32,
+        "retrieval_and_prompt": 1
+      },
+      "answers": 0,
+      "prompts": 28,
+      "retrieval": 1
+    }
+  }
+}

@@ -1,0 +1,99 @@
+Phase 22    Decision and evidence
+
+Keep phase 21 as the order-stable candidate and 18a as the historical reference.
+Phase 22 is experimental. It does not pass the no-regression criterion against
+any of the three controls. No upload to Zindi, fine tuning or AMD run was made.
+
+01    Official distribution
+The official questions are unlabelled. The new holdout matches the joint
+proportions of eight heuristic intent classes and question format. Its stems
+average 30.795 tokens versus 24.93 on Test.csv. Quoting, Unicode and wording
+also differ. The official questions are used for format and prompt cost checks.
+Matching counts does not establish that the holdout represents contest difficulty.
+
+02    Validation bank
+New development and holdout sets contain 100 and 200 Rel-19 items respectively.
+They have 70 and 134 standard families with no overlap between the two sets.
+Previously checked source chunks, keys and evidence are excluded. Historical
+evaluation families may recur. The new holdout has 100 true/false questions
+and 20, 50 and 30 questions with three, four and five choices respectively.
+
+03    Wording
+The new wording test uses the same 200 facts and fixed retrieval per version.
+197 stems have substitutions and three only have an instruction prefix. The
+three prefix cases were all correct in both versions 21 and 22 before and after.
+Use source.json and wording.json to separate these diagnostics from the older
+transfer rewrite in rewrite.json. Paired samples must not be pooled.
+
+04    Template dependence
+                                    18a     20c      21      22
+Original correct                    170     174     177     183
+Reworded correct                    172     171     177     171
+Correct in both wordings            160     165     172     166
+Same answer across wordings         177     183     190     178
+
+On the 12 rule statements version 22 falls from 11 to 2 correct, while 21
+stays at 11. The actor comparison prompt becomes active for 11 rewritten
+statements. Nine of those move from correct to incorrect. This is a diagnostic
+association. Causality remains untested. The frozen policy has not been retuned
+on these outcomes.
+
+05    Multi-step lookup
+Two-row table questions require matching the requested column, finding both
+row keys and maintaining their specified order. Correct counts increased from
+21 to 26 out of 29 relative to 21. Rewording leaves 25 correct in 22.
+The experiment does not establish multi-document reasoning.
+
+06    Conditions, exceptions and negation
+The conditional source group improved from 44 to 48 correct out of 50.
+A separate polarity challenge uses 30 clauses and their 30 reversed statements.
+Phase 22 answers 58 out of 60 correctly, tied with 21 and 20c. It answers both
+members correctly for all ten conditions, all ten prohibitions and eight of
+ten exceptions. Exception handling remains incomplete.
+
+07    Numeric and tabular evidence
+The selected hybrid checks scoped evidence, including up to eight supplemental
+hits in the cited standard. It retains the earlier policy for ambiguous cases.
+Despite the table gains, numeric accuracy fell from 72 to 69 out of 76.
+For Test.csv there are only five potential matches, two numeric, two table and
+one rule. The final retrieval, prompts and predictions match 21 on all 100 rows.
+
+08    Common failures
+Of 19 new items missed by all three controls, 10 are corrected and nine remain.
+Across all 17 remaining errors the evidence diagnostic assigns 11 to generation,
+five to compression and one to retrieval. These are proxies based on reference
+evidence and can miss abbreviated or equivalent support.
+
+09    Stability and efficiency
+Two live runs on different GPUs matched on submission bytes, mappings and model
+records. One generator call was logged for each row in each run, no missing
+answers. Total input cost was 9976 tokens over 100 questions. Efficiency was
+89.4963 percent. Mean input was 99.76 on Test.csv and 102.445 on the holdout.
+All 155 cyclic variants and 50 reversals retained the chosen answer text.
+All 2460 constructed option layouts matched the prompt and inverse mapping.
+This last check reuses retrieval and does not call the generator.
+
+10    Historical regression checks
+Correct counts out of 200           18a     20c      21      22
+Primary                             185     181     185     181
+Stress                              140     181     180     176
+Confirmation                        167     182     181     176
+Transfer                            183     192     192     193
+Transfer rewrite                    175     188     189     190
+The last two gains do not compensate for the first three losses against 21
+under the predeclared rule. The two versions have identical official outputs.
+
+11    Frozen holdout
+Version                              18a     20c       21       22
+Accuracy percent                    85.0    87.0     88.5     91.5
+True/false correct out of 100         80      86       86       91
+Multiple choice correct of 100        90      88       91       92
+Mean prompt tokens               109.605 105.950  105.950  102.445
+Local composite score             86.073  87.575   88.625   90.823
+
+Phase 22 gains 11 and loses five relative to 21. The paired exact two-sided
+p-value is 0.2101. The 95 percent family bootstrap interval for the accuracy
+difference is -1.46 to +7.39 percentage points. The improvement is uncertain.
+An auxiliary screen excluding 13 potentially noisy glossary headings leaves
+173 correct out of 187 for 22 versus 167 for 21. The main result includes all
+200 items. Synthetic scores cannot determine an official accuracy or rank.
