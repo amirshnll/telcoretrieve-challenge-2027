@@ -3,6 +3,7 @@ from pathlib import Path
 
 from open_telco_rag.challenge.seed import set_all_seeds
 
+from telco.adaptive24 import locked
 from telco.bank24 import KEYS
 from telco.cycle20 import load
 from telco.diagnose import Dataset
@@ -17,7 +18,6 @@ from telco.runner import DATA
 from telco.style22 import rephrase
 from telco.trial20 import write_set
 from telco.trial21 import ROOT
-from telco.trial24 import locked
 
 HISTORY = ("fresh", "alternate", *("legacy" if k == "rewrite" else k for k in OLD))
 NAMES = (*CONTROLS, "24")
