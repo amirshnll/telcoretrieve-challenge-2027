@@ -1,0 +1,215 @@
+{
+  "25": {
+    "pairs": {
+      "bound": 20,
+      "other": 8,
+      "full": 1
+    },
+    "documents": 1039,
+    "top5": {
+      "unmeasured": 184,
+      "dimension": 5,
+      "equivalent": 11
+    },
+    "prompt": {
+      "unmeasured": 184,
+      "dimension": 8,
+      "equivalent": 8
+    },
+    "overlap": {
+      "n": 146,
+      "correct": 134,
+      "tokens": 15156,
+      "accuracy": 91.78082191780823,
+      "efficiency": 89.11644740621588,
+      "score": 90.98150956433052,
+      "first": 116,
+      "five": 135,
+      "supported": 142,
+      "retained": 122,
+      "errors": {
+        "generator": 7,
+        "compression": 4,
+        "retrieval": 1
+      },
+      "mean_tokens": 103.8082191780822,
+      "mrr5": 0.8552511415525115,
+      "doc5": 135,
+      "support5": 138,
+      "families": 72
+    },
+    "outside": {
+      "n": 54,
+      "correct": 44,
+      "tokens": 5631,
+      "accuracy": 81.48148148148148,
+      "efficiency": 89.07259707748734,
+      "score": 83.75881616028323,
+      "first": 48,
+      "five": 51,
+      "supported": 54,
+      "retained": 41,
+      "errors": {
+        "compression": 4,
+        "generator": 6
+      },
+      "mean_tokens": 104.27777777777777,
+      "mrr5": 0.9166666666666666,
+      "doc5": 51,
+      "support5": 52,
+      "families": 48
+    }
+  },
+  "26": {
+    "pairs": {
+      "bound": 19,
+      "other": 9,
+      "full": 1
+    },
+    "documents": 998,
+    "top5": {
+      "unmeasured": 184,
+      "dimension": 6,
+      "equivalent": 10
+    },
+    "prompt": {
+      "unmeasured": 184,
+      "dimension": 8,
+      "equivalent": 8
+    },
+    "overlap": {
+      "n": 146,
+      "correct": 133,
+      "tokens": 15150,
+      "accuracy": 91.0958904109589,
+      "efficiency": 89.12028725314183,
+      "score": 90.50320946361377,
+      "first": 123,
+      "five": 140,
+      "supported": 142,
+      "retained": 122,
+      "errors": {
+        "generator": 7,
+        "compression": 5,
+        "retrieval": 1
+      },
+      "mean_tokens": 103.76712328767124,
+      "mrr5": 0.892351598173516,
+      "doc5": 140,
+      "support5": 142,
+      "families": 72
+    },
+    "outside": {
+      "n": 54,
+      "correct": 44,
+      "tokens": 5669,
+      "accuracy": 81.48148148148148,
+      "efficiency": 89.00696154666564,
+      "score": 83.73912550103672,
+      "first": 50,
+      "five": 53,
+      "supported": 54,
+      "retained": 41,
+      "errors": {
+        "compression": 4,
+        "generator": 6
+      },
+      "mean_tokens": 104.98148148148148,
+      "mrr5": 0.9537037037037037,
+      "doc5": 53,
+      "support5": 54,
+      "families": 48
+    }
+  },
+  "27": {
+    "pairs": {
+      "bound": 20,
+      "other": 8,
+      "full": 1
+    },
+    "documents": 1042,
+    "top5": {
+      "unmeasured": 184,
+      "dimension": 5,
+      "equivalent": 11
+    },
+    "prompt": {
+      "unmeasured": 184,
+      "dimension": 8,
+      "equivalent": 8
+    },
+    "overlap": {
+      "n": 146,
+      "correct": 135,
+      "tokens": 15136,
+      "accuracy": 92.46575342465754,
+      "efficiency": 89.1292481829412,
+      "score": 91.46480185214263,
+      "first": 118,
+      "five": 138,
+      "supported": 143,
+      "retained": 123,
+      "errors": {
+        "generator": 7,
+        "compression": 4
+      },
+      "mean_tokens": 103.67123287671232,
+      "mrr5": 0.8723744292237443,
+      "doc5": 138,
+      "support5": 141,
+      "families": 72
+    },
+    "outside": {
+      "n": 54,
+      "correct": 44,
+      "tokens": 5651,
+      "accuracy": 81.48148148148148,
+      "efficiency": 89.03803999922407,
+      "score": 83.74844903680425,
+      "first": 49,
+      "five": 53,
+      "supported": 54,
+      "retained": 41,
+      "errors": {
+        "compression": 4,
+        "generator": 6
+      },
+      "mean_tokens": 104.64814814814815,
+      "mrr5": 0.9444444444444444,
+      "doc5": 53,
+      "support5": 54,
+      "families": 48
+    }
+  },
+  "agreement": {
+    "held": 176,
+    "missed": 21,
+    "held25": 2,
+    "held26": 1
+  },
+  "preservation": {
+    "same": 193,
+    "added": 3,
+    "reordered": 4
+  },
+  "changes": [
+    {
+      "type": "mc",
+      "topic": "number",
+      "delta": 1,
+      "source": "added",
+      "route": "parent",
+      "loss": null,
+      "outcomes": [
+        "retrieval",
+        "correct",
+        "correct"
+      ],
+      "ranks": [
+        0,
+        1,
+        1
+      ]
+    }
+  ]
+}

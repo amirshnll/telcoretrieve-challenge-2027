@@ -1,0 +1,80 @@
+{
+  "arms": {
+    "base": {
+      "n": 200,
+      "correct": 178,
+      "tokens": 20787,
+      "accuracy": 89.0,
+      "efficiency": 89.10460356313585,
+      "score": 89.03138106894076,
+      "first": 164,
+      "five": 186,
+      "supported": 196,
+      "retained": 163,
+      "errors": {
+        "generator": 13,
+        "compression": 8,
+        "retrieval": 1
+      },
+      "mean_tokens": 103.935
+    },
+    "joint": {
+      "n": 200,
+      "correct": 179,
+      "tokens": 20787,
+      "accuracy": 89.5,
+      "efficiency": 89.10460356313585,
+      "score": 89.38138106894075,
+      "first": 167,
+      "five": 191,
+      "supported": 197,
+      "retained": 164,
+      "errors": {
+        "generator": 13,
+        "compression": 8
+      },
+      "mean_tokens": 103.935
+    },
+    "fusion": {
+      "n": 200,
+      "correct": 179,
+      "tokens": 20787,
+      "accuracy": 89.5,
+      "efficiency": 89.10460356313585,
+      "score": 89.38138106894075,
+      "first": 167,
+      "five": 191,
+      "supported": 197,
+      "retained": 164,
+      "errors": {
+        "generator": 13,
+        "compression": 8
+      },
+      "mean_tokens": 103.935
+    },
+    "prompt": {
+      "n": 200,
+      "correct": 178,
+      "tokens": 20787,
+      "accuracy": 89.0,
+      "efficiency": 89.10460356313585,
+      "score": 89.03138106894076,
+      "first": 164,
+      "five": 186,
+      "supported": 196,
+      "retained": 163,
+      "errors": {
+        "generator": 13,
+        "compression": 8,
+        "retrieval": 1
+      },
+      "mean_tokens": 103.935
+    }
+  },
+  "deltas": {
+    "retrieval": 1,
+    "prompt": 0,
+    "joint": 1,
+    "interaction": 0
+  }
+}

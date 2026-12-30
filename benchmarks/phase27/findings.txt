@@ -1,0 +1,98 @@
+Phase 27    Selective retrieval and prompt robustness
+
+Design
+
+Phase 25 focus supplies the full parent evidence and prompt. Phase 26
+precision provides potential improvements using weighted dense and sparse
+retrieval, adaptive reranking depth and structural features. Promotion
+requires a strong, materially better match with no recognized contradictory
+value. All parent documents and their original text remain available. A
+promotion can move a parent document or prepend one new document.
+
+The fresh sample is 200 synthetic facts from Rel-19, one hundred multiple
+choice and one hundred true or false. There are 120 standard families.
+The two question wordings share facts, options and labels. They are paired
+observations. Development families, prior sampled facts, source chunks,
+literal evidence and question stems were excluded. Only 54 questions are
+outside phase 26 families, and only two outside all past families. These
+samples cannot establish performance on previously unseen standards.
+
+The same eight controls were evaluated for both wordings. The parent
+and phase 26 run separate retrieval for each wording. On labelled data
+the candidate reads both lists from those exact controls, reloads the
+indexed texts, merges them and generates fresh answers. The audit checks
+the merge and membership question by question. Two prior banks provide
+four historical regression panels.
+
+The joint selector tested eight policies on the same development retrieval.
+Fusion won with 92 and 91 correct per 100, including 88 correct in both.
+Changing the row prompt tied it at higher cost. The brief policy improved
+true or false from 43 to 45 jointly correct but reduced multiple choice
+from 45 to 40. The second selector chose fusion for multiple choice and
+brief for true or false using these development results. The separate
+selector was added after the joint selection and locked before reading
+the fresh evaluation scores. It is an exploratory comparison.
+
+Competition inputs
+
+The two fresh end-to-end runs used 9963 input tokens for 100 questions
+each and produced byte-identical submissions. The live retrieval included
+both branches. The 8.75 candidates per question in telemetry.json describe
+the additional reranker only. Inference times of 256.15 and 265.90 seconds
+exclude model loading. Earlier archived measurements were 140.37 seconds
+for phase 25 and 122.83 seconds for phase 26. The timing comparison is
+descriptive because machine load differed. The extra branch is expensive
+relative to the small number of changed prompts.
+
+Two competition questions received promoted documents. One prompt and one
+answer changed versus phase 25. The answer labels are unavailable. All 155
+cyclic comparisons and 50 reversals retained the decoded answer. Regenerating
+all 2460 layouts produced zero prompt changes. The specialist reconstructed
+exactly the same requests, mappings and model output records for 405 public
+and order-test rows. Public results are shared with phase 27. There was no
+second specialist generation on the competition file. No submission was sent.
+
+Retrieval-only arm
+
+Relative to phase 25, six retrieval lists changed on the original wording
+and seven on the rewrite. The original lost one table question. The correct
+chunk moved from first to second and the compressed prompt did not retain
+the literal evidence. The rewrite recovered a numeric question by bringing
+the evidence to first place. Literal top-five support rose by four and five
+cases respectively. Net correct counts were 182 and 179, versus 183 and
+178 for phase 25. Correct on both wordings increased from 175 to 176.
+On the phase 26 bank the two counts were 191 and 182 versus 191 and 183.
+On the phase 25 bank they were 188 and 185 versus 186 and 184.
+
+Format-specific arm and decision
+
+The shorter true or false prompt cost three correct answers on the fresh
+originals and six on rewrites with evidence held fixed. The same losses
+occurred with the unmodified parent search. The net interaction in the
+two-by-two experiment was zero on both wordings. The specialist scored
+179 and 173 correct, including 172 correct both ways. It fixed two but
+lost five relative to fusion on the originals, then fixed three but lost
+nine on rewrites. The largest losses came from actor and term comparisons.
+These are exploratory results, not statistically conclusive estimates.
+
+Across all three banks, with 600 paired facts, phase 25 answered 560
+originals and 545 rewrites correctly, with 535 correct both ways. Phase
+26 scored 560, 542 and 534. Phase 27 scored 561, 546 and 538. The specialist
+scored 547, 532 and 526. The small gain from fusion is descriptive. Combining
+history and fresh data does not turn them into an independent test.
+
+Keep phase 25 as the working reference. Both phase 27 policies failed the
+internal release checks. Fresh accuracies for fusion were 91.0 and 89.5
+percent. Both missed the goal of over 92 percent. True or false accuracy
+was 86 and 87 percent, below the 93 percent target. The fresh sample lost
+one original multiple choice answer and the phase 26 bank lost one rewrite.
+The public token goal was met. Labelled original and rewritten prompts
+averaged 105.535 and 103.935 tokens, above 100. No competition accuracy
+or leaderboard score is inferred from these measurements.
+
+The archive contains aggregate results and checksums. The integrity audit
+matched 16740 document occurrences for the public and order runs, six
+labelled panels of both phase 27 policies and two solo panels against the
+index. All 733 tests passed. Flake8, Ruff, mypy and file checks passed.
+The two V100S devices peaked at 54 and 55 degrees Celsius. AMD execution
+was excluded. No model weights changed.

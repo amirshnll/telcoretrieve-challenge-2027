@@ -1,0 +1,83 @@
+{
+  "25": {
+    "pairs": {
+      "other": 8,
+      "bound": 22
+    },
+    "documents": 1050,
+    "top5": {
+      "unmeasured": 185,
+      "equivalent": 11,
+      "dimension": 4
+    },
+    "prompt": {
+      "unmeasured": 185,
+      "equivalent": 11,
+      "dimension": 4
+    }
+  },
+  "26": {
+    "pairs": {
+      "other": 8,
+      "bound": 22
+    },
+    "documents": 996,
+    "top5": {
+      "unmeasured": 185,
+      "equivalent": 11,
+      "dimension": 4
+    },
+    "prompt": {
+      "unmeasured": 185,
+      "equivalent": 11,
+      "dimension": 4
+    }
+  },
+  "27": {
+    "pairs": {
+      "other": 8,
+      "bound": 22
+    },
+    "documents": 1050,
+    "top5": {
+      "unmeasured": 185,
+      "equivalent": 11,
+      "dimension": 4
+    },
+    "prompt": {
+      "unmeasured": 185,
+      "equivalent": 11,
+      "dimension": 4
+    }
+  },
+  "agreement": {
+    "held": 181,
+    "missed": 17,
+    "held25": 1,
+    "lost25": 1
+  },
+  "preservation": {
+    "same": 198,
+    "reordered": 2
+  },
+  "changes": [
+    {
+      "type": "tf",
+      "topic": "condition",
+      "delta": -1,
+      "source": "reordered",
+      "route": "parent",
+      "loss": "neither_literal",
+      "outcomes": [
+        "correct",
+        "retrieval",
+        "retrieval"
+      ],
+      "ranks": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

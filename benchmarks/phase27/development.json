@@ -1,0 +1,155 @@
+{
+  "mode": "fusion",
+  "trials": [
+    {
+      "mode": "fusion",
+      "mc": {
+        "first": 46,
+        "second": 45,
+        "both": 45
+      },
+      "tf": {
+        "first": 46,
+        "second": 46,
+        "both": 43
+      },
+      "public": 9963,
+      "first": 10265,
+      "second": 10066
+    },
+    {
+      "mode": "terms",
+      "mc": {
+        "first": 46,
+        "second": 45,
+        "both": 45
+      },
+      "tf": {
+        "first": 45,
+        "second": 45,
+        "both": 42
+      },
+      "public": 9963,
+      "first": 10225,
+      "second": 10026
+    },
+    {
+      "mode": "rows",
+      "mc": {
+        "first": 46,
+        "second": 45,
+        "both": 45
+      },
+      "tf": {
+        "first": 46,
+        "second": 46,
+        "both": 43
+      },
+      "public": 9963,
+      "first": 10321,
+      "second": 10122
+    },
+    {
+      "mode": "numbers",
+      "mc": {
+        "first": 43,
+        "second": 42,
+        "both": 40
+      },
+      "tf": {
+        "first": 46,
+        "second": 44,
+        "both": 41
+      },
+      "public": 9963,
+      "first": 10147,
+      "second": 9987
+    },
+    {
+      "mode": "fields",
+      "mc": {
+        "first": 43,
+        "second": 42,
+        "both": 40
+      },
+      "tf": {
+        "first": 45,
+        "second": 45,
+        "both": 42
+      },
+      "public": 9963,
+      "first": 10191,
+      "second": 10031
+    },
+    {
+      "mode": "all",
+      "mc": {
+        "first": 43,
+        "second": 42,
+        "both": 40
+      },
+      "tf": {
+        "first": 43,
+        "second": 41,
+        "both": 38
+      },
+      "public": 9963,
+      "first": 10179,
+      "second": 10019
+    },
+    {
+      "mode": "brief",
+      "mc": {
+        "first": 43,
+        "second": 42,
+        "both": 40
+      },
+      "tf": {
+        "first": 47,
+        "second": 47,
+        "both": 45
+      },
+      "public": 9963,
+      "first": 10146,
+      "second": 9986
+    },
+    {
+      "mode": "source",
+      "mc": {
+        "first": 43,
+        "second": 42,
+        "both": 40
+      },
+      "tf": {
+        "first": 45,
+        "second": 44,
+        "both": 43
+      },
+      "public": 9963,
+      "first": 10145,
+      "second": 9985
+    }
+  ],
+  "cost": {
+    "fusion": 9963,
+    "terms": 9963,
+    "rows": 9963,
+    "numbers": 9963,
+    "fields": 9963,
+    "all": 9963,
+    "brief": 9963,
+    "source": 9963
+  },
+  "routes": {
+    "parent": 98,
+    "fusion.parent": 100,
+    "terms.parent": 100,
+    "rows.parent": 100,
+    "numbers.parent": 100,
+    "fields.parent": 100,
+    "all.parent": 100,
+    "brief.parent": 100,
+    "source.parent": 100,
+    "promoted": 2
+  }
+}

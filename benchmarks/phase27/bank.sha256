@@ -1,0 +1,9 @@
+bc8340293c26ebea2ddb33129f5108cfd748aa2a675dfad89b0e7588ef234a5e  ../runs/p27bank/unseen.json
+332d4a3f779891127189a935288bf9150eee0be0f86019d5eeb2c8a85fdc5945  ../runs/p27bank/original/answers.csv
+370717f25123bdffdf93cacb526ede1be8bc29200f770ce95be2a45b8ac7b807  ../runs/p27bank/original/manifest.json
+010df7eb054891b5d2d8ae09a29c305515e5ab6e331a55a9f6abc3a175baf448  ../runs/p27bank/original/provenance.jsonl
+d0c63b61d523ebae24b6c71d41995ebd85c5dc026394baa705e6dce51a4b75f1  ../runs/p27bank/original/questions.csv
+50037653359b0b88a644c07b9135c3f38d37bd47ebe654845fe955a6f96f292e  ../runs/p27bank/rewrite/answers.csv
+6e0ceeaa738d7a3fd8f45da19283d7334d7237dedde912d9fe434e1ecb2a3286  ../runs/p27bank/rewrite/manifest.json
+ee2f279d3aea0485f6cc4d193d19f71f9d80f0b13c45b8a865fa8f91cf4f8fe4  ../runs/p27bank/rewrite/provenance.jsonl
+b713722f10acff2dfa3b4d9289ab6d69d282aba971eaa5143b634f21f37a0057  ../runs/p27bank/rewrite/questions.csv
