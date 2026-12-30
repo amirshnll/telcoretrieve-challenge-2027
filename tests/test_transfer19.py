@@ -28,3 +28,11 @@ def test_remap() -> None:
         remap(opts, 3)
     with pytest.raises(ValueError):
         remap({"A": "yes", "B": "yes"}, 1)
+
+
+def test_rare_families() -> None:
+    from collections import Counter
+
+    from telco.transfer19 import frequent
+
+    assert frequent(Counter({"23": 3, "24": 1})) == {"23": 3}

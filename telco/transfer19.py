@@ -1,5 +1,6 @@
 import json
 import re
+from collections import Counter
 from dataclasses import replace
 from pathlib import Path
 from random import Random
@@ -69,6 +70,10 @@ def external(c: Case, index: int) -> Item:
     return item
 
 
+def frequent(counts: Counter[str]) -> Counter[str]:
+    return Counter({k: v for k, v in counts.items() if v > 2})
+
+
 def build(root: Path) -> None:
     dev, old = history(root)
     for name in ("p18blind", "p18confirm/p18blind", "p19/p18blind"):
@@ -78,7 +83,10 @@ def build(root: Path) -> None:
     db.scan()
     bank = ExpandedBank(db)
     bank.rng = Random(190503)
+    prior = bank.counts
+    bank.counts = frequent(prior)
     bank.fresh()
+    bank.counts = prior
     for i, k in enumerate(TOPICS[:-1]):
         bank.singles(k, i)
         print(k, len(bank.cases))
@@ -113,7 +121,12 @@ def build(root: Path) -> None:
         if rows(folder) != all_items:
             raise ValueError("Label drift")
         info = profile(Dataset.load(folder).questions)
-        info.update(prior=len(old), families=len({f.family for f in facts}), seed=190503)
+        info.update(
+            new_families=sum(not prior[f.family] for f in facts),
+            prior=len(old),
+            families=len({f.family for f in facts}),
+            seed=190503,
+        )
         (folder / "manifest.json").write_text(json.dumps(info, indent=2) + "\n")
         folder.rename(root / "p19transfer")
         print(info)
