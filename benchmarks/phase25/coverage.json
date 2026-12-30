@@ -1,0 +1,12 @@
+{
+  "overlap_by_bank": {
+    "p22bank/dev": 0,
+    "p22bank/blind": 138,
+    "p22logicbank": 35,
+    "p23bank/fresh": 172,
+    "p24bank/original": 0
+  },
+  "outside_23_and_24": 28,
+  "excluded_overlap": 0,
+  "outside_all_prior": 0
+}

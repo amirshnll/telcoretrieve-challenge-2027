@@ -1,0 +1,207 @@
+Phase 25    Evaluation of evidence restoration
+
+Keep focus as a research candidate. Retain the phase 23 parent for now.
+The locked candidate had the highest original, rewritten and paired
+accuracy of the seven tested versions on the new synthetic panel. It did
+not pass the full release criteria. The competition output is identical
+to 23. Nothing has been submitted to Zindi.
+
+Original accuracy rose from 90.5 to 93 percent versus phase 23. The
+rewrite rose from 90.5 to 92 percent, one correct answer below the
+required 185. Multiple choice reached 94/100 in both wordings. True
+or false rose from 90/89 to 92/90 but remained below both the target of
+93 per wording and the phase 24 results of 94/92. Mean cost was below
+100 on the competition file only when comparing the three main panels.
+The improvement over 23 remains uncertain and does not carry over to
+the unlabelled competition file.
+
+Fresh facts    correct out of 200 except for the four type rows
+
+Measure                          18a     20c      21      22      23      24      25
+Original                         171     176     175     171     181     175     186
+Reworded                         171     170     172     162     181     177     184
+Original choice / 100             87      88      87      89      91      81      94
+Original true or false / 100      84      88      88      82      90      94      92
+Reworded choice / 100             88      86      88      89      92      85      94
+Reworded true or false / 100      83      84      84      73      89      92      90
+Original local score          86.322  88.238  87.888  86.611  90.047  88.061  91.757
+Reworded local score          86.340  86.177  86.877  83.458  90.044  88.745  91.069
+Original mean tokens         113.300 107.265 107.265 102.890 105.150 101.110 106.585
+Reworded mean tokens         112.620 105.875 105.875 102.975 105.260 101.660 106.160
+Public mean tokens            122.71   99.76   99.76   99.76   99.85   94.87   99.85
+
+Local scores combine 70 percent accuracy with 30 percent token efficiency
+on the same labelled sample. Thresholds here are internal development
+targets. Public Test.csv labels were unavailable.
+
+Against 23 the original panel gained six correct and lost one. The paired
+exact p-value was 0.125 and the 95 percent family bootstrap interval for
+the difference was [0.00, 5.66] percentage points. The rewrite gained four
+and lost one with p=0.375 and interval [-0.52, 3.79]. These exploratory
+comparisons do not establish superiority over 23. The paired exact test
+treats individual facts as independent. The bootstrap instead resamples
+standard families with 20000 draws. No multiple comparison adjustment
+was applied.
+
+Of 30 two-row table questions, phase 25 answered 24 correctly in each
+wording. Phase 23 answered 19 and 22, and phase 24 answered 22 and 25.
+Numbers scored 47/49 for both wordings in 25 against 47 and 46 in 23.
+All five net gains in the original sample were on tables. On the rewrite,
+tables contributed two and numeric items one. The source changed in the
+prompt on 74 original and 57 rewritten questions. The retrieved chunks
+remained identical. Compared with 24, 25 recovered 15 of 16 original
+regressions against 23 and kept five of nine gains. On the rewrite these
+counts were 12 of 12 and two of eight.
+
+Diagnostic error counts for 25 were seven compression, four generation and
+three retrieval on the original. The corresponding rewrite counts were six,
+seven and three. These use text matching and can misclassify compressed
+tables even when values are correctly bound. The separate table check
+found explicit ordered bindings in 25 prompts versus 17 for phase 23 on
+each wording. Source matching and correct answers are different measures.
+
+Paired results and historical regression checks
+
+Measure                          18a     20c      21      22      23      24      25
+Both correct / 200               163     167     168     157     176     169     180
+Same answer / 200                182     186     187     180     189     185     189
+Phase 24 original                164     173     171     169     180     173     183
+Phase 24 reworded                164     164     166     164     177     175     180
+Phase 23 original                173     169     173     176     185     170     187
+Phase 23 reworded                167     167     172     170     184     175     184
+Phase 22 blind                   170     174     177     183     187     176     186
+Fixed evidence reworded          172     171     177     171     182     176     182
+Logic / 60                        57      58      58      58      58      52      58
+Primary                          185     181     185     181     185     175     185
+Stress                           140     181     180     176     180     169     180
+Confirmation                     167     182     181     176     181     157     181
+Transfer                         183     192     192     193     192     185     192
+Legacy rewrite                   175     188     189     190     189     184     189
+
+The first two rows refer to the new 200 facts. Five previously missed
+pairs became correct on both wordings and one regressed against 23,
+paired exact p=0.21875. On 28 items outside both recent evaluation family
+sets, 25 achieved 25/28 original and 24/28 reworded against 24 and 25 for
+23. Both versions got 23/28 correct on both wordings. This small subgroup
+does not demonstrate improved transfer to new standards.
+
+Of twelve historical checks, three improved, eight tied and one declined
+against 23. The phase 22 blind panel lost two true or false items net
+and gained one multiple choice answer net. Phase 25 exceeded 24 on all
+twelve checks by total count. Overlapping historical panels should not
+be pooled as independent data.
+
+Experimental design
+
+This experiment uses the phase 23 align policy for the question, source
+selection, instructions, option order and reverse mapping. The phase 24
+candidate is a control. Neither its shortened instructions nor its excerpt
+trimming is used in 25. The order and evaluation audits reject changed
+templates, mismatched source traces and contradictory answers for unchanged
+prompts. The selected model, embedding, reranker and offline inference
+settings were unchanged. No fine tuning, AMD execution or upload took place.
+
+1   Parent and prompt
+
+The base is the phase 23 development run. Selection used 100 development
+facts with two wordings, the saved evidence for each and unlabelled public
+prompt costs. The two wordings keep the same options and labels. The
+first development attempt stopped at a long instruction prefix. A failing
+regression test was added and the prefix parser corrected. All affected
+runs were archived outside the final output namespace. All six development
+variants were run again. The selected mode was locked before candidate
+evaluation. Model answers are never replaced with an extracted value.
+
+2   Template preservation
+
+A prompt is split at the evidence boundary. The prefix and everything from
+the question onwards must match phase 23 exactly, including all answer
+options, punctuation and the final task. Structural tests cover the compact,
+labelled and instruction-prefixed forms. A rejected candidate falls back
+to the original phase 23 input.
+
+3   Table support
+
+The table parser from 24 supplies two adjacent rows from the same retrieved
+table and a single column. Cells are rendered in question order with row
+names, column name and values. Conflicts disable the intervention. For
+multiple choice the ordered pair must match exactly one option. Negated,
+exception and position-dependent cases bypass the change. The true or
+false branch uses extracted pairs as evidence without changing the task.
+
+4   Protection from destructive trimming
+
+No general fragment deletion is applied. Numeric gaps require a unique
+matching statement and compatible units. Role extraction checks the action
+and the condition before reusing a complete source sentence. A definition
+must match the full text of the retrieved definition. Ambiguous values,
+unmatched options and over-budget alternatives retain the parent input.
+The replacement body may use at most 100 tokens. The complete input may
+grow by at most 20 tokens and must fit the generator cap. The target of
+less than 100 tokens is a mean on the competition file, not a row limit.
+
+5   Multiple choice and development selection
+
+The focus variant adds a sourced field after the supporting clause for
+eligible multiple choice items. The generator receives the actual options
+and selects a label. All development variants had an estimated public
+cost of 9985 tokens. Each eligible variant must retain the base counts
+for each question type on the original, rewrite and paired measures.
+
+Correct out of 100                    Original   Reworded   Both
+23 base                                     89         87     84
+rows                                        90         88     85
+pairs                                       91         90     87
+restore                                     91         90     87
+focus                                       92         91     88
+trace                                       90         88     86
+value                                       91         90     87
+
+6   True or false
+
+In development the original, reworded and paired counts out of 50 were
+45/44/41 for phase 23 and 46/46/43 for focus. Multiple choice counts
+were 44/43/43 and 46/45/45, respectively. No mode met the strict accuracy
+goal on both development wordings. The strongest eligible mode was focus.
+
+7   New holdout
+
+The 200 synthetic facts come from 121 standard families, with 100 multiple
+choice and 100 true or false items. Each fact is evaluated with two wordings.
+The original wording matches public counts by question format and heuristic
+intent at double the public sample size. Stems average 31.365 tokens versus
+24.93 on the public file. Separate searches are run for the two wordings.
+The six controls were generated on both new panels. The phase 25 runs use
+the same retrieved evidence as phases 22, 23 and 24. A pair counts as one
+fact. Source labels are constructed from documents and may be ambiguous.
+
+Excluding all families from both recent evaluations together could not
+satisfy all question categories. The final split excludes development and
+phase 24 evaluation families. No source chunk ID, fact key or evidence text
+was reused across the checked history. Standards can recur. 172 facts come
+from families also present in phase 23. The remaining 28 were examined
+separately after the split was built. All families appeared somewhere in
+the broader evaluation history. The data are new at the fact level.
+
+Public evaluation and monitoring
+
+Each of the two independent runs used one generator call per question on
+100 unlabelled rows. There were no empty answers. Input cost was 9985
+tokens, mean 99.85, and efficiency 89.4878 percent. Evaluation times were
+140.37 and 142.09 seconds excluding model loading. The CSV, generation log
+and option mapping matched byte for byte both across devices and against
+phase 23. The public file activated the parent path on all 100 rows.
+There is no basis to expect a leaderboard gain over 23 from this file.
+Relative to 24, 16 answers changed and mean cost increased by 4.98 tokens.
+No public labels were used. The file was used for cost estimates and
+matching the distribution of validation questions, so its cost is not a
+blind estimate.
+
+All 155 cyclic tests and 50 reverse order tests preserved the answer text.
+Prompt and decoding checks covered all 2460 constructed option layouts
+at fixed retrieval with no drift. Layout checks do not generate answers.
+The run logs and exact prompts are private on OVH. The repository contains
+aggregates and hashes only. Tests and processing ran on OVH in background
+jobs. All 658 tests passed. Flake8, Ruff and mypy passed and the audit
+covered 502 Python files. The bank, selection, release and archived result
+fingerprints are separate. See reproduce.txt for the command sequence.

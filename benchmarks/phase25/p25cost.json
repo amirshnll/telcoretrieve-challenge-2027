@@ -1,0 +1,20 @@
+{
+  "cost": {
+    "base": 9985,
+    "rows": 9985,
+    "pairs": 9985,
+    "restore": 9985,
+    "focus": 9985,
+    "trace": 9985,
+    "value": 9985
+  },
+  "routes": {
+    "base.base": 100,
+    "rows.base": 100,
+    "pairs.base": 100,
+    "restore.base": 100,
+    "focus.base": 100,
+    "trace.base": 100,
+    "value.base": 100
+  }
+}

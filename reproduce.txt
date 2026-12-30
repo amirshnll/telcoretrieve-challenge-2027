@@ -1812,3 +1812,91 @@ panels. Public runs search the index directly. The fixed style experiment
 reuses original retrieval. Crossed runs swap context and
 format on the phase 23 panel and both new wordings, holding retrieval fixed.
 No results from these checks are used to retune the frozen candidate.
+
+Phase twenty five
+
+Use the verified phase 24 workspace on OVH with all prior private run folders,
+the pinned offline reference package, model snapshots, index and Python 3.11.
+Run in a background Bash shell from the app directory. Start with a fresh p25
+namespace. The inference parent is phase 23 align. Phase 24 is a control and
+a source of table parsing utilities. Keep the two devices independent.
+
+set -eo pipefail
+umask 077
+source ../.venv/bin/activate
+export HF_HUB_OFFLINE=1 ANONYMIZED_TELEMETRY=False TOKENIZERS_PARALLELISM=false
+export MPLBACKEND=Agg TRANSFORMERS_VERBOSITY=error PYTHONHASHSEED=1234 PYTHONPATH=.
+dest=benchmarks/phase25
+mkdir -p "$dest"
+sha256sum --quiet -c benchmarks/phase23/{bank,freeze,release}.sha256
+sha256sum --quiet -c benchmarks/phase24/{bank,freeze,release}.sha256
+sha256sum --quiet -c "$dest/release.sha256"
+python -m flake8 telco tests
+ruff check tests telco
+mypy telco tests
+python -m pytest -q
+python -u -m telco.bank25 build
+sha256sum --quiet -c "$dest/bank.sha256"
+CUDA_VISIBLE_DEVICES=0 python -u -m telco.bank25 original &
+p=$!
+CUDA_VISIBLE_DEVICES=1 python -u -m telco.bank25 rewrite
+wait "$p"
+python -u -m telco.trial25 cost
+CUDA_VISIBLE_DEVICES=0 python -u -m telco.trial25 dev &
+p=$!
+CUDA_VISIBLE_DEVICES=1 python -u -m telco.trial25 practice
+wait "$p"
+python -u -m telco.trial25 select
+sha256sum --quiet -c "$dest/freeze.sha256"
+CUDA_VISIBLE_DEVICES=0 python -u -m telco.run25 official cycle original previous_original fresh blind style primary stress &
+p=$!
+CUDA_VISIBLE_DEVICES=1 python -u -m telco.run25 repeat reverse rewrite previous_rewrite alternate logic confirmation transfer legacy
+wait "$p"
+python -u -m telco.order25 layouts
+python -u -m telco.order25 check
+for key in original rewrite previous_original previous_rewrite fresh alternate blind style logic primary stress confirmation transfer legacy finish; do
+    python -u -m telco.report25 "$key"
+done
+cp ../runs/p25{choice,cost}.json "$dest/"
+for key in original rewrite; do
+    cp "../runs/p25bank/$key/manifest.json" "$dest/$key-profile.json"
+done
+for key in official repeat reverse; do
+    cp "../runs/p25$key/metrics.json" "$dest/$key-metrics.json"
+done
+python -m telco.plot25
+python -u -m telco.cohort25
+
+For the single primary competition run only, start from phase 23 and use
+the same environment with dest set as above. Leave p25official absent.
+
+cp "$dest/p25choice.json" ../runs/
+CUDA_VISIBLE_DEVICES=0 python -u -m telco.run25 official
+
+All generated CSVs, exact model input logs, retrieval traces, option
+mappings, private questions, labels and source extracts stay on OVH.
+The order, repeat and reversal experiments are separate from the primary
+run. No answers from any diagnostic experiment enter the primary CSV.
+
+The base arm uses the original phase 23 development journals. The six other
+arms replay the corresponding retrieval. Choice requires fewer than 10000
+tokens on the 100 unlabelled competition questions and no decrease for either
+question type on either development wording or their paired correctness.
+The rank favours more than 92 correct on each development wording, then
+paired accuracy, worst wording, total correct, paired choice accuracy and
+cost. Ties follow the fixed mode order. The hash of the chosen configuration
+and the participating code is checked before candidate testing.
+
+Each new wording has its own retrieval run with 18a. The other versions
+reuse the search for that wording. The scoped evidence step is applied to
+22 and 23. Both 24 and 25 reuse the exact phase 23 evidence. The two
+competition runs and the reverse run search the index directly. The style
+test keeps retrieved evidence fixed. The final gate requires over 92 percent
+in both new wordings, at least 93 of 100 true or false items per wording,
+no losses by type or paired count against the control, no decline in twelve
+historical comparisons and all public order, repeat and budget checks.
+The family subgroup outside phases 23 and 24 is diagnostic only.
+
+The archive records the original timings, monitoring samples and run logs.
+Performance measurements vary by execution. The outputs manifest verifies
+the archived aggregates, not timing equality across subsequent runs.

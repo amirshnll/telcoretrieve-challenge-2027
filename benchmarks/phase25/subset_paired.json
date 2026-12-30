@@ -1,0 +1,632 @@
+{
+  "18a": {
+    "n": 28,
+    "both": 22,
+    "same": 26,
+    "original": 24,
+    "rewrite": 22,
+    "lost": 2,
+    "gained": 0,
+    "to25": {
+      "gained": 3,
+      "lost": 2,
+      "p": 1.0
+    },
+    "kinds": {
+      "mc": {
+        "n": 16,
+        "both": 14,
+        "same": 15,
+        "original": 15,
+        "rewrite": 14,
+        "lost": 1,
+        "gained": 0
+      },
+      "tf": {
+        "n": 12,
+        "both": 8,
+        "same": 11,
+        "original": 9,
+        "rewrite": 8,
+        "lost": 1,
+        "gained": 0
+      }
+    },
+    "sources": {
+      "condition": {
+        "n": 1,
+        "both": 1,
+        "same": 1,
+        "original": 1,
+        "rewrite": 1,
+        "lost": 0,
+        "gained": 0
+      },
+      "gloss": {
+        "n": 8,
+        "both": 7,
+        "same": 7,
+        "original": 8,
+        "rewrite": 7,
+        "lost": 1,
+        "gained": 0
+      },
+      "number": {
+        "n": 2,
+        "both": 1,
+        "same": 1,
+        "original": 2,
+        "rewrite": 1,
+        "lost": 1,
+        "gained": 0
+      },
+      "pair": {
+        "n": 10,
+        "both": 6,
+        "same": 10,
+        "original": 6,
+        "rewrite": 6,
+        "lost": 0,
+        "gained": 0
+      },
+      "rule": {
+        "n": 5,
+        "both": 5,
+        "same": 5,
+        "original": 5,
+        "rewrite": 5,
+        "lost": 0,
+        "gained": 0
+      },
+      "sequence": {
+        "n": 2,
+        "both": 2,
+        "same": 2,
+        "original": 2,
+        "rewrite": 2,
+        "lost": 0,
+        "gained": 0
+      }
+    }
+  },
+  "20c": {
+    "n": 28,
+    "both": 21,
+    "same": 25,
+    "original": 24,
+    "rewrite": 21,
+    "lost": 3,
+    "gained": 0,
+    "to25": {
+      "gained": 3,
+      "lost": 1,
+      "p": 0.625
+    },
+    "kinds": {
+      "mc": {
+        "n": 16,
+        "both": 13,
+        "same": 14,
+        "original": 15,
+        "rewrite": 13,
+        "lost": 2,
+        "gained": 0
+      },
+      "tf": {
+        "n": 12,
+        "both": 8,
+        "same": 11,
+        "original": 9,
+        "rewrite": 8,
+        "lost": 1,
+        "gained": 0
+      }
+    },
+    "sources": {
+      "condition": {
+        "n": 1,
+        "both": 1,
+        "same": 1,
+        "original": 1,
+        "rewrite": 1,
+        "lost": 0,
+        "gained": 0
+      },
+      "gloss": {
+        "n": 8,
+        "both": 7,
+        "same": 7,
+        "original": 8,
+        "rewrite": 7,
+        "lost": 1,
+        "gained": 0
+      },
+      "number": {
+        "n": 2,
+        "both": 1,
+        "same": 1,
+        "original": 2,
+        "rewrite": 1,
+        "lost": 1,
+        "gained": 0
+      },
+      "pair": {
+        "n": 10,
+        "both": 5,
+        "same": 9,
+        "original": 6,
+        "rewrite": 5,
+        "lost": 1,
+        "gained": 0
+      },
+      "rule": {
+        "n": 5,
+        "both": 5,
+        "same": 5,
+        "original": 5,
+        "rewrite": 5,
+        "lost": 0,
+        "gained": 0
+      },
+      "sequence": {
+        "n": 2,
+        "both": 2,
+        "same": 2,
+        "original": 2,
+        "rewrite": 2,
+        "lost": 0,
+        "gained": 0
+      }
+    }
+  },
+  "21": {
+    "n": 28,
+    "both": 21,
+    "same": 25,
+    "original": 22,
+    "rewrite": 22,
+    "lost": 1,
+    "gained": 1,
+    "to25": {
+      "gained": 2,
+      "lost": 0,
+      "p": 0.5
+    },
+    "kinds": {
+      "mc": {
+        "n": 16,
+        "both": 13,
+        "same": 14,
+        "original": 13,
+        "rewrite": 14,
+        "lost": 0,
+        "gained": 1
+      },
+      "tf": {
+        "n": 12,
+        "both": 8,
+        "same": 11,
+        "original": 9,
+        "rewrite": 8,
+        "lost": 1,
+        "gained": 0
+      }
+    },
+    "sources": {
+      "condition": {
+        "n": 1,
+        "both": 1,
+        "same": 1,
+        "original": 1,
+        "rewrite": 1,
+        "lost": 0,
+        "gained": 0
+      },
+      "gloss": {
+        "n": 8,
+        "both": 7,
+        "same": 7,
+        "original": 8,
+        "rewrite": 7,
+        "lost": 1,
+        "gained": 0
+      },
+      "number": {
+        "n": 2,
+        "both": 2,
+        "same": 2,
+        "original": 2,
+        "rewrite": 2,
+        "lost": 0,
+        "gained": 0
+      },
+      "pair": {
+        "n": 10,
+        "both": 4,
+        "same": 8,
+        "original": 4,
+        "rewrite": 5,
+        "lost": 0,
+        "gained": 1
+      },
+      "rule": {
+        "n": 5,
+        "both": 5,
+        "same": 5,
+        "original": 5,
+        "rewrite": 5,
+        "lost": 0,
+        "gained": 0
+      },
+      "sequence": {
+        "n": 2,
+        "both": 2,
+        "same": 2,
+        "original": 2,
+        "rewrite": 2,
+        "lost": 0,
+        "gained": 0
+      }
+    }
+  },
+  "22": {
+    "n": 28,
+    "both": 21,
+    "same": 23,
+    "original": 24,
+    "rewrite": 23,
+    "lost": 3,
+    "gained": 2,
+    "to25": {
+      "gained": 3,
+      "lost": 1,
+      "p": 0.625
+    },
+    "kinds": {
+      "mc": {
+        "n": 16,
+        "both": 13,
+        "same": 14,
+        "original": 14,
+        "rewrite": 14,
+        "lost": 1,
+        "gained": 1
+      },
+      "tf": {
+        "n": 12,
+        "both": 8,
+        "same": 9,
+        "original": 10,
+        "rewrite": 9,
+        "lost": 2,
+        "gained": 1
+      }
+    },
+    "sources": {
+      "condition": {
+        "n": 1,
+        "both": 1,
+        "same": 1,
+        "original": 1,
+        "rewrite": 1,
+        "lost": 0,
+        "gained": 0
+      },
+      "gloss": {
+        "n": 8,
+        "both": 7,
+        "same": 7,
+        "original": 8,
+        "rewrite": 7,
+        "lost": 1,
+        "gained": 0
+      },
+      "number": {
+        "n": 2,
+        "both": 1,
+        "same": 1,
+        "original": 2,
+        "rewrite": 1,
+        "lost": 1,
+        "gained": 0
+      },
+      "pair": {
+        "n": 10,
+        "both": 6,
+        "same": 8,
+        "original": 6,
+        "rewrite": 8,
+        "lost": 0,
+        "gained": 2
+      },
+      "rule": {
+        "n": 5,
+        "both": 4,
+        "same": 4,
+        "original": 5,
+        "rewrite": 4,
+        "lost": 1,
+        "gained": 0
+      },
+      "sequence": {
+        "n": 2,
+        "both": 2,
+        "same": 2,
+        "original": 2,
+        "rewrite": 2,
+        "lost": 0,
+        "gained": 0
+      }
+    }
+  },
+  "23": {
+    "n": 28,
+    "both": 23,
+    "same": 25,
+    "original": 24,
+    "rewrite": 25,
+    "lost": 1,
+    "gained": 2,
+    "to25": {
+      "gained": 1,
+      "lost": 1,
+      "p": 1.0
+    },
+    "kinds": {
+      "mc": {
+        "n": 16,
+        "both": 14,
+        "same": 15,
+        "original": 14,
+        "rewrite": 15,
+        "lost": 0,
+        "gained": 1
+      },
+      "tf": {
+        "n": 12,
+        "both": 9,
+        "same": 10,
+        "original": 10,
+        "rewrite": 10,
+        "lost": 1,
+        "gained": 1
+      }
+    },
+    "sources": {
+      "condition": {
+        "n": 1,
+        "both": 1,
+        "same": 1,
+        "original": 1,
+        "rewrite": 1,
+        "lost": 0,
+        "gained": 0
+      },
+      "gloss": {
+        "n": 8,
+        "both": 7,
+        "same": 7,
+        "original": 8,
+        "rewrite": 7,
+        "lost": 1,
+        "gained": 0
+      },
+      "number": {
+        "n": 2,
+        "both": 2,
+        "same": 2,
+        "original": 2,
+        "rewrite": 2,
+        "lost": 0,
+        "gained": 0
+      },
+      "pair": {
+        "n": 10,
+        "both": 6,
+        "same": 8,
+        "original": 6,
+        "rewrite": 8,
+        "lost": 0,
+        "gained": 2
+      },
+      "rule": {
+        "n": 5,
+        "both": 5,
+        "same": 5,
+        "original": 5,
+        "rewrite": 5,
+        "lost": 0,
+        "gained": 0
+      },
+      "sequence": {
+        "n": 2,
+        "both": 2,
+        "same": 2,
+        "original": 2,
+        "rewrite": 2,
+        "lost": 0,
+        "gained": 0
+      }
+    }
+  },
+  "24": {
+    "n": 28,
+    "both": 21,
+    "same": 24,
+    "original": 22,
+    "rewrite": 24,
+    "lost": 1,
+    "gained": 3,
+    "to25": {
+      "gained": 4,
+      "lost": 2,
+      "p": 0.6875
+    },
+    "kinds": {
+      "mc": {
+        "n": 16,
+        "both": 11,
+        "same": 14,
+        "original": 11,
+        "rewrite": 13,
+        "lost": 0,
+        "gained": 2
+      },
+      "tf": {
+        "n": 12,
+        "both": 10,
+        "same": 10,
+        "original": 11,
+        "rewrite": 11,
+        "lost": 1,
+        "gained": 1
+      }
+    },
+    "sources": {
+      "condition": {
+        "n": 1,
+        "both": 1,
+        "same": 1,
+        "original": 1,
+        "rewrite": 1,
+        "lost": 0,
+        "gained": 0
+      },
+      "gloss": {
+        "n": 8,
+        "both": 4,
+        "same": 6,
+        "original": 5,
+        "rewrite": 5,
+        "lost": 1,
+        "gained": 1
+      },
+      "number": {
+        "n": 2,
+        "both": 2,
+        "same": 2,
+        "original": 2,
+        "rewrite": 2,
+        "lost": 0,
+        "gained": 0
+      },
+      "pair": {
+        "n": 10,
+        "both": 7,
+        "same": 8,
+        "original": 7,
+        "rewrite": 9,
+        "lost": 0,
+        "gained": 2
+      },
+      "rule": {
+        "n": 5,
+        "both": 5,
+        "same": 5,
+        "original": 5,
+        "rewrite": 5,
+        "lost": 0,
+        "gained": 0
+      },
+      "sequence": {
+        "n": 2,
+        "both": 2,
+        "same": 2,
+        "original": 2,
+        "rewrite": 2,
+        "lost": 0,
+        "gained": 0
+      }
+    }
+  },
+  "25": {
+    "n": 28,
+    "both": 23,
+    "same": 25,
+    "original": 25,
+    "rewrite": 24,
+    "lost": 2,
+    "gained": 1,
+    "to25": {
+      "gained": 0,
+      "lost": 0,
+      "p": 1.0
+    },
+    "kinds": {
+      "mc": {
+        "n": 16,
+        "both": 14,
+        "same": 16,
+        "original": 14,
+        "rewrite": 14,
+        "lost": 0,
+        "gained": 0
+      },
+      "tf": {
+        "n": 12,
+        "both": 9,
+        "same": 9,
+        "original": 11,
+        "rewrite": 10,
+        "lost": 2,
+        "gained": 1
+      }
+    },
+    "sources": {
+      "condition": {
+        "n": 1,
+        "both": 1,
+        "same": 1,
+        "original": 1,
+        "rewrite": 1,
+        "lost": 0,
+        "gained": 0
+      },
+      "gloss": {
+        "n": 8,
+        "both": 7,
+        "same": 7,
+        "original": 8,
+        "rewrite": 7,
+        "lost": 1,
+        "gained": 0
+      },
+      "number": {
+        "n": 2,
+        "both": 2,
+        "same": 2,
+        "original": 2,
+        "rewrite": 2,
+        "lost": 0,
+        "gained": 0
+      },
+      "pair": {
+        "n": 10,
+        "both": 6,
+        "same": 8,
+        "original": 7,
+        "rewrite": 7,
+        "lost": 1,
+        "gained": 1
+      },
+      "rule": {
+        "n": 5,
+        "both": 5,
+        "same": 5,
+        "original": 5,
+        "rewrite": 5,
+        "lost": 0,
+        "gained": 0
+      },
+      "sequence": {
+        "n": 2,
+        "both": 2,
+        "same": 2,
+        "original": 2,
+        "rewrite": 2,
+        "lost": 0,
+        "gained": 0
+      }
+    }
+  }
+}

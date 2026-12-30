@@ -1,0 +1,51 @@
+{
+  "official": true,
+  "original_and_rewrite": [
+    186,
+    184
+  ],
+  "tf": [
+    92,
+    90
+  ],
+  "mc_delta": [
+    7,
+    6
+  ],
+  "tf_delta": [
+    4,
+    6
+  ],
+  "both_delta": 12,
+  "previous": [
+    12,
+    14,
+    14,
+    12,
+    0,
+    0,
+    0,
+    0,
+    0,
+    9,
+    0,
+    5
+  ],
+  "deltas": {
+    "previous_original": 12,
+    "previous_rewrite": 14,
+    "fresh": 14,
+    "alternate": 12,
+    "primary": 0,
+    "stress": 0,
+    "confirmation": 0,
+    "transfer": 0,
+    "legacy": 0,
+    "blind": 9,
+    "logic": 0,
+    "original": 11,
+    "rewrite": 12
+  },
+  "style": 5,
+  "passed": false
+}

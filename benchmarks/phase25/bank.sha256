@@ -1,0 +1,9 @@
+2d2ef181bb9c82128e11ffe4ff7c92e73565861b3c9e2fff70d5dfadae61e87b  ../runs/p25bank/unseen.json
+f465c5db53cc4e2bdf2cee7d54f5cca89fa463c7e3fdb938170976697eac14b3  ../runs/p25bank/original/answers.csv
+d20c54106a4236a550b37ff7c08d3bef4d1f4b61906b33aa7b2f9d670d67f754  ../runs/p25bank/original/manifest.json
+5b768c37e26f298173bac43198453780e5650bcb495732d8343440b425660537  ../runs/p25bank/original/provenance.jsonl
+f123016704543b84bb9079bad7b1622087456fd3601699a48efbab99c32390db  ../runs/p25bank/original/questions.csv
+ab8506f4a1838719aa4bbe8d0862dbf6f9555d5a2f00db6ee253c10fb33ef7ea  ../runs/p25bank/rewrite/answers.csv
+277524459a9e4515abdf666dee42a5489faa38b431e8895c4bd00eb70fa8fcc2  ../runs/p25bank/rewrite/manifest.json
+e5b5cf6ee7c695b68cc4cfbda81dca8401eb3ffd9333dd551f47435a28187450  ../runs/p25bank/rewrite/provenance.jsonl
+86754a282955b882f03f270d29f0d462d264b6c7c58c9784ded73d9f668c5ab4  ../runs/p25bank/rewrite/questions.csv

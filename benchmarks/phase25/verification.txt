@@ -1,0 +1,210 @@
+Python 3.11.18
+........................................................................ [ 11%]
+........................................................................ [ 22%]
+........................................................................ [ 34%]
+........................................................................ [ 45%]
+........................................................................ [ 57%]
+........................................................................ [ 68%]
+........................................................................ [ 79%]
+........................................................................ [ 91%]
+.......................................................                  [100%]
+631 passed in 34.65s
+DONE
+.....                                                                    [100%]
+5 passed in 5.83s
+All checks passed!
+Success: no issues found in 486 source files
+DONE
+.......................                                                  [100%]
+23 passed in 6.45s
+All checks passed!
+Success: no issues found in 498 source files
+Counter({'base': 9985, 'rows': 9985, 'pairs': 9985, 'restore': 9985, 'focus': 9985, 'trace': 9985, 'value': 9985}) Counter({'base.base': 100, 'rows.base': 100, 'pairs.base': 100, 'restore.base': 100, 'focus.base': 100, 'trace.base': 100, 'value.base': 100})
+Score(mode='base', mc=Counts(first=44, second=43, both=43), tf=Counts(first=45, second=44, both=41), public=9985, first=10121, second=9958)
+Score(mode='rows', mc=Counts(first=45, second=44, both=44), tf=Counts(first=45, second=44, both=41), public=9985, first=10142, second=9979)
+Score(mode='pairs', mc=Counts(first=45, second=44, both=44), tf=Counts(first=46, second=46, both=43), public=9985, first=10152, second=9989)
+Score(mode='restore', mc=Counts(first=45, second=44, both=44), tf=Counts(first=46, second=46, both=43), public=9985, first=10164, second=10001)
+Score(mode='focus', mc=Counts(first=46, second=45, both=45), tf=Counts(first=46, second=46, both=43), public=9985, first=10269, second=10070)
+Score(mode='trace', mc=Counts(first=44, second=44, both=44), tf=Counts(first=46, second=44, both=42), public=9985, first=10302, second=10103)
+Score(mode='value', mc=Counts(first=45, second=44, both=44), tf=Counts(first=46, second=46, both=43), public=9985, first=10195, second=9996)
+Selected focus
+DONE
+..                                                                       [100%]
+2 passed in 5.68s
+All checks passed!
+Success: no issues found in 502 source files
+All checks passed!
+Success: no issues found in 502 source files
+........................................................................ [ 10%]
+........................................................................ [ 21%]
+........................................................................ [ 32%]
+........................................................................ [ 43%]
+........................................................................ [ 54%]
+........................................................................ [ 65%]
+........................................................................ [ 76%]
+........................................................................ [ 87%]
+........................................................................ [ 98%]
+..........                                                               [100%]
+658 passed in 36.78s
+502 files verified
+DONE
+{'layouts': 2460, 'drift': 0}
+{'audit': {'calls': 100, 'rows': 100, 'tokens': 9985, 'submission_sha256': 'eb2fd471880f2a9ea84f446e3a8b9d5f7b30f7e5b5ce24691daa52d7b0e287b0'}, 'repeat': True, 'cyclic': {'first': 50, 'same': 155, 'pairs': 155, 'all': 50, 'letter': 0, 'n': 50}, 'reverse': 50, 'routes': Counter({'base': 100}), 'effects': Counter({'unchanged': 100, 'unchanged_answer_changes': 0}), 'tokens_saved': Counter({'unchanged': 0, 'body': 0}), 'changes': {'18a': {'changes': Counter({'prompt_only': 65, 'unchanged': 35}), 'answers': 19, 'prompts': 65, 'retrieval': 0}, '20c': {'changes': Counter({'unchanged': 54, 'prompt_only': 46}), 'answers': 16, 'prompts': 46, 'retrieval': 0}, '21': {'changes': Counter({'unchanged': 99, 'prompt_only': 1}), 'answers': 0, 'prompts': 1, 'retrieval': 0}, '22': {'changes': Counter({'unchanged': 99, 'prompt_only': 1}), 'answers': 0, 'prompts': 1, 'retrieval': 0}, '23': {'changes': Counter({'unchanged': 100}), 'answers': 0, 'prompts': 0, 'retrieval': 0}, '24': {'changes': Counter({'prompt_only': 77, 'unchanged': 23}), 'answers': 16, 'prompts': 77, 'retrieval': 0}}, 'passed': True}
+DONE
+original Counter({'base.retained': 112, 'quantity.retained': 25, 'actor.retained': 20, 'table.retained': 14, 'base.unresolved': 12, 'term.retained': 8, 'table.gain': 6, 'table.loss': 1, 'budget.retained': 1, 'budget.unresolved': 1})
+18a 171 200 86.3215 113.3 19 4
+20c 176 200 88.2384 107.265 14 4
+21 175 200 87.8884 107.265 13 2
+22 171 200 86.6107 102.89 18 3
+23 181 200 90.0474 105.15 6 1
+24 175 200 88.0608 101.11 16 5
+25 186 200 91.7573 106.585 0 0
+rewrite Counter({'base.retained': 129, 'actor.retained': 20, 'table.retained': 16, 'base.unresolved': 14, 'quantity.retained': 9, 'term.retained': 6, 'table.gain': 3, 'table.loss': 1, 'table.unresolved': 1, 'quantity.gain': 1})
+18a 171 200 86.3402 112.62 17 4
+20c 170 200 86.1771 105.875 17 3
+21 172 200 86.8771 105.875 13 1
+22 162 200 83.4583 102.975 24 2
+23 181 200 90.0443 105.26 4 1
+24 177 200 88.7453 101.66 14 7
+25 184 200 91.0692 106.16 0 0
+previous_original Counter({'base.retained': 111, 'quantity.retained': 30, 'actor.retained': 15, 'table.retained': 12, 'base.unresolved': 11, 'term.retained': 10, 'table.gain': 3, 'table.unresolved': 2, 'quantity.gain': 2, 'budget.unresolved': 2, 'table.loss': 2})
+18a 164 200 83.9754 109.535 24 5
+20c 173 200 87.346 101.635 15 5
+21 171 200 86.646 101.635 16 4
+22 169 200 86.0705 97.235 17 3
+23 180 200 89.8734 98.895 5 2
+24 173 200 87.5234 95.375 14 4
+25 183 200 90.8726 100.69 0 0
+previous_rewrite Counter({'base.retained': 126, 'base.unresolved': 15, 'actor.retained': 15, 'quantity.retained': 13, 'table.retained': 13, 'term.retained': 9, 'table.gain': 3, 'table.unresolved': 2, 'budget.unresolved': 2, 'quantity.gain': 1, 'table.loss': 1})
+18a 164 200 83.9811 109.33 21 5
+20c 164 200 84.2551 99.54 21 5
+21 166 200 84.9551 99.54 16 2
+22 164 200 84.3195 97.27 19 3
+23 177 200 88.8275 98.75 4 1
+24 175 200 88.2075 95.935 11 6
+25 180 200 89.8415 100.02 0 0
+fresh Counter({'base.retained': 118, 'quantity.retained': 25, 'table.retained': 19, 'actor.retained': 12, 'term.retained': 9, 'base.unresolved': 8, 'table.gain': 3, 'table.unresolved': 3, 'quantity.loss': 1, 'table.loss': 1, 'quantity.gain': 1})
+18a 173 200 87.0573 112.0 20 6
+20c 169 200 85.7992 106.875 23 5
+21 173 200 87.1992 106.875 19 5
+22 176 200 88.3474 103.365 14 3
+23 185 200 91.4523 104.975 4 2
+24 170 200 86.3144 100.98 21 4
+25 187 200 92.1143 106.335 0 0
+alternate Counter({'base.retained': 133, 'table.retained': 19, 'quantity.retained': 12, 'actor.retained': 12, 'base.unresolved': 11, 'term.retained': 6, 'table.unresolved': 3, 'table.gain': 2, 'table.loss': 2})
+18a 167 200 84.9778 111.255 24 7
+20c 167 200 85.1347 105.605 22 5
+21 172 200 86.8847 105.605 18 6
+22 170 200 86.2667 102.675 18 4
+23 184 200 91.1193 104.365 2 2
+24 175 200 88.0516 101.435 11 2
+25 184 200 91.097 105.165 0 0
+blind Counter({'base.retained': 109, 'quantity.retained': 29, 'actor.retained': 21, 'table.retained': 17, 'base.unresolved': 8, 'term.retained': 6, 'table.loss': 4, 'table.gain': 2, 'budget.retained': 1, 'budget.unresolved': 1, 'quantity.gain': 1, 'table.unresolved': 1})
+18a 170 200 86.0734 109.605 22 6
+20c 174 200 87.575 105.95 15 3
+21 177 200 88.625 105.95 12 3
+22 183 200 90.8232 102.445 8 5
+23 187 200 92.1857 103.78 3 4
+24 176 200 88.4547 99.555 14 4
+25 186 200 91.7904 105.4 0 0
+Fixed retrieval
+paired 18a {'n': 200, 'both': 160, 'same': 177, 'original': 170, 'rewrite': 172, 'lost': 10, 'gained': 12}
+paired 20c {'n': 200, 'both': 165, 'same': 183, 'original': 174, 'rewrite': 171, 'lost': 9, 'gained': 6}
+paired 21 {'n': 200, 'both': 172, 'same': 190, 'original': 177, 'rewrite': 177, 'lost': 5, 'gained': 5}
+paired 22 {'n': 200, 'both': 166, 'same': 178, 'original': 183, 'rewrite': 171, 'lost': 17, 'gained': 5}
+paired 23 {'n': 200, 'both': 179, 'same': 188, 'original': 187, 'rewrite': 182, 'lost': 8, 'gained': 3}
+paired 24 {'n': 200, 'both': 168, 'same': 183, 'original': 176, 'rewrite': 176, 'lost': 8, 'gained': 8}
+paired 25 {'n': 200, 'both': 180, 'same': 191, 'original': 186, 'rewrite': 182, 'lost': 6, 'gained': 2}
+logic Counter({'base.retained': 58, 'base.unresolved': 2})
+18a 57 60 93.0036 112.13333333333334 2 1
+20c 58 60 94.2347 109.8 0 0
+21 58 60 94.2347 109.8 0 0
+22 58 60 94.4744 101.21666666666667 0 0
+23 58 60 94.5149 99.78333333333333 0 0
+24 52 60 87.7871 90.25 7 1
+25 58 60 94.5149 99.78333333333333 0 0
+primary Counter({'base.retained': 182, 'base.unresolved': 15, 'actor.retained': 3})
+18a 185 200 91.5097 102.925 5 5
+20c 181 200 90.1235 102.435 4 0
+21 185 200 91.5235 102.435 0 0
+22 181 200 90.1361 101.985 4 0
+23 185 200 91.5235 102.435 0 0
+24 175 200 88.1523 97.875 13 3
+25 185 200 91.5212 102.515 0 0
+stress Counter({'base.retained': 177, 'base.unresolved': 20, 'actor.retained': 3})
+18a 140 200 75.6665 106.255 44 4
+20c 181 200 90.0305 105.755 0 1
+21 180 200 89.6805 105.755 0 0
+22 176 200 88.293 105.305 4 0
+23 180 200 89.6805 105.755 0 0
+24 169 200 85.9484 101.55 12 1
+25 180 200 89.6782 105.835 0 0
+confirmation Counter({'base.retained': 181, 'base.unresolved': 19})
+18a 167 200 85.2184 102.615 17 3
+20c 182 200 90.4112 104.655 0 1
+21 181 200 90.0612 104.655 0 0
+22 176 200 88.3832 102.09 5 0
+23 181 200 90.0664 104.47 0 0
+24 157 200 81.8228 98.915 24 0
+25 181 200 90.0664 104.47 0 0
+transfer Counter({'base.retained': 192, 'base.unresolved': 8})
+18a 183 200 90.8115 102.86 12 3
+20c 192 200 93.983 102.095 1 1
+21 192 200 93.983 102.095 0 0
+22 193 200 94.3599 101.14 0 1
+23 192 200 93.9989 101.53 0 0
+24 185 200 91.6778 96.975 9 2
+25 192 200 93.9989 101.53 0 0
+legacy Counter({'base.retained': 189, 'base.unresolved': 11})
+18a 175 200 88.0428 101.75 17 3
+20c 188 200 92.5641 102.77 1 0
+21 189 200 92.9141 102.77 0 0
+22 190 200 93.2874 101.94 0 1
+23 189 200 92.9138 102.78 0 0
+24 184 200 91.2982 98.02 7 2
+25 189 200 92.9138 102.78 0 0
+Independent retrieval
+paired 18a {'n': 200, 'both': 163, 'same': 182, 'original': 171, 'rewrite': 171, 'lost': 8, 'gained': 8}
+paired 20c {'n': 200, 'both': 167, 'same': 186, 'original': 176, 'rewrite': 170, 'lost': 9, 'gained': 3}
+paired 21 {'n': 200, 'both': 168, 'same': 187, 'original': 175, 'rewrite': 172, 'lost': 7, 'gained': 4}
+paired 22 {'n': 200, 'both': 157, 'same': 180, 'original': 171, 'rewrite': 162, 'lost': 14, 'gained': 5}
+paired 23 {'n': 200, 'both': 176, 'same': 189, 'original': 181, 'rewrite': 181, 'lost': 5, 'gained': 5}
+paired 24 {'n': 200, 'both': 169, 'same': 185, 'original': 175, 'rewrite': 177, 'lost': 6, 'gained': 8}
+paired 25 {'n': 200, 'both': 180, 'same': 189, 'original': 186, 'rewrite': 184, 'lost': 6, 'gained': 4}
+18a {'official': True, 'original_and_rewrite': (186, 184), 'tf': (92, 90), 'mc_delta': (7, 6), 'tf_delta': (8, 7), 'both_delta': 17, 'previous': (19, 16, 14, 17, 0, 40, 14, 9, 14, 16, 1, 10), 'deltas': {'previous_original': 19, 'previous_rewrite': 16, 'fresh': 14, 'alternate': 17, 'primary': 0, 'stress': 40, 'confirmation': 14, 'transfer': 9, 'legacy': 14, 'blind': 16, 'logic': 1, 'original': 15, 'rewrite': 13}, 'style': 10, 'passed': False}
+20c {'official': True, 'original_and_rewrite': (186, 184), 'tf': (92, 90), 'mc_delta': (6, 8), 'tf_delta': (4, 6), 'both_delta': 13, 'previous': (10, 16, 18, 17, 4, -1, -1, 0, 1, 12, 0, 11), 'deltas': {'previous_original': 10, 'previous_rewrite': 16, 'fresh': 18, 'alternate': 17, 'primary': 4, 'stress': -1, 'confirmation': -1, 'transfer': 0, 'legacy': 1, 'blind': 12, 'logic': 0, 'original': 10, 'rewrite': 14}, 'style': 11, 'passed': False}
+21 {'official': True, 'original_and_rewrite': (186, 184), 'tf': (92, 90), 'mc_delta': (7, 6), 'tf_delta': (4, 6), 'both_delta': 12, 'previous': (12, 14, 14, 12, 0, 0, 0, 0, 0, 9, 0, 5), 'deltas': {'previous_original': 12, 'previous_rewrite': 14, 'fresh': 14, 'alternate': 12, 'primary': 0, 'stress': 0, 'confirmation': 0, 'transfer': 0, 'legacy': 0, 'blind': 9, 'logic': 0, 'original': 11, 'rewrite': 12}, 'style': 5, 'passed': False}
+22 {'official': True, 'original_and_rewrite': (186, 184), 'tf': (92, 90), 'mc_delta': (5, 5), 'tf_delta': (10, 17), 'both_delta': 23, 'previous': (14, 16, 11, 14, 4, 4, 5, -1, -1, 3, 0, 11), 'deltas': {'previous_original': 14, 'previous_rewrite': 16, 'fresh': 11, 'alternate': 14, 'primary': 4, 'stress': 4, 'confirmation': 5, 'transfer': -1, 'legacy': -1, 'blind': 3, 'logic': 0, 'original': 15, 'rewrite': 22}, 'style': 11, 'passed': False}
+23 {'official': True, 'original_and_rewrite': (186, 184), 'tf': (92, 90), 'mc_delta': (3, 2), 'tf_delta': (2, 1), 'both_delta': 4, 'previous': (3, 3, 2, 0, 0, 0, 0, 0, 0, -1, 0, 0), 'deltas': {'previous_original': 3, 'previous_rewrite': 3, 'fresh': 2, 'alternate': 0, 'primary': 0, 'stress': 0, 'confirmation': 0, 'transfer': 0, 'legacy': 0, 'blind': -1, 'logic': 0, 'original': 5, 'rewrite': 3}, 'style': 0, 'passed': False}
+24 {'official': True, 'original_and_rewrite': (186, 184), 'tf': (92, 90), 'mc_delta': (13, 9), 'tf_delta': (-2, -2), 'both_delta': 11, 'previous': (10, 5, 17, 9, 10, 11, 24, 7, 5, 10, 6, 6), 'deltas': {'previous_original': 10, 'previous_rewrite': 5, 'fresh': 17, 'alternate': 9, 'primary': 10, 'stress': 11, 'confirmation': 24, 'transfer': 7, 'legacy': 5, 'blind': 10, 'logic': 6, 'original': 11, 'rewrite': 7}, 'style': 6, 'passed': False}
+DONE
+{'overlap_by_bank': {'p22bank/dev': 0, 'p22bank/blind': 138, 'p22logicbank': 35, 'p23bank/fresh': 172, 'p24bank/original': 0}, 'outside_23_and_24': 28, 'excluded_overlap': 0, 'outside_all_prior': 0}
+18a 24 28 86.4807 112.96428571428571 2 1
+20c 24 28 86.7958 101.64285714285714 2 1
+21 22 28 81.7958 101.64285714285714 3 0
+22 24 28 86.9292 96.92857142857143 2 1
+23 24 28 86.8957 98.10714285714286 2 1
+24 22 28 81.978 95.21428571428571 4 1
+25 25 28 89.328 100.5 0 0
+18a 22 28 81.4376 114.53571428571429 4 2
+20c 21 28 79.3189 100.82142857142857 4 1
+21 22 28 81.8189 100.82142857142857 2 0
+22 23 28 84.4261 97.03571428571429 2 1
+23 25 28 89.3957 98.10714285714286 0 1
+24 24 28 86.9658 95.64285714285714 2 2
+25 24 28 86.8552 99.53571428571429 0 0
+paired 18a {'n': 28, 'both': 22, 'same': 26, 'original': 24, 'rewrite': 22, 'lost': 2, 'gained': 0}
+paired 20c {'n': 28, 'both': 21, 'same': 25, 'original': 24, 'rewrite': 21, 'lost': 3, 'gained': 0}
+paired 21 {'n': 28, 'both': 21, 'same': 25, 'original': 22, 'rewrite': 22, 'lost': 1, 'gained': 1}
+paired 22 {'n': 28, 'both': 21, 'same': 23, 'original': 24, 'rewrite': 23, 'lost': 3, 'gained': 2}
+paired 23 {'n': 28, 'both': 23, 'same': 25, 'original': 24, 'rewrite': 25, 'lost': 1, 'gained': 2}
+paired 24 {'n': 28, 'both': 21, 'same': 24, 'original': 22, 'rewrite': 24, 'lost': 1, 'gained': 3}
+paired 25 {'n': 28, 'both': 23, 'same': 25, 'original': 25, 'rewrite': 24, 'lost': 2, 'gained': 1}
+DONE
+eb2fd471880f2a9ea84f446e3a8b9d5f7b30f7e5b5ce24691daa52d7b0e287b0  ../runs/p23official/submission.csv
+eb2fd471880f2a9ea84f446e3a8b9d5f7b30f7e5b5ce24691daa52d7b0e287b0  ../runs/p25official/submission.csv
+eb2fd471880f2a9ea84f446e3a8b9d5f7b30f7e5b5ce24691daa52d7b0e287b0  ../runs/p25repeat/submission.csv
+  100 ../runs/p25official/model.jsonl
+  100 ../runs/p25official/mapping.jsonl
+  200 total
+DONE

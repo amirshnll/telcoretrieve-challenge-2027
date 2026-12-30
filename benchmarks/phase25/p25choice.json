@@ -1,0 +1,117 @@
+{
+  "trials": [
+    {
+      "mode": "base",
+      "mc": {
+        "first": 44,
+        "second": 43,
+        "both": 43
+      },
+      "tf": {
+        "first": 45,
+        "second": 44,
+        "both": 41
+      },
+      "public": 9985,
+      "first": 10121,
+      "second": 9958
+    },
+    {
+      "mode": "rows",
+      "mc": {
+        "first": 45,
+        "second": 44,
+        "both": 44
+      },
+      "tf": {
+        "first": 45,
+        "second": 44,
+        "both": 41
+      },
+      "public": 9985,
+      "first": 10142,
+      "second": 9979
+    },
+    {
+      "mode": "pairs",
+      "mc": {
+        "first": 45,
+        "second": 44,
+        "both": 44
+      },
+      "tf": {
+        "first": 46,
+        "second": 46,
+        "both": 43
+      },
+      "public": 9985,
+      "first": 10152,
+      "second": 9989
+    },
+    {
+      "mode": "restore",
+      "mc": {
+        "first": 45,
+        "second": 44,
+        "both": 44
+      },
+      "tf": {
+        "first": 46,
+        "second": 46,
+        "both": 43
+      },
+      "public": 9985,
+      "first": 10164,
+      "second": 10001
+    },
+    {
+      "mode": "focus",
+      "mc": {
+        "first": 46,
+        "second": 45,
+        "both": 45
+      },
+      "tf": {
+        "first": 46,
+        "second": 46,
+        "both": 43
+      },
+      "public": 9985,
+      "first": 10269,
+      "second": 10070
+    },
+    {
+      "mode": "trace",
+      "mc": {
+        "first": 44,
+        "second": 44,
+        "both": 44
+      },
+      "tf": {
+        "first": 46,
+        "second": 44,
+        "both": 42
+      },
+      "public": 9985,
+      "first": 10302,
+      "second": 10103
+    },
+    {
+      "mode": "value",
+      "mc": {
+        "first": 45,
+        "second": 44,
+        "both": 44
+      },
+      "tf": {
+        "first": 46,
+        "second": 46,
+        "both": 43
+      },
+      "public": 9985,
+      "first": 10195,
+      "second": 9996
+    }
+  ],
+  "mode": "focus"
+}

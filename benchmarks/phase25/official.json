@@ -1,0 +1,85 @@
+{
+  "audit": {
+    "calls": 100,
+    "rows": 100,
+    "tokens": 9985,
+    "submission_sha256": "eb2fd471880f2a9ea84f446e3a8b9d5f7b30f7e5b5ce24691daa52d7b0e287b0"
+  },
+  "repeat": true,
+  "cyclic": {
+    "first": 50,
+    "same": 155,
+    "pairs": 155,
+    "all": 50,
+    "letter": 0,
+    "n": 50
+  },
+  "reverse": 50,
+  "routes": {
+    "base": 100
+  },
+  "effects": {
+    "unchanged": 100,
+    "unchanged_answer_changes": 0
+  },
+  "tokens_saved": {
+    "unchanged": 0,
+    "body": 0
+  },
+  "changes": {
+    "18a": {
+      "changes": {
+        "prompt_only": 65,
+        "unchanged": 35
+      },
+      "answers": 19,
+      "prompts": 65,
+      "retrieval": 0
+    },
+    "20c": {
+      "changes": {
+        "prompt_only": 46,
+        "unchanged": 54
+      },
+      "answers": 16,
+      "prompts": 46,
+      "retrieval": 0
+    },
+    "21": {
+      "changes": {
+        "unchanged": 99,
+        "prompt_only": 1
+      },
+      "answers": 0,
+      "prompts": 1,
+      "retrieval": 0
+    },
+    "22": {
+      "changes": {
+        "unchanged": 99,
+        "prompt_only": 1
+      },
+      "answers": 0,
+      "prompts": 1,
+      "retrieval": 0
+    },
+    "23": {
+      "changes": {
+        "unchanged": 100
+      },
+      "answers": 0,
+      "prompts": 0,
+      "retrieval": 0
+    },
+    "24": {
+      "changes": {
+        "unchanged": 23,
+        "prompt_only": 77
+      },
+      "answers": 16,
+      "prompts": 77,
+      "retrieval": 0
+    }
+  },
+  "passed": true
+}
