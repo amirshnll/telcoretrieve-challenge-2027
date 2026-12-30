@@ -7,8 +7,10 @@ from open_telco_rag.challenge.seed import set_all_seeds
 
 from telco.audit import audit
 from telco.diagnose import Dataset
-from telco.policy24 import MODES, Policy
+from telco.policy24 import MODES as PILOT
+from telco.policy24 import Policy as Initial
 from telco.reconcile import Snapshot
+from telco.refine24 import MODES, Policy
 from telco.reliability import Meter
 from telco.run21 import replay
 from telco.runner import DATA
@@ -28,8 +30,9 @@ class Score:
     second: int
 
 
-def choose(trials: list[Score]) -> Score:
-    if len(trials) != len(MODES) or {s.mode for s in trials} != set(MODES):
+def choose(trials: list[Score], pilot: bool = False) -> Score:
+    modes = PILOT if pilot else MODES
+    if len(trials) != len(modes) or {s.mode for s in trials} != set(modes):
         raise ValueError("Missing or repeated variant")
     for s in trials:
         if not (
@@ -48,12 +51,12 @@ def choose(trials: list[Score]) -> Score:
             max(s.first, s.second) < 9500,
             -s.first - s.second,
             -s.total,
-            -MODES.index(s.mode),
+            -modes.index(s.mode),
         ),
     )
 
 
-def cost() -> None:
+def cost(pilot: bool) -> None:
     data = Dataset.load(DATA / "Test.csv")
     if len(data.questions) != 100 or data.labels:
         raise ValueError("Unexpected public input")
@@ -64,8 +67,9 @@ def cost() -> None:
     for q, x in zip(data.questions, Snapshot.load(ref), strict=True):
         if q.id != x.key:
             raise ValueError("Order mismatch")
-        for mode in MODES:
-            _, prompt, route = Policy(mode).decide(q, hits(x), 4096)
+        for mode in (PILOT if pilot else MODES):
+            strategy = Initial(mode) if pilot else Policy(mode)
+            _, prompt, route = strategy.decide(q, hits(x), 4096)
             totals[mode] += prompt.n_tokens
             routes[mode + "." + route] += 1
     print(totals, routes, flush=True)
@@ -75,22 +79,23 @@ def cost() -> None:
         json.dump({"cost": totals, "routes": routes}, out, indent=2)
 
 
-def run(key: str) -> None:
+def run(key: str, pilot: bool) -> None:
     data = development(key)
     if len(data.labels) != 100:
         raise ValueError("Incomplete development input")
     search = replay(data, "p23" + key + "align")
     set_all_seeds(1234)
     model = Meter.load(DATA / "gemma", "cuda:0")
-    for mode in MODES:
+    for mode in (PILOT if pilot else MODES):
         folder = ROOT / ("p24" + key + mode)
-        Policy(mode).run(data.source, folder, search, model)
+        strategy = Initial(mode) if pilot else Policy(mode)
+        strategy.run(data.source, folder, search, model)
 
 
-def select() -> None:
+def select(pilot: bool) -> None:
     costs = json.loads((ROOT / "p24cost.json").read_text())["cost"]
     trials = []
-    for mode in MODES:
+    for mode in (PILOT if pilot else MODES):
         outcomes = []
         refs = []
         totals = []
@@ -104,7 +109,7 @@ def select() -> None:
             raise ValueError("Unpaired development questions")
         a, b, both = pair_counts(*outcomes)
         trials.append(Score(mode, a, b, both, costs[mode], totals[0], totals[1]))
-    best = choose(trials)
+    best = choose(trials, pilot)
     print(trials, best)
     with (ROOT / "p24choice.json").open("x") as out:
         json.dump({"trials": [asdict(x) for x in trials], "mode": best.mode}, out, indent=2)
@@ -121,10 +126,12 @@ def locked() -> Policy:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("key", choices=["dev", "practice", "cost", "select"])
-    key = parser.parse_args().key
+    parser.add_argument("--pilot", action="store_true")
+    args = parser.parse_args()
+    key = args.key
     if key == "cost":
-        cost()
+        cost(args.pilot)
     elif key == "select":
-        select()
+        select(args.pilot)
     else:
-        run(key)
+        run(key, args.pilot)
