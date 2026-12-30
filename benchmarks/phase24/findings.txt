@@ -1,0 +1,145 @@
+Phase 24    Compression and release decision
+
+Keep 23 as the development reference. Do not promote field. Phase 24 saves
+498 prompt tokens on Test.csv but changes 16 answers of unknown correctness.
+The accuracy target and both labelled cost targets failed. A local score
+uses 70 percent accuracy and 30 percent token efficiency on the same panel.
+No competition score or ranking was measured. No upload or fine tuning took
+place. The experiment ran offline on the two OVH V100S GPUs. ROCm was skipped.
+
+Selection and evaluation
+
+The retrieval pipeline and models are unchanged from 23. Four pilot variants,
+six revisions and four adaptive variants were evaluated using the same 100
+development facts in two wordings. The four pilot methods were rejected.
+Two premature pilot runs were stopped after eight public rows per GPU and
+kept separately on the server. They contributed no answers to any reported
+result. No candidate holdout inference was used for selection.
+
+Shortening the final multiple choice instruction hurt accuracy. In the 47
+development cases where only that cue differed, restoring "Letter only."
+from "Letter" gained 25 correct and lost three. Across all 50 original
+multiple choice items, plain and full scored 21 and 43 respectively.
+Field keeps the full multiple choice cue. It preserves protected comparisons,
+extracts adjacent rows with a single matching column, rejects conflicting
+values and retains the complete supporting sentence for numeric gaps.
+It also trims repeated wording while checking numbers and qualifiers.
+
+Field scored 86/86/84 on original, reworded and both correct out of 100.
+Align from 23 scored 89/87/84. No adaptive mode achieved the accuracy target
+in development. Field was the best paired adaptive mode under the public
+budget. The lock in freeze.sha256 preceded evaluation of that candidate.
+
+A separate synthetic evaluation uses 200 new Rel-19 facts from 142 families.
+Source chunks, evidence and fact keys were excluded against the prior banks.
+Development families and phase 23 fresh families were excluded. Other prior
+evaluation families may recur. The original set matches public question type
+and heuristic intent counts at twice the public sample size. Stems average
+28.45 tokens against 24.93 on Test.csv. Rewording changes the intent profile.
+The two wordings of a fact share labels and options. They are paired samples,
+not 400 independent facts. Each wording has its own search. The controls and
+candidate share base retrieval per wording. The complete evidence of 22, 23
+and 24 is checked for equality. Labels are derived from documents and may be
+ambiguous. These results cannot establish hidden test accuracy.
+
+01    Context compression
+
+On the phase 23 evaluation panel, five of nine earlier errors marked as
+compression were corrected, four remained incorrect and 13 new losses were
+marked as compression. Total accuracy fell from 185 to 170 correct out of
+200. The diagnostic uses literal evidence matching, which can miss faithful
+extracts. Explicit row to value associations were detected in 26 table
+prompts versus 22. The crossed runs below test changed context separately
+from template, task and option layout, with retrieval fixed.
+
+Correct out of 200                 23     Context only     Format only     24
+Phase 23 original                 185              187             171    170
+Phase 24 original                 180              176             173    173
+Phase 24 reworded                 177              178             177    175
+
+For those three panels the mean input costs for context only were 103.530,
+97.610 and 97.525. For format only they were 102.425, 96.660 and 97.160.
+Neither diagnostic configuration satisfied the labelled budget.
+
+The extra checks on both phase 24 wordings were added after seeing losses.
+They are diagnostic only. On the new original panel, changes to context
+alone lost four net correct responses. Of eight excerpt regressions, four
+also failed with either change alone, two with the new format alone and two
+only when both were changed. Preserving numbers and qualifiers did not
+guarantee equivalent meaning or correct model behaviour.
+
+02    Prompt budget
+
+Public mean tokens fell from 99.85 to 94.87, down 4.99 percent. Only 63
+of 498 saved tokens came from the standalone evidence text. The 64 edits
+limited to formatting saved 362 tokens. The other 13 edits involving evidence
+saved 136 including their template changes. The remaining 23 prompts were
+unchanged. Efficiency rose from 89.4878 to 89.9595 percent. The 0.1415 point
+weighted gain at equal accuracy would be erased by one net error in 100.
+The new labelled means of 95.375 and 95.935 both exceed the strict budget.
+
+03    Accuracy and wording
+
+Correct answers out of 200                 18a     20c      21      22      23      24
+Original                                   164     173     171     169     180     173
+Reworded                                   164     164     166     164     177     175
+Both correct                               151     156     158     155     172     167
+Same answer across wordings                171     173     176     176     186     184
+Original multiple choice out of 100         84      84      82      87      88      80
+Original true or false out of 100           80      89      89      82      92      93
+Reworded multiple choice out of 100         83      79      81      88      89      84
+Reworded true or false out of 100           81      85      85      76      88      91
+Original local score                    83.975  87.346  86.646  86.071  89.873  87.523
+Reworded local score                    83.981  84.255  84.955  84.320  88.828  88.208
+Original mean input tokens             109.535 101.635 101.635  97.235  98.895  95.375
+Public mean input tokens                122.71   99.76   99.76   99.76   99.85   94.87
+
+The strict accuracy target requires at least 185 correct in each wording.
+Against 23, field gained four and lost 11 on original questions, with
+paired exact p=0.1185 and a 95 percent family bootstrap interval of
+[-7.07, 0.00] percentage points. Rewording gained seven and lost nine,
+p=0.8036 with interval [-5.00, 2.97]. Neither supports a claim of improvement.
+These exploratory comparisons are unadjusted. The family bootstrap uses
+20000 draws. See original.json and rewrite.json for each control.
+
+Paired table questions improved from 18 to 20 original and 18 to 23
+reworded out of 29. Numeric items fell from 42 to 41 and 42 to 40 out of
+47. Eight original and six reworded losses followed the excerpt path.
+On the original wording, diagnostics classified 18 of 27 errors as
+compression, seven as generation and two as retrieval. The corresponding
+reworded counts were 14, nine and two. These attributions are proxies.
+
+04    Public transfer and reproducibility
+
+Two independent runs on Test.csv produced identical CSVs, model records and
+option mappings. Each run had 100 calls for 100 questions with no empty
+answers. The primary timed evaluation took 160.72 seconds and the repeat
+157.46 seconds, excluding model loading. All 155 cyclic and 50 reversed
+choice tests kept the same answer text. All 2460 constructed option layouts
+preserved the prompt and decoding with retrieval held fixed. This last check
+does not make extra generator calls.
+
+With respect to 23, 77 prompts changed. Fourteen answers changed in the
+format only group and two changed among the 13 evidence edits. Retrieved
+texts were identical. The specialised pair and numeric routes did not fire
+on Test.csv. A larger number of changed answers cannot demonstrate better
+transfer without labels. The public file is also used to estimate prompt
+cost during development and is not an independent cost sample.
+
+Against 23, the candidate lost correct answers on all ten historical checks.
+The largest loss was 24 on confirmation, from 181 to 157 out of 200.
+The logic panel dropped from 58 to 52 out of 60. The release criteria
+failed against all five controls. Keep the table association approach for
+further controlled evaluation. Avoid deploying the shorter prompt as a
+replacement on the basis of the cost reduction.
+
+Verification
+
+The selection, source and bank checksums are recorded separately. See the
+gate files for the exact deltas, the isolation files for the swaps and
+hardware.json for the peak readings across completed phase 24 runs.
+The final suite passed 631 tests. Flake8, Ruff and mypy passed. The source
+audit found no code comments, explicit Any or em dash across 482 files.
+Hardware monitoring recorded 2231 samples. Peak temperatures were 51 and
+55 degrees Celsius. Memory peaks were 29532 and 18168 MiB, respectively.
+These cover concurrent experiments and are not single model requirements.

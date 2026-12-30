@@ -1,0 +1,59 @@
+{
+  "trials": [
+    {
+      "mode": "full",
+      "original": 87,
+      "rewrite": 79,
+      "both": 77,
+      "total": 9597,
+      "first": 9699,
+      "second": 9578
+    },
+    {
+      "mode": "prefix",
+      "original": 82,
+      "rewrite": 79,
+      "both": 76,
+      "total": 9392,
+      "first": 9525,
+      "second": 9404
+    },
+    {
+      "mode": "period",
+      "original": 83,
+      "rewrite": 78,
+      "both": 76,
+      "total": 9501,
+      "first": 9680,
+      "second": 9559
+    },
+    {
+      "mode": "guard",
+      "original": 82,
+      "rewrite": 76,
+      "both": 74,
+      "total": 9487,
+      "first": 9514,
+      "second": 9396
+    },
+    {
+      "mode": "limit",
+      "original": 81,
+      "rewrite": 76,
+      "both": 74,
+      "total": 9485,
+      "first": 9470,
+      "second": 9352
+    },
+    {
+      "mode": "proof",
+      "original": 75,
+      "rewrite": 74,
+      "both": 72,
+      "total": 9438,
+      "first": 9246,
+      "second": 9128
+    }
+  ],
+  "mode": "prefix"
+}

@@ -1,0 +1,16 @@
+{
+  "cost": {
+    "plain": 9449,
+    "pairs": 9244,
+    "focus": 9181,
+    "lean": 9181
+  },
+  "routes": {
+    "plain.format": 100,
+    "pairs.format": 100,
+    "focus.format": 87,
+    "lean.format": 87,
+    "focus.excerpt": 13,
+    "lean.excerpt": 13
+  }
+}

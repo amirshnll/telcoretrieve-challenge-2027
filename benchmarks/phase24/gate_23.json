@@ -1,0 +1,35 @@
+{
+  "official": true,
+  "original": 173,
+  "rewrite": 175,
+  "first": 19075,
+  "second": 19187,
+  "prior": [
+    -15,
+    -9,
+    -10,
+    -11,
+    -24,
+    -7,
+    -5,
+    -11,
+    -6,
+    -6
+  ],
+  "both": -5,
+  "deltas": {
+    "fresh": -15,
+    "alternate": -9,
+    "primary": -10,
+    "stress": -11,
+    "confirmation": -24,
+    "transfer": -7,
+    "legacy": -5,
+    "blind": -11,
+    "logic": -6,
+    "original": -7,
+    "rewrite": -2
+  },
+  "style": -6,
+  "passed": false
+}

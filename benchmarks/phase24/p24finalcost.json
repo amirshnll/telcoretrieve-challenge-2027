@@ -1,0 +1,18 @@
+{
+  "cost": {
+    "protect": 9487,
+    "field": 9487,
+    "quote": 9487,
+    "tight": 9487
+  },
+  "routes": {
+    "protect.format": 87,
+    "field.format": 87,
+    "quote.format": 87,
+    "tight.format": 87,
+    "protect.excerpt": 13,
+    "field.excerpt": 13,
+    "quote.excerpt": 13,
+    "tight.excerpt": 13
+  }
+}

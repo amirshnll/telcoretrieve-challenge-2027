@@ -1,0 +1,8 @@
+3f45778cc5bb22fb6b8b477f898b1c500809902860b45f760b18d0862941e976  ../runs/p24bank/original/answers.csv
+5ab878edcb2469ac5f2158df4ab4d03b7c4b6ee6fb1e2d2750a9686414fe87d7  ../runs/p24bank/original/manifest.json
+e25c5d736850a746681ae81343de586d6beb3768d7977309a344d9d381dc2872  ../runs/p24bank/original/provenance.jsonl
+bb91dfd10c5e32b3bb34e6e73fb2e4fa0757c281ef2a339ec0d44339f55d1030  ../runs/p24bank/original/questions.csv
+733e0fcf1142b4e58e4d20dbc5b64e4e9bf3423404d5daceae5ea5c1996c584b  ../runs/p24bank/rewrite/answers.csv
+f6877ba029f58b6487cc771a3b7a5f17e68b861bf7bf9a87713c275f083e1200  ../runs/p24bank/rewrite/manifest.json
+5f96e8b917d6fed0a25bd72aff542bf7f871f4d8a88976fba64e6ab5331c33f6  ../runs/p24bank/rewrite/provenance.jsonl
+d04ad099953b5e739f4c5ad3479df94c14b539dad73da37fdbbbd425b67f4108  ../runs/p24bank/rewrite/questions.csv

@@ -1,0 +1,82 @@
+{
+  "audit": {
+    "calls": 100,
+    "rows": 100,
+    "tokens": 9487,
+    "submission_sha256": "233114be300d210462f202408d32e5cc767ac089d9bcffe12f57210e80631998"
+  },
+  "repeat": true,
+  "cyclic": {
+    "first": 50,
+    "same": 155,
+    "pairs": 155,
+    "all": 50,
+    "letter": 0,
+    "n": 50
+  },
+  "reverse": 50,
+  "routes": {
+    "format": 87,
+    "excerpt": 13
+  },
+  "effects": {
+    "unchanged": 23,
+    "unchanged_answer_changes": 0,
+    "format": 64,
+    "format_answer_changes": 14,
+    "evidence": 13,
+    "evidence_answer_changes": 2
+  },
+  "tokens_saved": {
+    "unchanged": 0,
+    "body": 63,
+    "format": 362,
+    "evidence": 136
+  },
+  "changes": {
+    "18a": {
+      "changes": {
+        "prompt_only": 100
+      },
+      "answers": 33,
+      "prompts": 100,
+      "retrieval": 0
+    },
+    "20c": {
+      "changes": {
+        "prompt_only": 100
+      },
+      "answers": 30,
+      "prompts": 100,
+      "retrieval": 0
+    },
+    "21": {
+      "changes": {
+        "unchanged": 22,
+        "prompt_only": 78
+      },
+      "answers": 16,
+      "prompts": 78,
+      "retrieval": 0
+    },
+    "22": {
+      "changes": {
+        "unchanged": 22,
+        "prompt_only": 78
+      },
+      "answers": 16,
+      "prompts": 78,
+      "retrieval": 0
+    },
+    "23": {
+      "changes": {
+        "unchanged": 23,
+        "prompt_only": 77
+      },
+      "answers": 16,
+      "prompts": 77,
+      "retrieval": 0
+    }
+  },
+  "passed": true
+}

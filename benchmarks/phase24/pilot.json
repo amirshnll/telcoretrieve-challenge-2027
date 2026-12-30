@@ -1,0 +1,41 @@
+{
+  "trials": [
+    {
+      "mode": "plain",
+      "original": 65,
+      "rewrite": 62,
+      "both": 59,
+      "total": 9449,
+      "first": 9559,
+      "second": 9435
+    },
+    {
+      "mode": "pairs",
+      "original": 57,
+      "rewrite": 52,
+      "both": 51,
+      "total": 9244,
+      "first": 9385,
+      "second": 9261
+    },
+    {
+      "mode": "focus",
+      "original": 50,
+      "rewrite": 48,
+      "both": 47,
+      "total": 9181,
+      "first": 8951,
+      "second": 8830
+    },
+    {
+      "mode": "lean",
+      "original": 47,
+      "rewrite": 45,
+      "both": 44,
+      "total": 9181,
+      "first": 8910,
+      "second": 8789
+    }
+  ],
+  "mode": "plain"
+}

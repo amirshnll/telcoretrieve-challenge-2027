@@ -1,0 +1,21 @@
+{
+  "stable": 181,
+  "n": 200,
+  "prior_errors": 11,
+  "23": 177,
+  "context_only": 178,
+  "format_only": 177,
+  "24": 175,
+  "interaction": 12,
+  "recovered_23": 0,
+  "recovered_context_only": 4,
+  "recovered_format_only": 4,
+  "recovered_24": 5,
+  "format": 6,
+  "loss.quantity.format": 2,
+  "loss.excerpt.joint": 3,
+  "context": 1,
+  "loss.excerpt.either": 2,
+  "loss.excerpt.format": 1,
+  "loss.pair.joint": 1
+}

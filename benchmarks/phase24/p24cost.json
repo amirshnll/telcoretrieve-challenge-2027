@@ -1,0 +1,21 @@
+{
+  "cost": {
+    "full": 9597,
+    "prefix": 9392,
+    "period": 9501,
+    "guard": 9487,
+    "limit": 9485,
+    "proof": 9438
+  },
+  "routes": {
+    "full.format": 100,
+    "prefix.format": 100,
+    "period.format": 100,
+    "guard.format": 87,
+    "limit.format": 87,
+    "proof.format": 87,
+    "guard.excerpt": 13,
+    "limit.excerpt": 13,
+    "proof.excerpt": 13
+  }
+}
