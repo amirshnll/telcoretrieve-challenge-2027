@@ -33,3 +33,25 @@ def test_balance() -> None:
     assert sum(items[i].answer == "TRUE" for i in mask) == 25
     assert all(not items[i].options for i in mask)
     assert select_negated(items) == mask
+
+
+def test_native_units() -> None:
+    from telco.confirm20 import measurable
+
+    assert measurable("The timer expires after ____.", "8 ms", 4)
+    assert measurable("The number of ____ radio frames is specified.", "20 ms", 0)
+    assert not measurable("A ____ frame.", "8 ms", 3)
+    assert not measurable("The timer is ____.", "0 ms", 0)
+    assert not measurable("Interval ____-20.", "8 ms", 0)
+    assert not measurable("Timer ____.", "bad", 0)
+
+
+def test_mixed_negation() -> None:
+    items = [
+        replace(x, fact=replace(F, kind=k))
+        for k in ("actor", "field", "reference", "definition", "reference")
+        for x in [T, U] * 10
+    ]
+    mask = select_negated(items)
+    assert len(mask) == 50 and sum(items[i].answer == "TRUE" for i in mask) == 25
+    assert sum(items[i].fact.kind == "reference" for i in mask) == 20
