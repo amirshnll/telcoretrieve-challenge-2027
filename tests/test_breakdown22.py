@@ -2,7 +2,7 @@ from dataclasses import replace
 
 import pytest
 
-from telco.breakdown22 import paired, style_type
+from telco.breakdown22 import aligned, paired, style_type
 from telco.validation import Result
 
 
@@ -24,3 +24,9 @@ def test_separate_prompt_prefix_from_substitution() -> None:
     assert style_type("A", "B") == "substitution"
     with pytest.raises(ValueError):
         style_type("A", "A")
+
+
+def test_full_trace_and_scoring_id() -> None:
+    assert aligned("blind-008", "blind-008", "008")
+    assert not aligned("blind-008", "dev-008", "008")
+    assert not aligned("blind-008", "blind-008", "007")

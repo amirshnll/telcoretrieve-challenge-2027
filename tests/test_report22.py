@@ -1,8 +1,10 @@
+import json
 from dataclasses import replace
+from pathlib import Path
 
 import pytest
 
-from telco.report22 import Gate, common, pair_counts
+from telco.report22 import Gate, common, pair_counts, verify_cost
 
 
 def test_gate() -> None:
@@ -34,3 +36,15 @@ def test_pairing() -> None:
     assert pair_counts([("a", True), ("b", False), ("b", True), ("a", True)]) == 1
     with pytest.raises(ValueError):
         pair_counts([("a", True)])
+
+
+def test_final_cost_uses_the_last_selection(tmp_path: Path) -> None:
+    intermediate = {"mode": "roles", "trials": [{"mode": "roles", "cost": 9000}]}
+    final = {"mode": "hybrid", "trials": [{"mode": "hybrid", "cost": 9900}]}
+    (tmp_path / "p22frozen.json").write_text(json.dumps(intermediate))
+    (tmp_path / "p22selected.json").write_text(json.dumps(final))
+    verify_cost(tmp_path, "hybrid", 9900)
+    with pytest.raises(ValueError):
+        verify_cost(tmp_path, "roles", 9000)
+    with pytest.raises(ValueError):
+        verify_cost(tmp_path, "hybrid", 9901)

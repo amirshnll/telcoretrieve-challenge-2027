@@ -108,6 +108,13 @@ def exhaustive() -> dict[str, int]:
     return info
 
 
+def verify_cost(root: Path, mode: str, cost: int) -> None:
+    expected = json.loads((root / "p22selected.json").read_text())
+    costs = [x["cost"] for x in expected["trials"] if x["mode"] == mode]
+    if expected["mode"] != mode or costs != [cost]:
+        raise ValueError("Public cost drift")
+
+
 def public() -> tuple[int, int, int, bool]:
     data = Dataset.load(DATA / "Test.csv")
     if len(data.questions) != 100 or data.labels:
@@ -120,9 +127,7 @@ def public() -> tuple[int, int, int, bool]:
         for p in ("submission.csv", "model.jsonl", "mapping.jsonl")
     )
     cost = int(audit(data.source, first)["tokens"])
-    expected = json.loads((ROOT / "p22frozen.json").read_text())
-    if not any(x["mode"] == frozen().mode and x["cost"] == cost for x in expected["trials"]):
-        raise ValueError("Public cost drift")
+    verify_cost(ROOT, frozen().mode, cost)
     qs, base = load(ROOT, "p22official", data)
     rot = Dataset.load(ROOT / "p19rotation/rotated.csv").questions
     folder = ROOT / "p22cycle"

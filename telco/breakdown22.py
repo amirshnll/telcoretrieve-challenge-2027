@@ -12,6 +12,10 @@ from telco.trial21 import ROOT
 from telco.validation import Result, compare
 
 
+def aligned(question: str, trace: str, key: str) -> bool:
+    return question == trace and question.rsplit("-", 1)[-1] == key
+
+
 def style_type(old: str, new: str) -> str:
     if old == new:
         raise ValueError("Identical wording")
@@ -52,7 +56,7 @@ def analyze() -> None:
             raise ValueError("Wrong question set")
         results = Snapshot.load(folder)
         for q, x, y in zip(stems, table[k], results, strict=True):
-            if x.key != y.key or x.key != q.id or x.truth != data.labels[q.id]:
+            if not aligned(q.id, y.key, x.key) or x.truth != data.labels[q.id]:
                 raise ValueError("Unmatched questions")
         revised[k] = [y.answer for y in results]
         expected = json.loads((OUT / ("style" + k + ".json")).read_text())
