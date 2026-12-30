@@ -11,11 +11,11 @@ from telco.audit15 import rows
 from telco.audit16 import check_stems
 from telco.audit17 import band, check_balance, extras, sources
 from telco.bank12 import separate
-from telco.bank13 import Inventory
 from telco.bank16 import unambiguous
-from telco.bank17 import Bank, earlier, verify_source
+from telco.bank17 import earlier, verify_source
 from telco.diagnose import DATABASE, Dataset
 from telco.documents import Documents
+from telco.fields18 import Expanded, ExpandedBank, verify_row
 from telco.language17 import verify
 from telco.synthesis import DOCUMENT, Fact
 
@@ -62,7 +62,8 @@ def verify_corpus(facts: list[Fact]) -> None:
             for i in groups.get(m[1] + "." + m[2] + (m[3] or ""), []):
                 if facts[i].kind == "field":
                     tables[i].append(body)
-                values[i].update(sources(facts[i], body))
+                fn = verify_row if facts[i].kind == "field" else sources
+                values[i].update(fn(facts[i], body))
     validate_evidence(facts, Documents(DATABASE).read([f.doc for f in facts]), values)
     if len(tables) != 40 or any(not unambiguous(facts[i], v) for i, v in tables.items()):
         raise ValueError("Table ambiguity")
@@ -119,9 +120,9 @@ def inspect(root: Path, left: Path, right: Path) -> dict[str, object]:
 
 def build(root: Path) -> None:
     dev, old = history(root)
-    db = Inventory(old, dev)
+    db = Expanded(old, dev)
     db.scan()
-    bank = Bank(db)
+    bank = ExpandedBank(db)
     bank.rng = Random(180427)
     print("Inventory complete", len(old))
     bank.fresh()
