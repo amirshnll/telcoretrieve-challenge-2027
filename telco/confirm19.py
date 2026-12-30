@@ -37,7 +37,12 @@ def integrity(gate: dict[str, object], scores: dict[str, int]) -> bool:
 class Confirm(Archive):
     def runs(self, name: str) -> list[Run]:
         if name == "transfer":
-            return [replace(runset(name, self.strategy.mode)[0], name=self.prefix + "transfer")]
+            return [
+                replace(
+                    runset(name, self.strategy.mode)[0],
+                    name=self.prefix + ("transfertrial" if self.prefix == "p19" else "transfer"),
+                )
+            ]
         if self.prefix == "c19":
             return runset(name, self.strategy.mode)
         return super().runs(name)

@@ -29,3 +29,8 @@ def test_transfer() -> None:
     assert not integrity({"passed": False}, counts(p))
     with pytest.raises(ValueError):
         integrity({}, counts(p))
+
+
+def test_isolated_transfer() -> None:
+    run = Confirm(Path("x"), "p19", Precision("wide")).runs("transfer")[0]
+    assert run.bank != run.name
