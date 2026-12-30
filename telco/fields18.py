@@ -4,12 +4,15 @@ from collections import defaultdict
 from collections.abc import Iterator
 from contextlib import closing
 from pathlib import Path
+from random import Random
 
 from telco.bank13 import Inventory
-from telco.bank17 import Bank
+from telco.bank16 import unambiguous
+from telco.bank17 import Bank, Case, suitable
 from telco.fresh import Example
+from telco.language17 import phrases, plan, suffix, verify
 from telco.spans import cells, parse
-from telco.synthesis import DOCUMENT, Fact
+from telco.synthesis import DOCUMENT, Fact, Item
 
 
 def extract(doc: str, spec: str, standard: str, text: str) -> Iterator[Example]:
@@ -93,3 +96,49 @@ class ExpandedBank(Bank):
         return self.used.available(f) and {
             v for t in self.db.texts[f.spec] for v in verify_row(f, t)
         } == {f.value}
+
+    def singles(self, kind: str, index: int) -> None:
+        if kind != "field":
+            super().singles(kind, index)
+            return
+        group = sorted(plan(index, self.rng), key=lambda p: p[0])
+        pool = self.db.pool[kind]
+        self.rng.shuffle(pool)
+        pool.sort(key=lambda x: self.counts[x.fact.family])
+        for limit in (1, 2, 4, 8):
+            for x in pool:
+                if not group:
+                    return
+                n, key = group[-1]
+                f = x.fact
+                if self.used.count[f.family] >= limit or not suitable(x, n):
+                    continue
+                if not self.unique(f) or not unambiguous(f, self.db.texts[f.spec]):
+                    continue
+                try:
+                    case = pair(x, n, key, len(group), self.rng)
+                except ValueError:
+                    continue
+                self.cases.append(case)
+                self.used.add(case.a, kind)
+                group.pop()
+        if group:
+            raise ValueError("Insufficient distinct table rows")
+
+
+def pair(x: Example, n: int, key: str, i: int, rng: Random) -> Case:
+    f = x.fact
+    choices = {v.casefold(): v for v in x.local if v.casefold() not in f.evidence.casefold()}
+    values = rng.sample(list(choices.values()), max(n - 1, 1))
+    value = ""
+    options = {}
+    if n:
+        values.insert("ABCDE".index(key), f.value)
+        options = dict(zip("ABCDE"[:n], values, strict=True))
+    else:
+        value = f.value if key == "TRUE" else values[0]
+    a, b = (
+        Item(f, t.replace("@", value) + suffix(f), options, key) for t in phrases(f, bool(n), i)
+    )
+    verify(a, b, None)
+    return Case(a, b, "field")
