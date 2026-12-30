@@ -27,6 +27,10 @@ def public_cost(label: str) -> float:
     return mean_cost(data["tokens"], data["count"])
 
 
+def annotation(value: float, target: int) -> float:
+    return max(value + 2.7, 129.0 if target == 95 else 102.0)
+
+
 def draw() -> None:
     data = json.loads((OUT / "paired.json").read_text())
     fig, axes = plt.subplots(1, 4, figsize=(13.8, 5.7))
@@ -42,7 +46,7 @@ def draw() -> None:
     )):
         axis = axes[j]
         axis.set_title(title, loc="left", color=INK, fontsize=13, pad=14)
-        axis.set_xlim(0, 155 if j == 3 else 122)
+        axis.set_xlim(0, 162 if j == 3 else 125)
         axis.spines[:].set_visible(False)
         axis.tick_params(length=0, colors=INK, pad=9)
         axis.set_yticks(range(len(NAMES)), NAMES if not j else [""] * len(NAMES))
@@ -55,7 +59,8 @@ def draw() -> None:
             s = f"{x:.2f}" if j == 3 else f"{x:.1f}"
             color = GREEN if label == "24" else BLUE if label == "23" else "#93abbc"
             axis.barh(i, x, height=0.53, color=color)
-            axis.text(x + 2.7, i, s, color=INK, va="center", size=10)
+            offset = annotation(x, 95 if j == 3 else 92)
+            axis.text(offset, i, s, color=INK, va="center", size=10)
         if j != 2:
             axis.axvline(95 if j == 3 else 92, color="#a24b14", ls=":", lw=1.5, zorder=1)
     fig.text(
