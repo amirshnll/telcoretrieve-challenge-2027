@@ -1,0 +1,215 @@
+{
+  "28s": {
+    "pairs": {
+      "bound": 21,
+      "other": 7,
+      "full": 1
+    },
+    "documents": 1038,
+    "top5": {
+      "unmeasured": 187,
+      "dimension": 8,
+      "equivalent": 5
+    },
+    "prompt": {
+      "unmeasured": 187,
+      "dimension": 8,
+      "equivalent": 5
+    },
+    "overlap": {
+      "n": 158,
+      "correct": 146,
+      "tokens": 17116,
+      "accuracy": 92.40506329113924,
+      "efficiency": 88.69604269033655,
+      "score": 91.29235711089842,
+      "first": 121,
+      "five": 148,
+      "supported": 156,
+      "retained": 138,
+      "errors": {
+        "generator": 8,
+        "compression": 3,
+        "retrieval": 1
+      },
+      "mean_tokens": 108.32911392405063,
+      "mrr5": 0.8396624472573839,
+      "doc5": 148,
+      "support5": 156,
+      "families": 61
+    },
+    "outside": {
+      "n": 42,
+      "correct": 36,
+      "tokens": 4393,
+      "accuracy": 85.71428571428571,
+      "efficiency": 89.04297508293219,
+      "score": 86.71289252487965,
+      "first": 36,
+      "five": 40,
+      "supported": 41,
+      "retained": 29,
+      "errors": {
+        "generator": 1,
+        "compression": 4,
+        "retrieval": 1
+      },
+      "mean_tokens": 104.5952380952381,
+      "mrr5": 0.9047619047619048,
+      "doc5": 40,
+      "support5": 41,
+      "families": 37
+    }
+  },
+  "29": {
+    "pairs": {
+      "bound": 21,
+      "other": 7,
+      "full": 1
+    },
+    "documents": 1038,
+    "top5": {
+      "unmeasured": 187,
+      "dimension": 8,
+      "equivalent": 5
+    },
+    "prompt": {
+      "unmeasured": 187,
+      "dimension": 8,
+      "equivalent": 5
+    },
+    "overlap": {
+      "n": 158,
+      "correct": 149,
+      "tokens": 17137,
+      "accuracy": 94.30379746835443,
+      "efficiency": 88.68374307467792,
+      "score": 92.61778115025146,
+      "first": 121,
+      "five": 148,
+      "supported": 156,
+      "retained": 139,
+      "errors": {
+        "generator": 5,
+        "compression": 3,
+        "retrieval": 1
+      },
+      "mean_tokens": 108.4620253164557,
+      "mrr5": 0.8396624472573839,
+      "doc5": 148,
+      "support5": 156,
+      "families": 61
+    },
+    "outside": {
+      "n": 42,
+      "correct": 35,
+      "tokens": 4404,
+      "accuracy": 83.33333333333333,
+      "efficiency": 89.01855176540994,
+      "score": 85.0388988629563,
+      "first": 36,
+      "five": 40,
+      "supported": 41,
+      "retained": 29,
+      "errors": {
+        "generator": 2,
+        "compression": 4,
+        "retrieval": 1
+      },
+      "mean_tokens": 104.85714285714286,
+      "mrr5": 0.9047619047619048,
+      "doc5": 40,
+      "support5": 41,
+      "families": 37
+    }
+  },
+  "diagnostic": {
+    "documents": 1038,
+    "top5": {
+      "unmeasured": 187,
+      "dimension": 8,
+      "equivalent": 5
+    },
+    "prompt": {
+      "unmeasured": 187,
+      "dimension": 8,
+      "equivalent": 5
+    }
+  },
+  "agreement": {
+    "held": 181,
+    "missed": 15,
+    "gained": 3,
+    "lost": 1
+  },
+  "preservation": {
+    "same": 199,
+    "replaced": 1
+  },
+  "changes": [
+    {
+      "type": "tf",
+      "topic": "gloss",
+      "delta": 1,
+      "source": "same",
+      "route": "term",
+      "loss": null,
+      "outcomes": [
+        "generator",
+        "correct"
+      ],
+      "ranks": [
+        1,
+        1
+      ]
+    },
+    {
+      "type": "tf",
+      "topic": "gloss",
+      "delta": 1,
+      "source": "same",
+      "route": "term",
+      "loss": null,
+      "outcomes": [
+        "generator",
+        "correct"
+      ],
+      "ranks": [
+        1,
+        1
+      ]
+    },
+    {
+      "type": "tf",
+      "topic": "sequence",
+      "delta": -1,
+      "source": "same",
+      "route": "actor",
+      "loss": "literal_present",
+      "outcomes": [
+        "correct",
+        "generator"
+      ],
+      "ranks": [
+        1,
+        1
+      ]
+    },
+    {
+      "type": "tf",
+      "topic": "gloss",
+      "delta": 1,
+      "source": "same",
+      "route": "term",
+      "loss": null,
+      "outcomes": [
+        "generator",
+        "correct"
+      ],
+      "ranks": [
+        1,
+        1
+      ]
+    }
+  ]
+}

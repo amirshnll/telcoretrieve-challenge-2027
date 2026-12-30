@@ -1,0 +1,111 @@
+{
+  "28s": {
+    "pairs": {
+      "other": 8,
+      "bound": 22
+    },
+    "documents": 1050,
+    "top5": {
+      "unmeasured": 185,
+      "equivalent": 11,
+      "dimension": 4
+    },
+    "prompt": {
+      "unmeasured": 185,
+      "equivalent": 11,
+      "dimension": 4
+    }
+  },
+  "29": {
+    "pairs": {
+      "other": 8,
+      "bound": 22
+    },
+    "documents": 1050,
+    "top5": {
+      "unmeasured": 185,
+      "equivalent": 11,
+      "dimension": 4
+    },
+    "prompt": {
+      "unmeasured": 185,
+      "equivalent": 11,
+      "dimension": 4
+    }
+  },
+  "agreement": {
+    "held": 183,
+    "missed": 13,
+    "gained": 4
+  },
+  "preservation": {
+    "same": 199,
+    "replaced": 1
+  },
+  "changes": [
+    {
+      "type": "tf",
+      "topic": "gloss",
+      "delta": 1,
+      "source": "same",
+      "route": "term",
+      "loss": null,
+      "outcomes": [
+        "generator",
+        "correct"
+      ],
+      "ranks": [
+        1,
+        1
+      ]
+    },
+    {
+      "type": "tf",
+      "topic": "sequence",
+      "delta": 1,
+      "source": "replaced",
+      "route": "actor",
+      "loss": null,
+      "outcomes": [
+        "generator",
+        "correct"
+      ],
+      "ranks": [
+        1,
+        1
+      ]
+    },
+    {
+      "type": "tf",
+      "topic": "gloss",
+      "delta": 1,
+      "source": "same",
+      "route": "term",
+      "loss": null,
+      "outcomes": [
+        "generator",
+        "correct"
+      ],
+      "ranks": [
+        1,
+        1
+      ]
+    },
+    {
+      "type": "tf",
+      "topic": "gloss",
+      "delta": 1,
+      "source": "same",
+      "route": "term",
+      "loss": null,
+      "outcomes": [
+        "generator",
+        "correct"
+      ],
+      "ranks": [
+        1,
+        1
+      ]
+    }
+  ]
+}

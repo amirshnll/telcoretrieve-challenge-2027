@@ -1,0 +1,13 @@
+{
+  "count": 200,
+  "tokens": 20657,
+  "mean_tokens": 103.285,
+  "accuracy": null,
+  "overall": null,
+  "token_efficiency": 89.16535978222672,
+  "questions_sha256": "a45f42633163ca692ee3d13a124b31e24e63303a21d5ddf0d28e299b5d4cb48a",
+  "empty_answers": 0,
+  "seconds": 32.93102563300636,
+  "mode": "bound",
+  "retriever": "Replay"
+}

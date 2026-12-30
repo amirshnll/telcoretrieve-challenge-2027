@@ -1,0 +1,104 @@
+{
+  "official": {
+    "documents": 527,
+    "top5": {
+      "unmeasured": 89,
+      "dimension": 2,
+      "equivalent": 7,
+      "absent": 2
+    },
+    "prompt": {
+      "unmeasured": 89,
+      "absent": 5,
+      "equivalent": 5,
+      "dimension": 1
+    },
+    "preservation": {
+      "same": 100
+    }
+  },
+  "repeat": {
+    "documents": 527,
+    "top5": {
+      "unmeasured": 89,
+      "dimension": 2,
+      "equivalent": 7,
+      "absent": 2
+    },
+    "prompt": {
+      "unmeasured": 89,
+      "absent": 5,
+      "equivalent": 5,
+      "dimension": 1
+    },
+    "preservation": {
+      "same": 100
+    }
+  },
+  "reverse": {
+    "documents": 271,
+    "top5": {
+      "unmeasured": 47,
+      "equivalent": 2,
+      "absent": 1
+    },
+    "prompt": {
+      "unmeasured": 47,
+      "equivalent": 1,
+      "absent": 2
+    },
+    "preservation": {
+      "same": 50
+    }
+  },
+  "cycle0": {
+    "documents": 271,
+    "top5": {
+      "unmeasured": 47,
+      "equivalent": 2,
+      "absent": 1
+    },
+    "prompt": {
+      "unmeasured": 47,
+      "equivalent": 1,
+      "absent": 2
+    }
+  },
+  "cycle1": {
+    "documents": 271,
+    "top5": {
+      "unmeasured": 47,
+      "equivalent": 2,
+      "absent": 1
+    },
+    "prompt": {
+      "unmeasured": 47,
+      "equivalent": 1,
+      "absent": 2
+    }
+  },
+  "cycle2": {
+    "documents": 216,
+    "top5": {
+      "unmeasured": 37,
+      "equivalent": 2,
+      "absent": 1
+    },
+    "prompt": {
+      "unmeasured": 37,
+      "equivalent": 1,
+      "absent": 2
+    }
+  },
+  "cycle3": {
+    "documents": 85,
+    "top5": {
+      "unmeasured": 14,
+      "absent": 1
+    },
+    "prompt": {
+      "unmeasured": 14,
+      "absent": 1
+    }
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "mode": "bound",
+  "trials": [
+    {
+      "mode": "base",
+      "mc": {
+        "first": 47,
+        "second": 46,
+        "both": 46
+      },
+      "tf": {
+        "first": 46,
+        "second": 46,
+        "both": 43
+      },
+      "stress": {
+        "first": 86,
+        "second": 90,
+        "both": 76
+      },
+      "public": 9928,
+      "tokens": 38814
+    },
+    {
+      "mode": "scope",
+      "mc": {
+        "first": 47,
+        "second": 46,
+        "both": 46
+      },
+      "tf": {
+        "first": 46,
+        "second": 46,
+        "both": 43
+      },
+      "stress": {
+        "first": 86,
+        "second": 90,
+        "both": 76
+      },
+      "public": 9934,
+      "tokens": 38814
+    },
+    {
+      "mode": "roles",
+      "mc": {
+        "first": 47,
+        "second": 46,
+        "both": 46
+      },
+      "tf": {
+        "first": 46,
+        "second": 47,
+        "both": 44
+      },
+      "stress": {
+        "first": 87,
+        "second": 90,
+        "both": 77
+      },
+      "public": 9928,
+      "tokens": 38902
+    },
+    {
+      "mode": "labels",
+      "mc": {
+        "first": 47,
+        "second": 46,
+        "both": 46
+      },
+      "tf": {
+        "first": 49,
+        "second": 48,
+        "both": 47
+      },
+      "stress": {
+        "first": 87,
+        "second": 95,
+        "both": 82
+      },
+      "public": 9928,
+      "tokens": 38814
+    },
+    {
+      "mode": "rows",
+      "mc": {
+        "first": 47,
+        "second": 46,
+        "both": 46
+      },
+      "tf": {
+        "first": 46,
+        "second": 45,
+        "both": 43
+      },
+      "stress": {
+        "first": 85,
+        "second": 88,
+        "both": 73
+      },
+      "public": 9928,
+      "tokens": 38960
+    },
+    {
+      "mode": "bound",
+      "mc": {
+        "first": 47,
+        "second": 46,
+        "both": 46
+      },
+      "tf": {
+        "first": 49,
+        "second": 49,
+        "both": 48
+      },
+      "stress": {
+        "first": 88,
+        "second": 95,
+        "both": 83
+      },
+      "public": 9928,
+      "tokens": 38902
+    },
+    {
+      "mode": "ordered",
+      "mc": {
+        "first": 47,
+        "second": 46,
+        "both": 46
+      },
+      "tf": {
+        "first": 46,
+        "second": 46,
+        "both": 44
+      },
+      "stress": {
+        "first": 86,
+        "second": 88,
+        "both": 74
+      },
+      "public": 9928,
+      "tokens": 39048
+    },
+    {
+      "mode": "full",
+      "mc": {
+        "first": 47,
+        "second": 46,
+        "both": 46
+      },
+      "tf": {
+        "first": 49,
+        "second": 48,
+        "both": 48
+      },
+      "stress": {
+        "first": 87,
+        "second": 93,
+        "both": 80
+      },
+      "public": 9934,
+      "tokens": 39048
+    },
+    {
+      "mode": "guard",
+      "mc": {
+        "first": 47,
+        "second": 46,
+        "both": 46
+      },
+      "tf": {
+        "first": 46,
+        "second": 47,
+        "both": 44
+      },
+      "stress": {
+        "first": 87,
+        "second": 90,
+        "both": 77
+      },
+      "public": 9934,
+      "tokens": 38902
+    },
+    {
+      "mode": "label_scope",
+      "mc": {
+        "first": 47,
+        "second": 46,
+        "both": 46
+      },
+      "tf": {
+        "first": 49,
+        "second": 49,
+        "both": 48
+      },
+      "stress": {
+        "first": 88,
+        "second": 95,
+        "both": 83
+      },
+      "public": 9934,
+      "tokens": 38902
+    }
+  ],
+  "cost": {
+    "base": 9928,
+    "scope": 9934,
+    "roles": 9928,
+    "labels": 9928,
+    "rows": 9928,
+    "bound": 9928,
+    "ordered": 9928,
+    "full": 9934,
+    "guard": 9934,
+    "label_scope": 9934
+  },
+  "routes": {
+    "base.parent": 100,
+    "scope.parent": 97,
+    "roles.parent": 100,
+    "labels.parent": 100,
+    "rows.parent": 100,
+    "bound.parent": 100,
+    "ordered.parent": 100,
+    "full.parent": 97,
+    "guard.parent": 97,
+    "label_scope.parent": 97,
+    "scope.budget": 2,
+    "full.budget": 2,
+    "guard.budget": 2,
+    "label_scope.budget": 2,
+    "scope.restore": 1,
+    "full.restore": 1,
+    "guard.restore": 1,
+    "label_scope.restore": 1
+  }
+}

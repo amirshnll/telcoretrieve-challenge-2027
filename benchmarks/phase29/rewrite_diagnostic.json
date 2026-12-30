@@ -1,0 +1,38 @@
+{
+  "mode": "guard",
+  "n": 200,
+  "correct": 185,
+  "tokens": 21412,
+  "accuracy": 92.5,
+  "efficiency": 88.81365849581009,
+  "score": 91.39409754874302,
+  "first": 158,
+  "five": 189,
+  "supported": 199,
+  "retained": 167,
+  "errors": {
+    "generator": 9,
+    "compression": 5,
+    "retrieval": 1
+  },
+  "mean_tokens": 107.06,
+  "gained": 0,
+  "lost": 1,
+  "tf": {
+    "n": 100,
+    "correct": 91,
+    "tokens": 9725,
+    "accuracy": 91.0,
+    "efficiency": 89.73343890208498,
+    "score": 90.6200316706255,
+    "first": 79,
+    "five": 98,
+    "supported": 100,
+    "retained": 89,
+    "errors": {
+      "generator": 8,
+      "compression": 1
+    },
+    "mean_tokens": 97.25
+  }
+}

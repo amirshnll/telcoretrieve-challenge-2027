@@ -1,0 +1,41 @@
+{
+  "official": true,
+  "original_and_rewrite": [
+    184,
+    189
+  ],
+  "tf": [
+    89,
+    95
+  ],
+  "mc_delta": [
+    2,
+    3
+  ],
+  "tf_delta": [
+    9,
+    24
+  ],
+  "both_delta": 26,
+  "previous": [
+    18,
+    26,
+    18,
+    19,
+    13,
+    24,
+    23,
+    28
+  ],
+  "evidence": [
+    7,
+    6
+  ],
+  "polarity": [
+    2,
+    7,
+    2,
+    22
+  ],
+  "passed": false
+}

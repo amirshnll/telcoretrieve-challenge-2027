@@ -1,0 +1,102 @@
+Phase 29    Checking true and false claims against the source
+
+Decision
+
+Keep 28s as the comparison baseline. The frozen bound policy improved
+the fresh synthetic mean. It failed the internal promotion rule, which
+requires more than 184 of 200 correct and at least 93 of 100 binary
+questions correct on each wording. On original wording it achieved
+184 and 89. One fewer true statement was accepted on each wording.
+Both policies produced byte-identical competition files. No submission
+was sent. Competition labels, accuracy and score remain unknown.
+
+Matched comparison
+
+A and B count correct answers to the 200 new items before and after
+rewriting. Both counts items correct on both wordings. MC and TF each
+use 100 items on A. Score uses 70 percent accuracy and 30 percent token
+efficiency on A. Banks counts correct pairs across all 1000 facts.
+Tokens is the input mean on the 100 unlabelled competition questions.
+
+Mode      A    B Both   MC   TF   Score  Banks   Tokens
+18a     176  172  166   92   84  88.030    819   122.71
+20c     173  170  167   91   82  87.158    830    99.76
+21      171  169  166   89   82  86.458    834    99.76
+22      173  162  157   93   80  87.289    771    99.76
+23      179  180  175   93   86  89.306    873    99.85
+24      164  168  160   83   81  84.195    824    94.87
+25      181  185  179   94   87  89.977    892    99.85
+26      180  184  179   94   86  89.644    893    98.28
+27      182  186  180   95   87  90.332    896    99.63
+28      182  186  180   95   87  90.332    896    99.63
+28s     182  186  180   95   87  90.331    897    99.28
+29      184  189  183   95   89  91.026    913    99.28
+
+Design and limits
+
+The structured prompt and fusion retriever from 28s are the starting
+point. The same index and offline model snapshots were used on OVH.
+The new bank samples 200 Rel-19 facts from 98 families with seed 290317.
+The sampler excludes development families, prior evidence, source chunks
+and normalized fact keys. Each rewrite preserves the underlying fact.
+Of 42 facts outside the families of bank 28, the parent got 36 and 37
+correct and bound got 35 and 36. None of the 200 facts comes from a
+family unseen across all earlier banks. Templates and related sources
+limit what we can infer about competition performance.
+
+The selector ranked ten modes on 100 development facts, their rewrites
+and two opposite claims per fact. MC answers were protected. The chosen
+mode compares literal definition names and checks the named actor in a
+procedure step. Inverted, negated and exception cases keep the parent
+prompt. A budget check also permits fallback. Paired development TF
+rose from 43 to 48 of 50. Opposite claims rose from 76 to 83 of 100
+pairs. The chosen configuration and source hashes were frozen before
+the main candidate run. Competition inputs supplied a cost check only.
+No model weights were changed.
+
+Fresh results relative to 28s
+
+Each of the eleven references ran on both wordings. Labelled comparisons
+reuse matching retrieval for the same search strategy. Live competition
+runs include retrieval. The term cue fixed three original and four
+rewritten answers. The actor cue lost one in each panel. The separate
+guard diagnostic without the term cue scored 181 and 185. There was no
+second round of selection on these results.
+
+On the original wording, correct true answers fell from 43 to 42 of 50
+and correct false answers rose from 44 to 47 of 50. On rewrites they
+changed from 47 to 46 and from 45 to 49. TF Brier loss fell from 0.1034
+to 0.0872 and from 0.0858 to 0.0543. Top five support held at 197 and
+196. Of 16 original errors, diagnostics attributed two to retrieval,
+seven to compression and seven to generation. Of 11 rewritten errors,
+the counts were one, five and five. Input means on these two synthetic
+sets were 107.705 and 107.110, up 0.160 each.
+
+The fresh paired gain was four wins and one loss, or 1.5 percentage
+points. The exact paired p value was 0.375. A 10000 draw family bootstrap
+gave a 95 percent interval from -0.53 to 3.80 points. Across banks 25
+through 29 the gain was 17 wins and one loss, or 1.6 points, with an
+interval from 0.81 to 2.48 points. All 16 net gains were binary items.
+The historical aggregate includes 251 families, of which 134 occur in
+multiple banks. It is descriptive and includes the fresh bank.
+
+On the supplemental check, both a true and a false variant were answered
+correctly for 163 of 200 facts versus 155 for 28s. There were nine gains
+and one loss. True answers went from 174 to 173 and false from 181 to
+190. These are synthetic variants of the same facts with fixed evidence.
+They reinforce the observed tradeoff and do not add independent samples.
+
+Competition inputs
+
+The new cues did not activate on any of the 100 questions. Both live
+runs matched the parent submission and each other. There were 100 calls,
+no empty answers, 9928 tokens and 89.5415 token efficiency per live run.
+The main run took 263.99 seconds and the repeat took 270.66 seconds.
+All 2460 layout checks passed. Decoded choice content remained stable
+for 155 cyclic comparisons and 50 reversals. These are consistency
+checks. There is no measured gain on the competition questions.
+
+The main telemetry includes 2821 samples with peak temperatures of 56
+and 58 degrees Celsius and peak GPU memory of 29622 and 29600 MiB.
+Both devices reached 100 percent utilization. See hardware.json for CPU,
+RAM and disk peaks. Raw prompts, model calls and answers stay on OVH.

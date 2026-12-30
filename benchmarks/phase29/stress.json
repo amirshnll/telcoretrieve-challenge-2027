@@ -1,0 +1,22 @@
+{
+  "n": 200,
+  "paired": {
+    "28s": {
+      "both": 155,
+      "only_true": 19,
+      "only_false": 26,
+      "neither": 0
+    },
+    "29": {
+      "both": 163,
+      "only_true": 10,
+      "only_false": 27,
+      "neither": 0
+    }
+  },
+  "change": {
+    "gained": 9,
+    "lost": 1,
+    "p": 0.021484375
+  }
+}
