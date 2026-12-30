@@ -73,6 +73,20 @@ def reverse(model: Meter) -> None:
         run(path, ROOT / ("p21reverse" + label), model, replay(data, ref), policy(ROOT, label))
 
 
+def match_panel(original: list[Question], stress: list[Question]) -> list[Question]:
+    aligned = []
+    for q, r in zip(original, stress, strict=True):
+        if (
+            r.id != q.id.replace("primary-", "stress-", 1)
+            or not q.id.startswith("primary-")
+            or q.question != r.question
+            or sorted(q.options.values()) != sorted(r.options.values())
+        ):
+            raise ValueError("Unpaired primary and stress questions")
+        aligned.append(Question(q.id, r.question, r.options))
+    return aligned
+
+
 def cycle(name: str, model: Meter) -> None:
     data = Dataset.load(ROOT / sources(name)[0])
     original = "p21" + name
@@ -81,6 +95,7 @@ def cycle(name: str, model: Meter) -> None:
         first = Dataset.load(ROOT / "p19rotation/rotated.csv").questions
     else:
         first = [q for q in Dataset.load(ROOT / "p20bank/stress").questions if q.options]
+        first = match_panel(initial, first)
     search = replay(data, original)
     folder = ROOT / ("p21cycle" + name)
     folder.mkdir()

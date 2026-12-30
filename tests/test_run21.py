@@ -19,3 +19,14 @@ def test_reverse() -> None:
     assert alternate(rev) == q
     linked = Q("j", "Which?", {"A": "x", "B": "y", "C": "All of the above"})
     assert alternate(linked) == linked
+
+
+def test_match_panel() -> None:
+    from telco.run21 import match_panel
+
+    q = Q("primary-001", "Which?", {"A": "red", "B": "green", "C": "blue"})
+    r = Q("stress-001", "Which?", {"A": "green", "B": "blue", "C": "red"})
+    assert match_panel([q], [r]) == [Q(q.id, r.question, r.options)]
+    for bad in (Q("stress-002", r.question, r.options), Q(r.id, "Other?", r.options)):
+        with pytest.raises(ValueError):
+            match_panel([q], [bad])
