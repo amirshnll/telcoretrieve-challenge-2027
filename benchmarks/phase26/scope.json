@@ -1,0 +1,35 @@
+{
+  "official": {
+    "n": 100,
+    "cited": 100,
+    "part": 3,
+    "anchored": 5,
+    "found": 5,
+    "heading": 3,
+    "numeric": 0,
+    "multi": 1,
+    "conflict": 0
+  },
+  "repeat": {
+    "n": 100,
+    "cited": 100,
+    "part": 3,
+    "anchored": 5,
+    "found": 5,
+    "heading": 3,
+    "numeric": 0,
+    "multi": 1,
+    "conflict": 0
+  },
+  "reverse": {
+    "n": 50,
+    "cited": 50,
+    "part": 0,
+    "anchored": 3,
+    "found": 3,
+    "heading": 2,
+    "numeric": 0,
+    "multi": 0,
+    "conflict": 0
+  }
+}

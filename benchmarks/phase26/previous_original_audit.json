@@ -1,0 +1,61 @@
+{
+  "scope": {
+    "n": 200,
+    "cited": 200,
+    "part": 20,
+    "anchored": 18,
+    "found": 18,
+    "heading": 6,
+    "numeric": 44,
+    "multi": 26,
+    "conflict": 5
+  },
+  "18a": {
+    "pairs": {
+      "full": 13,
+      "other": 17
+    }
+  },
+  "20c": {
+    "pairs": {
+      "other": 27,
+      "full": 3
+    }
+  },
+  "21": {
+    "pairs": {
+      "other": 27,
+      "full": 3
+    }
+  },
+  "22": {
+    "pairs": {
+      "bound": 17,
+      "other": 13
+    }
+  },
+  "23": {
+    "pairs": {
+      "bound": 17,
+      "other": 13
+    }
+  },
+  "24": {
+    "pairs": {
+      "bound": 24,
+      "other": 6
+    }
+  },
+  "25": {
+    "pairs": {
+      "bound": 25,
+      "other": 5
+    }
+  },
+  "26": {
+    "pairs": {
+      "bound": 24,
+      "other": 6
+    }
+  }
+}

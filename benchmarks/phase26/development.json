@@ -1,0 +1,209 @@
+{
+  "mode": "precision",
+  "scores": {
+    "dev": [
+      {
+        "mode": "balanced",
+        "n": 100,
+        "first": 81,
+        "five": 97,
+        "support": 99,
+        "mrr": 88.25,
+        "cost": 940,
+        "conflicts": 1
+      },
+      {
+        "mode": "precision",
+        "n": 100,
+        "first": 81,
+        "five": 97,
+        "support": 99,
+        "mrr": 88.33333333333334,
+        "cost": 940,
+        "conflicts": 2
+      },
+      {
+        "mode": "fixed_weight",
+        "n": 100,
+        "first": 81,
+        "five": 97,
+        "support": 99,
+        "mrr": 88.25,
+        "cost": 940,
+        "conflicts": 2
+      },
+      {
+        "mode": "fixed_depth",
+        "n": 100,
+        "first": 81,
+        "five": 95,
+        "support": 98,
+        "mrr": 87.83333333333333,
+        "cost": 500,
+        "conflicts": 1
+      },
+      {
+        "mode": "no_clause",
+        "n": 100,
+        "first": 80,
+        "five": 96,
+        "support": 99,
+        "mrr": 87.5,
+        "cost": 940,
+        "conflicts": 1
+      },
+      {
+        "mode": "no_table",
+        "n": 100,
+        "first": 81,
+        "five": 97,
+        "support": 99,
+        "mrr": 88.16666666666666,
+        "cost": 940,
+        "conflicts": 1
+      },
+      {
+        "mode": "no_amount",
+        "n": 100,
+        "first": 78,
+        "five": 97,
+        "support": 99,
+        "mrr": 86.41666666666667,
+        "cost": 940,
+        "conflicts": 1
+      },
+      {
+        "mode": "no_conflicts",
+        "n": 100,
+        "first": 81,
+        "five": 97,
+        "support": 99,
+        "mrr": 88.25,
+        "cost": 940,
+        "conflicts": 1
+      },
+      {
+        "mode": "pure",
+        "n": 100,
+        "first": 69,
+        "five": 96,
+        "support": 99,
+        "mrr": 80.83333333333333,
+        "cost": 940,
+        "conflicts": 1
+      },
+      {
+        "mode": "static",
+        "n": 100,
+        "first": 64,
+        "five": 84,
+        "support": 88,
+        "mrr": 72.91666666666666,
+        "cost": 500,
+        "conflicts": 1
+      }
+    ],
+    "practice": [
+      {
+        "mode": "balanced",
+        "n": 100,
+        "first": 82,
+        "five": 97,
+        "support": 99,
+        "mrr": 88.66666666666667,
+        "cost": 935,
+        "conflicts": 1
+      },
+      {
+        "mode": "precision",
+        "n": 100,
+        "first": 82,
+        "five": 97,
+        "support": 99,
+        "mrr": 88.83333333333333,
+        "cost": 935,
+        "conflicts": 2
+      },
+      {
+        "mode": "fixed_weight",
+        "n": 100,
+        "first": 82,
+        "five": 97,
+        "support": 99,
+        "mrr": 88.66666666666667,
+        "cost": 935,
+        "conflicts": 2
+      },
+      {
+        "mode": "fixed_depth",
+        "n": 100,
+        "first": 82,
+        "five": 94,
+        "support": 96,
+        "mrr": 87.36666666666667,
+        "cost": 500,
+        "conflicts": 1
+      },
+      {
+        "mode": "no_clause",
+        "n": 100,
+        "first": 81,
+        "five": 97,
+        "support": 99,
+        "mrr": 88.08333333333333,
+        "cost": 935,
+        "conflicts": 1
+      },
+      {
+        "mode": "no_table",
+        "n": 100,
+        "first": 81,
+        "five": 95,
+        "support": 98,
+        "mrr": 87.25,
+        "cost": 935,
+        "conflicts": 1
+      },
+      {
+        "mode": "no_amount",
+        "n": 100,
+        "first": 81,
+        "five": 97,
+        "support": 99,
+        "mrr": 88.0,
+        "cost": 935,
+        "conflicts": 1
+      },
+      {
+        "mode": "no_conflicts",
+        "n": 100,
+        "first": 82,
+        "five": 97,
+        "support": 99,
+        "mrr": 88.66666666666667,
+        "cost": 935,
+        "conflicts": 1
+      },
+      {
+        "mode": "pure",
+        "n": 100,
+        "first": 70,
+        "five": 95,
+        "support": 98,
+        "mrr": 80.83333333333334,
+        "cost": 935,
+        "conflicts": 1
+      },
+      {
+        "mode": "static",
+        "n": 100,
+        "first": 67,
+        "five": 84,
+        "support": 88,
+        "mrr": 74.66666666666666,
+        "cost": 500,
+        "conflicts": 1
+      }
+    ]
+  }
+}

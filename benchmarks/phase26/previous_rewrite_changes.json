@@ -1,0 +1,54 @@
+[
+  {
+    "topic": "gloss",
+    "type": "tf",
+    "delta": -1,
+    "loss": "top_five_removed",
+    "same_leader": false,
+    "common": 3,
+    "25": {
+      "docs": 5,
+      "rank": 0,
+      "literal_rank": 1,
+      "route": "base",
+      "tokens": 66,
+      "context": "full",
+      "outcome": "correct"
+    },
+    "26": {
+      "docs": 5,
+      "rank": 0,
+      "literal_rank": 0,
+      "route": "base",
+      "tokens": 57,
+      "context": "other",
+      "outcome": "retrieval"
+    }
+  },
+  {
+    "topic": "number",
+    "type": "mc",
+    "delta": 1,
+    "loss": null,
+    "same_leader": false,
+    "common": 3,
+    "25": {
+      "docs": 5,
+      "rank": 0,
+      "literal_rank": 0,
+      "route": "base",
+      "tokens": 125,
+      "context": "other",
+      "outcome": "retrieval"
+    },
+    "26": {
+      "docs": 5,
+      "rank": 1,
+      "literal_rank": 1,
+      "route": "quantity",
+      "tokens": 129,
+      "context": "full",
+      "outcome": "correct"
+    }
+  }
+]

@@ -1,0 +1,9 @@
+766def140e73b5de0f3a285358a3e9abc1f30a2275fe3952dced7f11d4c80a0d  ../runs/p26bank/unseen.json
+4d1d8ad6c3466e8ae01985a289f47b4dec0a6b61860a5557244935d770855aae  ../runs/p26bank/original/answers.csv
+6ff666079f2a25280ffcc0146c9d261759e05f2e0445afee2eeaad93787ad45f  ../runs/p26bank/original/manifest.json
+1643c0f275c4d73b3b601db10f50ae0294f898c52d3ca348c4db1e4b2b353d59  ../runs/p26bank/original/provenance.jsonl
+ca86def290211f8e84a7a0418b0ccd327c2523844dbdc7fc02a0be9908112eb5  ../runs/p26bank/original/questions.csv
+e34f613d7ac13088ee1963620b2434ef63e8b3327fd6f600e3d02add3735c32f  ../runs/p26bank/rewrite/answers.csv
+1c5c4c0d0aa97485d01f307cd55138c060b9f380e188a97016b3172e6a94a494  ../runs/p26bank/rewrite/manifest.json
+503f2f0f672cec39a0d823fb26ba068ff69383f76997edfdc2dda43a6ec87098  ../runs/p26bank/rewrite/provenance.jsonl
+36f1663124bea95471790e1765db9f7ddc5dea356eda242912e7457973e06d52  ../runs/p26bank/rewrite/questions.csv

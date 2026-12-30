@@ -1,0 +1,116 @@
+{
+  "audit": {
+    "calls": 100,
+    "rows": 100,
+    "tokens": 9828,
+    "submission_sha256": "f04be8bb5bf4933f3b843cc2c24aba117bc41db7816c830bc93b13ad79a37083"
+  },
+  "repeat": true,
+  "cyclic": {
+    "first": 50,
+    "same": 155,
+    "pairs": 155,
+    "all": 50,
+    "letter": 0,
+    "n": 50
+  },
+  "reverse": 50,
+  "routes": {
+    "base": 100
+  },
+  "effects": {
+    "retrieval_only": 33,
+    "retrieval_only_answer_changes": 0,
+    "layout": 7,
+    "layout_answer_changes": 4,
+    "unchanged": 50,
+    "unchanged_answer_changes": 0,
+    "evidence": 10,
+    "evidence_answer_changes": 3
+  },
+  "tokens_saved": {
+    "retrieval_only": 0,
+    "body": 146,
+    "layout": 72,
+    "unchanged": 0,
+    "evidence": 85
+  },
+  "changes": {
+    "18a": {
+      "changes": {
+        "retrieval_and_prompt": 41,
+        "unchanged": 23,
+        "prompt_only": 27,
+        "retrieval_only": 9
+      },
+      "answers": 24,
+      "prompts": 68,
+      "retrieval": 50
+    },
+    "20c": {
+      "changes": {
+        "retrieval_and_prompt": 36,
+        "unchanged": 33,
+        "prompt_only": 17,
+        "retrieval_only": 14
+      },
+      "answers": 21,
+      "prompts": 53,
+      "retrieval": 50
+    },
+    "21": {
+      "changes": {
+        "retrieval_only": 33,
+        "retrieval_and_prompt": 17,
+        "unchanged": 49,
+        "prompt_only": 1
+      },
+      "answers": 7,
+      "prompts": 18,
+      "retrieval": 50
+    },
+    "22": {
+      "changes": {
+        "retrieval_only": 33,
+        "retrieval_and_prompt": 17,
+        "unchanged": 49,
+        "prompt_only": 1
+      },
+      "answers": 7,
+      "prompts": 18,
+      "retrieval": 50
+    },
+    "23": {
+      "changes": {
+        "retrieval_only": 33,
+        "retrieval_and_prompt": 17,
+        "unchanged": 50
+      },
+      "answers": 7,
+      "prompts": 17,
+      "retrieval": 50
+    },
+    "24": {
+      "changes": {
+        "retrieval_only": 6,
+        "retrieval_and_prompt": 44,
+        "prompt_only": 39,
+        "unchanged": 11
+      },
+      "answers": 19,
+      "prompts": 83,
+      "retrieval": 50
+    },
+    "25": {
+      "changes": {
+        "retrieval_only": 33,
+        "retrieval_and_prompt": 17,
+        "unchanged": 50
+      },
+      "answers": 7,
+      "prompts": 17,
+      "retrieval": 50
+    }
+  },
+  "passed": true
+}

@@ -1,0 +1,256 @@
+{
+  "original": {
+    "25": {
+      "documents": 1039,
+      "top5": {
+        "unmeasured": 185,
+        "equivalent": 11,
+        "dimension": 4
+      },
+      "prompt": {
+        "unmeasured": 185,
+        "equivalent": 11,
+        "dimension": 4
+      }
+    },
+    "26": {
+      "documents": 993,
+      "top5": {
+        "unmeasured": 185,
+        "equivalent": 11,
+        "dimension": 4
+      },
+      "prompt": {
+        "unmeasured": 185,
+        "equivalent": 11,
+        "dimension": 4
+      }
+    }
+  },
+  "rewrite": {
+    "25": {
+      "documents": 1050,
+      "top5": {
+        "unmeasured": 185,
+        "equivalent": 11,
+        "dimension": 4
+      },
+      "prompt": {
+        "unmeasured": 185,
+        "equivalent": 11,
+        "dimension": 4
+      }
+    },
+    "26": {
+      "documents": 996,
+      "top5": {
+        "unmeasured": 185,
+        "equivalent": 11,
+        "dimension": 4
+      },
+      "prompt": {
+        "unmeasured": 185,
+        "equivalent": 11,
+        "dimension": 4
+      }
+    }
+  },
+  "previous_original": {
+    "25": {
+      "documents": 1042,
+      "top5": {
+        "unmeasured": 184,
+        "equivalent": 11,
+        "dimension": 5
+      },
+      "prompt": {
+        "unmeasured": 184,
+        "equivalent": 10,
+        "dimension": 6
+      }
+    },
+    "26": {
+      "documents": 994,
+      "top5": {
+        "unmeasured": 184,
+        "equivalent": 10,
+        "dimension": 6
+      },
+      "prompt": {
+        "unmeasured": 184,
+        "equivalent": 10,
+        "dimension": 6
+      }
+    }
+  },
+  "previous_rewrite": {
+    "25": {
+      "documents": 1043,
+      "top5": {
+        "unmeasured": 184,
+        "equivalent": 11,
+        "dimension": 5
+      },
+      "prompt": {
+        "unmeasured": 184,
+        "equivalent": 10,
+        "dimension": 6
+      }
+    },
+    "26": {
+      "documents": 993,
+      "top5": {
+        "unmeasured": 184,
+        "equivalent": 10,
+        "dimension": 6
+      },
+      "prompt": {
+        "unmeasured": 184,
+        "equivalent": 10,
+        "dimension": 6
+      }
+    }
+  },
+  "official": {
+    "25": {
+      "documents": 525,
+      "top5": {
+        "unmeasured": 89,
+        "dimension": 2,
+        "equivalent": 7,
+        "absent": 2
+      },
+      "prompt": {
+        "unmeasured": 89,
+        "absent": 5,
+        "equivalent": 5,
+        "dimension": 1
+      }
+    },
+    "26": {
+      "documents": 499,
+      "top5": {
+        "unmeasured": 89,
+        "dimension": 3,
+        "equivalent": 6,
+        "absent": 2
+      },
+      "prompt": {
+        "unmeasured": 89,
+        "absent": 6,
+        "equivalent": 4,
+        "dimension": 1
+      }
+    }
+  },
+  "repeat": {
+    "25": {
+      "documents": 525,
+      "top5": {
+        "unmeasured": 89,
+        "dimension": 2,
+        "equivalent": 7,
+        "absent": 2
+      },
+      "prompt": {
+        "unmeasured": 89,
+        "absent": 5,
+        "equivalent": 5,
+        "dimension": 1
+      }
+    },
+    "26": {
+      "documents": 499,
+      "top5": {
+        "unmeasured": 89,
+        "dimension": 3,
+        "equivalent": 6,
+        "absent": 2
+      },
+      "prompt": {
+        "unmeasured": 89,
+        "absent": 6,
+        "equivalent": 4,
+        "dimension": 1
+      }
+    }
+  },
+  "reverse": {
+    "25": {
+      "documents": 270,
+      "top5": {
+        "unmeasured": 47,
+        "equivalent": 2,
+        "absent": 1
+      },
+      "prompt": {
+        "unmeasured": 47,
+        "equivalent": 1,
+        "absent": 2
+      }
+    },
+    "26": {
+      "documents": 250,
+      "top5": {
+        "unmeasured": 47,
+        "equivalent": 2,
+        "absent": 1
+      },
+      "prompt": {
+        "unmeasured": 47,
+        "equivalent": 1,
+        "absent": 2
+      }
+    }
+  },
+  "cycle0": {
+    "documents": 250,
+    "top5": {
+      "unmeasured": 47,
+      "equivalent": 2,
+      "absent": 1
+    },
+    "prompt": {
+      "unmeasured": 47,
+      "equivalent": 1,
+      "absent": 2
+    }
+  },
+  "cycle1": {
+    "documents": 250,
+    "top5": {
+      "unmeasured": 47,
+      "equivalent": 2,
+      "absent": 1
+    },
+    "prompt": {
+      "unmeasured": 47,
+      "equivalent": 1,
+      "absent": 2
+    }
+  },
+  "cycle2": {
+    "documents": 200,
+    "top5": {
+      "unmeasured": 37,
+      "equivalent": 2,
+      "absent": 1
+    },
+    "prompt": {
+      "unmeasured": 37,
+      "equivalent": 1,
+      "absent": 2
+    }
+  },
+  "cycle3": {
+    "documents": 75,
+    "top5": {
+      "unmeasured": 14,
+      "absent": 1
+    },
+    "prompt": {
+      "unmeasured": 14,
+      "absent": 1
+    }
+  }
+}

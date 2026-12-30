@@ -1,0 +1,54 @@
+[
+  {
+    "topic": "pair",
+    "type": "mc",
+    "delta": -1,
+    "loss": "neither_literal",
+    "same_leader": true,
+    "common": 2,
+    "25": {
+      "docs": 5,
+      "rank": 0,
+      "literal_rank": 0,
+      "route": "base",
+      "tokens": 107,
+      "context": "other",
+      "outcome": "correct"
+    },
+    "26": {
+      "docs": 5,
+      "rank": 0,
+      "literal_rank": 0,
+      "route": "base",
+      "tokens": 126,
+      "context": "other",
+      "outcome": "retrieval"
+    }
+  },
+  {
+    "topic": "condition",
+    "type": "tf",
+    "delta": -1,
+    "loss": "neither_literal",
+    "same_leader": true,
+    "common": 5,
+    "25": {
+      "docs": 11,
+      "rank": 0,
+      "literal_rank": 0,
+      "route": "base",
+      "tokens": 77,
+      "context": "other",
+      "outcome": "correct"
+    },
+    "26": {
+      "docs": 5,
+      "rank": 0,
+      "literal_rank": 0,
+      "route": "base",
+      "tokens": 89,
+      "context": "other",
+      "outcome": "retrieval"
+    }
+  }
+]

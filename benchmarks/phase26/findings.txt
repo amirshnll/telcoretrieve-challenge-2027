@@ -1,0 +1,108 @@
+Phase 26 retrieval evaluation
+
+Keep phase 25 as the working reference. Phase 26 improves ranking and uses
+157 fewer input tokens over the 100 competition questions. It loses two
+correct answers on the new rewrites. The promotion rule rejects that loss.
+No change to the phase 25 focus policy, model weights, generation count or
+answer decoding was made. No submission was sent.
+
+Scope and interpretation
+
+This test has 200 synthetic Rel-19 facts, 100 multiple choice and 100 true
+or false, each asked two ways. Both wordings have independent retrieval.
+There are 122 standard families. Development families and previous question
+stems, sampled fact keys, source chunks and evidence are excluded. Excluding
+every previous evaluation family could not fill the quotas. Only 59 facts
+fall outside phase 25 families and one falls outside all earlier families.
+The two samples of 200 must be interpreted as paired. No estimate here
+establishes competition accuracy. The public file has no answer labels.
+
+All eight versions use the same questions in this comparison. Historical
+versions reuse compatible recorded searches within each wording. Phase 26
+runs a fresh search on both wordings and on both previous phase 25 panels.
+This regression check covers two historical panels. It does not rerun
+every earlier stress panel. The failure on new rewrites already precludes
+promotion. Both current panels report paired changes with exact p values
+and bootstrap intervals. Results on the previous panels are regression
+measurements only.
+
+Retrieval experiments
+
+1. Filter Rel-19 using the explicit citation, including the part when
+present. Prefer numbered headings over incidental references. Removing
+the clause feature cost one first hit per development wording.
+2. Weighted reciprocal rank fusion uses dense shares 0.32, 0.48 and 0.72.
+Keeping the share at 0.65 tied balanced on development source and literal
+hits. Changing the share alone has no demonstrated gain here.
+3. Depths 5, 10 and 15 use branch agreement and question structure.
+The fixed depth of five recovered 98 and 96 literal witnesses on the two
+development panels. Balanced recovered 99 on each at a mean depth of
+9.40 and 9.35. The public mean was 8.75 candidates.
+4. Bind named rows to one unambiguous column. Removing this boost reduced
+development rewrite source hits at five from 97 to 95. New evaluation
+pair evidence improved from 27 to 29 of 30 for both wordings.
+5. Match quantities by sentence frame, compatible dimensions and canonical
+units. The numeric feature raised development first hits from 78 to 81
+and 81 to 82. Evaluation number evidence rose from 44 to 45 of 45 on both
+wordings. No strict numeric frame matched on the public set.
+6. Retain a competing value for the leading key when found in the shortlist.
+Conflict checks cover exact row keys, quantity frames and actor frames.
+They cannot resolve general contradictions. Removing this safeguard tied
+balanced on development. No conflict fired on the competition questions.
+7. Combine OTel scores with structural and lexical evidence. The balanced
+blend increased development first hits from 69 to 81 and 70 to 82 compared
+with the same shortlist ranked by OTel alone. Precision won over balanced
+on reciprocal rank after ties on coverage. Single-feature controls use
+balanced as their reference. These are retrieval experiments only.
+
+Competition file checks
+
+Two fresh runs produced identical submissions, prompts, mappings and model
+journals. Exactly 100 calls per run. Mean input fell from 99.85 to 98.28,
+with zero empty answers. Retrieval changed for 50 questions, prompts for
+17 and answers for seven. All 155 rotation comparisons and 50 reversals
+preserved decoded answers. All 2460 layout checks preserved the prompt.
+The layout check rebuilds prompts without invoking the generator. Public
+timings exclude model loading. Runtime on the first run was 122.83 seconds
+versus the archived 140.37 seconds for phase 25 under different load.
+
+New labelled results
+
+The source chunk ranked first in 176 and 177 cases versus 170 and 170.
+Literal evidence in the top five rose from 191 to 194 on both wordings.
+Higher retrieval coverage did not produce higher answer accuracy. The
+original wording had 191 correct for both versions, with 98 multiple choice
+and 93 true or false. Rewrites fell from 183 to 181, with one fewer correct
+in each format. The paired exact p value was 0.5. The change is insufficient
+evidence of a population difference and fails the zero regression rule.
+
+Both losses kept the same leading document. Neither version had the literal
+reference in its retrieved text for either loss. The multiple choice table
+case shared two of five chunks and grew from 107 to 126 tokens. The true
+or false condition case went from eleven chunks to five, all five shared,
+and grew from 77 to 89 tokens. A literal miss identifies a retrieval risk.
+It does not prove that retrieval alone caused either error. No answer was
+patched or rerun for selection.
+
+Paired successes on the fresh set fell from 180 to 179 of 200. Both versions
+had 57 and 53 correct on the two wordings of the 59 facts outside phase 25
+families. The original error split for phase 26 was one retrieval, four
+compression and four generation errors. For rewrites it was two, five and
+twelve. Literal matching can miss equivalent descriptions. Only 22 of 30
+two-row prompts retained a verifiable column and both row bindings in both
+versions. On the eleven competition stems with recognized measurements,
+equivalent quantity overlap in retrieved text fell from seven to six, and
+in prompt evidence from five to four. Overlap is diagnostic only. A false
+claim can require evidence with a different value.
+
+On the previous phase 25 bank, phase 26 increased correct answers on the
+original wording from 186 to 188. Rewrite accuracy held at 184 of 200.
+The number correct on both rose from 180 to 181. Source hit counts at five
+fell from 188 to 186 and 186 to 185, while literal support rose from 191
+to 195 and 192 to 194.
+
+All 5999 candidate document occurrences and 5494 comparison occurrences
+matched the local index. The test suite passed 690 tests. Flake8, Ruff,
+mypy and the file checks passed. No fine tuning or additional model was
+used. Runtime and resource traces come from the two V100S devices. AMD
+execution was excluded. The candidate remains experimental.
