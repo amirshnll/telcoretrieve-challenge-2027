@@ -4,6 +4,7 @@ from dataclasses import asdict
 
 from open_telco_rag.challenge.seed import set_all_seeds
 
+from telco.blend22 import selected as frozen
 from telco.control22 import jobs
 from telco.cycle20 import load
 from telco.diagnose import Dataset
@@ -88,7 +89,7 @@ def shift(model: Meter) -> None:
     for i, group in enumerate(variations(qs, first)):
         path = folder / f"set{i}.csv"
         write_set(path, group)
-        locked().run(path, folder / str(i), search, model)
+        frozen().run(path, folder / str(i), search, model)
         groups.append((group, Snapshot.load(folder / str(i))))
     info = stability(qs, base, groups)
     print(info)
@@ -102,11 +103,11 @@ def execute(task: str, model: Meter) -> None:
         shift(model)
     elif task in ("official", "repeat", "reverse"):
         path = ROOT / "p21reverse.csv" if task == "reverse" else DATA / "Test.csv"
-        locked().run(path, ROOT / ("p22" + task), Search22(live()), model)
+        frozen().run(path, ROOT / ("p22" + task), Search22(live()), model)
     else:
         bank, ref = source(task)
         data = Dataset.load(ROOT / bank)
-        locked().run(data.source, ROOT / ("p22" + task), Search22(replay(data, ref)), model)
+        frozen().run(data.source, ROOT / ("p22" + task), Search22(replay(data, ref)), model)
 
 
 if __name__ == "__main__":
