@@ -125,7 +125,29 @@ def draw(first: list[Sample], second: list[Sample], out: Path) -> None:
     plt.close(fig)
 
 
+def history_table(values: dict[str, dict[str, int]]) -> str:
+    if set(values) != {str(i) for i in range(9, 17)} or any(
+        set(row) != set(PHASES) for row in values.values()
+    ):
+        raise ValueError("Incomplete history")
+    rows = [[label, *[str(values[label][p]) for p in PHASES]] for label in sorted(values, key=int)]
+    rows.append(["مجموع", *[str(sum(row[p] for row in values.values())) for p in PHASES]])
+    return table(["مجموعهٔ فاز", "16", "17s", "18a"], rows)
+
+
 def publish(root: Path) -> None:
+    candidate = json.loads((root / "p18candidate.json").read_text())
+    drift = candidate["official"]["drift"]["p18public17s"]
+    if (
+        drift["prompts"] != candidate["official"]["drift"]["p18public"]["prompts"]
+        or not candidate["live"]["equal"]
+    ):
+        raise ValueError("Failed reproducibility")
+    totals = {
+        k: {p: group["summary"][p]["correct"] for p in PHASES}
+        for k, group in candidate["history"].items()
+        if k != "all"
+    }
     out = root / "p18results"
     a = json.loads((out / "evaluation.json").read_text())
     b = json.loads((root / "p18proof.json").read_text())
@@ -210,12 +232,19 @@ def publish(root: Path) -> None:
                     str(b["official"]["vs17s"]["prompts"]),
                     str(b["official"]["vs17s"]["answers"]),
                 ],
-                ["18a", str(b["official"]["align_prompt_differences"]), "اجرا نشده"],
+                ["18a", str(drift["prompts"]), str(drift["answers"])],
             ],
         ),
         (
-            "<p>برای 18a فقط پرامپت‌ها را بازسازی کردیم. کلید پاسخ رسمی موجود نیست. "
+            "<p>نسخهٔ 18a با بازیابی کامل اجرا شد. کلید پاسخ رسمی موجود نیست. "
             "در این مرحله هیچ فایلی به مسابقه ارسال نشد.</p>"
+        ),
+        "<h2>تعداد پاسخ‌های درست در ۱٬۸۲۰ سؤال قبلی</h2>",
+        history_table(totals),
+        (
+            "<p>در این بررسی از نتایج بازیابی ذخیره‌شده برای هر سؤال استفاده شد. "
+            "مجموعه‌های قبلی در توسعه استفاده شده‌اند. آزمون تأییدی 18a مجموعهٔ دوم است. "
+            "خروجی اجرای مجدد آن با بازیابی از ابتدا با خروجی اولیه یکسان بود.</p>"
         ),
     ]
     image = base64.b64encode(chart.read_bytes()).decode()

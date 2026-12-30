@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 
 from telco.reliability import Record
-from telco.report18 import Sample, confidence, draw, table_rows
+from telco.report18 import Sample, confidence, draw, history_table, table_rows
 
 
 def test_summary(tmp_path: Path) -> None:
@@ -29,3 +29,13 @@ def test_confidence() -> None:
         confidence(rows, [True])
     with pytest.raises(ValueError):
         confidence([Record("q", "B", 0.4, 0.8)], None)
+
+
+def test_history_table() -> None:
+    row = {"16": 175, "17s": 180, "18": 184}
+    report = history_table({str(i): row for i in range(9, 17)})
+    assert "18a" in report and "184" in report
+    with pytest.raises(ValueError):
+        history_table({"9": row})
+    with pytest.raises(ValueError):
+        history_table({str(i): {"16": 175} for i in range(9, 17)})
