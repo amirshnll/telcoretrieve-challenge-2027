@@ -20,7 +20,7 @@ from telco.run24 import panels
 from telco.runner import DATA
 from telco.trial21 import ROOT, Strategy
 from telco.trial23 import locked as old
-from telco.verify19 import context
+from telco.verify19 import context, hits
 
 
 def swap(q: Question, template: str, body: str) -> Prompt:
@@ -60,21 +60,40 @@ class Cross(Strategy):
         return layout, mixed
 
 
-def evaluate(mode: str) -> None:
-    bank, folders = panels("fresh")
+def namespace(key: str) -> tuple[str, str]:
+    if key == "fresh":
+        return "p24cross", "isolation"
+    if key not in ("original", "rewrite"):
+        raise ValueError("Invalid diagnostic sample")
+    return "p24cross" + key, "isolation_" + key
+
+
+def loss(a: bool, b: bool, c: bool, d: bool) -> str:
+    if not a or d:
+        return ""
+    if b == c:
+        return "joint" if b else "either"
+    return "format" if b else "context"
+
+
+def evaluate(mode: str, key: str) -> None:
+    prefix, _ = namespace(key)
+    bank, folders = panels(key)
     data = Dataset.load(ROOT / bank)
     source = folders["24" if mode == "context" else "23"]
     other = {x.key: x for x in Snapshot.load(source)}
     strategy = Cross(mode, old() if mode == "context" else locked(), other)
     set_all_seeds(1234)
     model = Meter.load(DATA / "gemma", "cuda:0")
-    strategy.run(data.source, ROOT / ("p24cross" + mode), replay(data, source.name), model)
+    strategy.run(data.source, ROOT / (prefix + mode), replay(data, source.name), model)
 
 
-def report() -> None:
-    bank, folders = panels("fresh")
+def report(key: str) -> None:
+    prefix, output = namespace(key)
+    policy = locked()
+    bank, folders = panels(key)
     data = Dataset.load(ROOT / bank)
-    paths = (folders["23"], ROOT / "p24crosscontext", ROOT / "p24crossformat", folders["24"])
+    paths = (folders["23"], ROOT / (prefix + "context"), ROOT / (prefix + "format"), folders["24"])
     runs = [Snapshot.load(p) for p in paths]
     counts: Counter[str] = Counter()
     prior_errors = {x.id for x in data.cases(paths[0], None) if x.outcome.value == "compression"}
@@ -89,6 +108,9 @@ def report() -> None:
         y = data.labels[q.id]
         flags = [x.answer == y for x in (a, b, c, d)]
         counts[attribution(*flags)] += 1
+        if cause := loss(*flags):
+            route = policy.decide(q, hits(d), 4096)[2]
+            counts["loss." + route + "." + cause] += 1
         counts["n"] += 1
         counts["prior_errors"] += int(q.id in prior_errors)
         for k, ok in zip(("23", "context_only", "format_only", "24"), flags, strict=True):
@@ -96,14 +118,15 @@ def report() -> None:
             if q.id in prior_errors:
                 counts["recovered_" + k] += int(ok)
     print(counts)
-    save("isolation", counts)
+    save(output, counts)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("mode", choices=["context", "format", "report"])
-    task = parser.parse_args().mode
-    if task == "report":
-        report()
+    parser.add_argument("--panel", choices=["fresh", "original", "rewrite"], default="fresh")
+    args = parser.parse_args()
+    if args.mode == "report":
+        report(args.panel)
     else:
-        evaluate(task)
+        evaluate(args.mode, args.panel)
