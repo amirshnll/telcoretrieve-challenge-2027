@@ -1,0 +1,47 @@
+{
+  "main": {
+    "calls": 100,
+    "rows": 100,
+    "tokens": 9928,
+    "submission_sha256": "61fdf814454d936db8475a4f3cba7ae6dfc89eaadbd72185224ed163d505d6bc",
+    "elapsed_s": 258.1766188269976,
+    "samples": 247,
+    "hashes": {
+      "model.jsonl": "dfcff161ca14cec370229cd3ad6665dba72ee869025e747c49ba949fcc64d0c6",
+      "trace.jsonl": "961fcdaf85fa307a601c8ddded1a40c3c88cd2a303442d10c65e28a9a8b8d82e",
+      "mapping.jsonl": "b6dad04711031db99e0be12c3925a85ec80035ad0bd0f6294d5b1f4c06e24cf6",
+      "metrics.json": "f0392eebc245e84cd20ad423ed8b6a5e2c1ce9fb04f273377a5bded5be3889e5",
+      "hardware.jsonl": "70ca79f34450461b870ac2ebc7711b918d0425b91641e02486d819d8d32de027"
+    }
+  },
+  "repeat": {
+    "calls": 100,
+    "rows": 100,
+    "tokens": 9928,
+    "submission_sha256": "61fdf814454d936db8475a4f3cba7ae6dfc89eaadbd72185224ed163d505d6bc",
+    "elapsed_s": 256.17885120300343,
+    "samples": 245,
+    "hashes": {
+      "model.jsonl": "dfcff161ca14cec370229cd3ad6665dba72ee869025e747c49ba949fcc64d0c6",
+      "trace.jsonl": "bfabf17a56339723cb5c92fb8879b9fc6c1aec348fb55bc142d47e5d4512e76c",
+      "mapping.jsonl": "b6dad04711031db99e0be12c3925a85ec80035ad0bd0f6294d5b1f4c06e24cf6",
+      "metrics.json": "7f822740eab4f20f1b5db5db7b08e1ac50e5e29bba041d81bd6a5d76cec90bda",
+      "hardware.jsonl": "cdd4e3e84ebae70fc251992407b093ac5b2b5f368dc206a22a94c70b306196f0"
+    }
+  },
+  "isolated": {
+    "calls": 100,
+    "rows": 100,
+    "tokens": 9928,
+    "submission_sha256": "61fdf814454d936db8475a4f3cba7ae6dfc89eaadbd72185224ed163d505d6bc",
+    "elapsed_s": 260.7764855949936,
+    "samples": 250,
+    "hashes": {
+      "model.jsonl": "dfcff161ca14cec370229cd3ad6665dba72ee869025e747c49ba949fcc64d0c6",
+      "trace.jsonl": "af600fe01f2dcc8c4d04a60c8d32036376070f0b0cf418ccefed84971ab5d9db",
+      "mapping.jsonl": "b6dad04711031db99e0be12c3925a85ec80035ad0bd0f6294d5b1f4c06e24cf6",
+      "metrics.json": "74d22e28a382eb96b89156f0f18a1169ce3382c3d63e51989f16ca372e55e145",
+      "hardware.jsonl": "123e9b0da97bdade881d3cac0b480ac3ed1b73df4c240243aa459b4979e189e2"
+    }
+  }
+}

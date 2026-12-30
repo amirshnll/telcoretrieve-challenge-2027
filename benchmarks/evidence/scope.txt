@@ -1,0 +1,23 @@
+Execution evidence for TelcoRetrieve
+
+The main and repeat runs used separate V100S GPUs. The isolated run used
+a fresh copy of the verified index and the same frozen settings. All
+three ran the 100 unlabelled competition questions. Each submission
+passed the reference checker and matched the submission, model and
+option mapping files of the main run byte for byte. There was no upload.
+
+receipts.json gives SHA-256 digests, counts and timing for these runs.
+latency.tsv uses ordinal positions. No question text, labels, prompts,
+answers or question IDs are included. hardware.tsv contains host samples
+during each run. Windows may overlap. Do not sum simultaneous readings.
+runtime.png plots the main window and its per-question timings.
+
+run-index.tsv lists historical run directories under runs with metrics,
+a trace and a submission, a recorded duration and matching row counts.
+A missing accuracy denotes unavailable labels. Runs can share examples
+and include development experiments. Counts are not unique questions.
+phase10-development.tsv preserves the server's 24 development rows.
+
+Hashes allow comparison with retained originals. The compact reports
+cannot reconstruct raw traces or serve as independent attestation.
+See the adjacent phase30 folder and reproduce.txt for reproduction.
