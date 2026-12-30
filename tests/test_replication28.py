@@ -27,3 +27,15 @@ def test_repeat_and_layout_agreement_required() -> None:
     assert not accept(9928, 155, 50, True, [(2459, 0), (1, 1)])
     assert not accept(9928, 155, 49, True, [(2460, 0)])
     assert not accept(9928, 155, 50, False, [(2460, 0)])
+
+
+def test_public_comparison_covers_interleaved_true_false_and_mc() -> None:
+    from telco.replication28 import effects
+
+    qs = [Question("1", "Claim", {}), Question("2", "Pick", {"A": "First", "B": "Second"})]
+    src = [Snapshot(q.id, ["doc"], ["text"], "ref", "A" if q.options else "TRUE") for q in qs]
+    assert effects(qs, src, src)["unchanged"] == 2
+    with pytest.raises(ValueError):
+        effects(qs[1:], src, src[1:])
+    with pytest.raises(ValueError):
+        effects(qs, src, src[::-1])

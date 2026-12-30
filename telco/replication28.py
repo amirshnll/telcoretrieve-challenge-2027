@@ -46,6 +46,15 @@ def accept(
     )
 
 
+def effects(qs: list[Question], old: list[Snapshot], new: list[Snapshot]) -> Counter[str]:
+    result: Counter[str] = Counter()
+    for q, x, y in zip(qs, old, new, strict=True):
+        tag, different = inspect_pair(q, x, y)
+        result[tag] += 1
+        result["changed_" + ("mc" if q.options else "tf")] += int(different)
+    return result
+
+
 def exhaustive(q: Question, x: Snapshot) -> tuple[int, int]:
     policy = locked()
     n = drift = 0
@@ -105,11 +114,9 @@ def check() -> None:
     for i in range(len(groups)):
         source = Dataset.load(folder / f"set{i}.csv")
         integrity[str(i)] = verify(source, folder / str(i), docs)
-    effects: Counter[str] = Counter()
-    for q, x, y in zip(qs, Snapshot.load(ROOT / "p27official"), base, strict=True):
-        tag, different = inspect_pair(q, x, y)
-        effects[tag] += 1
-        effects["changed_" + ("mc" if q.options else "tf")] += int(different)
+    changes = effects(
+        list(data.questions), Snapshot.load(ROOT / "p27official"), Snapshot.load(first)
+    )
     with ProcessPoolExecutor(max_workers=8) as pool:
         counts = list(pool.map(exhaustive, qs, base))
     result = {
@@ -117,7 +124,7 @@ def check() -> None:
         "cyclic": order,
         "reverse": same,
         "repeat": repeated,
-        "effects": effects,
+        "effects": changes,
         "integrity": integrity,
         "layouts": sum(a for a, _ in counts),
         "drift": sum(b for _, b in counts),
