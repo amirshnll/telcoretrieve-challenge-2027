@@ -1,0 +1,31 @@
+Phase 17 evaluation
+
+1. Official inputs
+The 100 unlabeled questions have 50 binary and 50 multiple choice items. The option counts are 10 with three choices, 25 with four and 15 with five. No leaderboard submission or official correctness measurement was made.
+
+2. Language shift
+Total variation between the rule-based intent histograms for official and synthetic questions moved from 0.285 for the previous bank to 0.195 for the primary bank and 0.205 for its rewrite. This descriptive comparison does not establish representativeness. Quotes occur in 15 of 100 real stems versus 57 and 44 of 200 synthetic stems. The separate embedding-based categories in evaluation.json are predictions, not human annotations.
+
+3. Diversity
+Five strata have 40 questions each, half binary. The primary bank has 200 cases and 240 facts across 173 standard families. The 200 rewrites preserve the labels and options. They are paired robustness checks. Synthetic labels and source ambiguity were checked programmatically, without human adjudication.
+
+4. Evidence selection
+Phase 17 reuses the anchor pipeline and adds scoped sparse lookups for ordered requests. On identical primary evidence, semantic selection and shortened instructions together scored 161/200 compared with 172/200 when disabled. Replacing only the passage gave 162/200 and replacing only the instruction gave 171/200. These crossed comparisons are exploratory. Failure attribution uses literal retention of the source and does not prove a causal model failure.
+
+5. Intent detection
+OTel embeddings score eight intent prototypes and up to forty segments. Evidence scoring combines cosine similarity and normalized term coverage. Margins, polarity, table and scope checks limit intervention. Development used 180 cases. The focused semantic mode scored 165 correct and wide scored 164. The nonsemantic control scored 169 and was excluded from the semantic selection by design.
+
+6. Paraphrases
+Paired scores were 163, 167, 166 and 174 correct for 13, 16, 17 and 17s. Each denominator is 200. This is a second wording of the original tasks, not another independent confirmation sample.
+
+7. Joint reasoning
+Ordered two-source questions scored 29, 29 and 31 of 40 on the primary form and 24, 24 and 29 of 40 on the second form for 13, 16 and 17. Evaluation requires both source passages for complete support and retention. Use evaluation.json for the corrected support metrics.
+
+8. Standard exposure
+Forty questions use previously unseen source families. All forty are citation lookup tasks. An additional 24 use families seen only once or twice in the prior inventory. Citation gains do not establish generalization to arbitrary unseen standards.
+
+9. Held-out and repeatability checks
+The locked inference policy was evaluated against fresh phase 13 and 16 runs on the same questions. The replay and fresh retrieval repeat each reproduced every primary prompt, ranked document and answer. All calls were audited. Hardware utilization and elapsed times include overlapping workloads. The fresh retrieval timing is under live, while primary.runs.17 reuses the phase 16 trace. Score intervals use 20000 paired bootstrap draws clustered by source family. Exact tests are corrected across the two reference phases within each comparison.
+
+10. Historical regression and decision
+The previous single actor regression on the 320-case phase 13 set was recovered. Counts returned from 293 to 294 with no new loss versus phase 13 there. Other historical sets still show regressions. Historical comparisons replay the phase 16 evidence and are regression tests. The two primary lower confidence bounds are negative. The frozen candidate also loses binary accuracy. Retain the incumbent. The 17s ablation is useful for further work but does not qualify as a released improvement. No fine-tuning was used.

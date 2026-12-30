@@ -1,0 +1,122 @@
+{
+  "choice": "focused",
+  "reports": {
+    "p17devfreestable": {
+      "n": 100,
+      "correct": 95,
+      "tokens": 10206,
+      "accuracy": 95.0,
+      "efficiency": 89.28008738945024,
+      "score": 93.28402621683507,
+      "first": 86,
+      "five": 95,
+      "supported": 98,
+      "retained": 97,
+      "errors": {
+        "generator": 4,
+        "compression": 1
+      }
+    },
+    "p17devfreefocused": {
+      "n": 100,
+      "correct": 91,
+      "tokens": 10078,
+      "accuracy": 91.0,
+      "efficiency": 89.40028187382991,
+      "score": 90.52008456214897,
+      "first": 86,
+      "five": 95,
+      "supported": 98,
+      "retained": 97,
+      "errors": {
+        "generator": 8,
+        "compression": 1
+      }
+    },
+    "p17devfreewide": {
+      "n": 100,
+      "correct": 90,
+      "tokens": 10036,
+      "accuracy": 90.0,
+      "efficiency": 89.43979123700493,
+      "score": 89.83193737110147,
+      "first": 86,
+      "five": 95,
+      "supported": 98,
+      "retained": 96,
+      "errors": {
+        "generator": 9,
+        "compression": 1
+      }
+    },
+    "p17devquotedstable": {
+      "n": 80,
+      "correct": 74,
+      "tokens": 9363,
+      "accuracy": 92.5,
+      "efficiency": 87.89731525406202,
+      "score": 91.1191945762186,
+      "first": 73,
+      "five": 75,
+      "supported": 79,
+      "retained": 78,
+      "errors": {
+        "generator": 6
+      }
+    },
+    "p17devquotedfocused": {
+      "n": 80,
+      "correct": 74,
+      "tokens": 9363,
+      "accuracy": 92.5,
+      "efficiency": 87.89731525406202,
+      "score": 91.1191945762186,
+      "first": 73,
+      "five": 75,
+      "supported": 79,
+      "retained": 78,
+      "errors": {
+        "generator": 6
+      }
+    },
+    "p17devquotedwide": {
+      "n": 80,
+      "correct": 74,
+      "tokens": 9363,
+      "accuracy": 92.5,
+      "efficiency": 87.89731525406202,
+      "score": 91.1191945762186,
+      "first": 73,
+      "five": 75,
+      "supported": 79,
+      "retained": 78,
+      "errors": {
+        "generator": 6
+      }
+    }
+  },
+  "totals": {
+    "stable": [
+      169,
+      79,
+      19569
+    ],
+    "focused": [
+      165,
+      78,
+      19441
+    ],
+    "wide": [
+      164,
+      78,
+      19399
+    ]
+  },
+  "order": [
+    "correct",
+    "binary correct",
+    "fewest tokens"
+  ],
+  "ablation": "stable",
+  "release": "Require positive lower 95% score intervals over 13 and 16, no primary format loss or drop in paired robustness versus either, no regression on history versus 13, and identical replay and live outputs."
+}

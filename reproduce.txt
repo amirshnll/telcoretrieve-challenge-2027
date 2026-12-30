@@ -1076,3 +1076,71 @@ sha256sum -c benchmarks/phase16/release.sha256
 The initial freeze also captured a test under development. The archived original includes the pre-final digest for tests/test_verify16.py. The inference manifest is its exact subset omitting only that test. The replicate16 check validates the subset and the final release covers every test. Do not use the historical freeze-original.txt as a release checksum.
 
 For candidate inference alone, copy benchmarks/phase16/development.json to ../runs/p16decision.json in a clean run namespace with the original offline assets. Set the environment as above and run CUDA_VISIBLE_DEVICES=0 python -m telco.runner16 official. Full prompts, model inputs, completions, monitoring samples and predictions stay on the server. No upload is performed. Each independent experiment generates once per question. No diagnostic source excerpt or answer label enters challenge inference. Concurrent execution changes elapsed time. The primary live run and full repeat start a fresh retrieval stack. The cross-device repeat reuses the saved evidence.
+
+Phase seventeen comparison
+
+Use an empty phase seventeen run namespace on OVH with the pinned local assets, historical data, prediction journals, and p16checks from the earlier stages. Use the complete release. The inference runner was frozen at ddec181. The commands below run in a detached background shell from ~/telco/app. They do not upload any data.
+
+set -eo pipefail
+source ../.venv/bin/activate
+export HF_HUB_OFFLINE=1 ANONYMIZED_TELEMETRY=False TOKENIZERS_PARALLELISM=false
+export MPLBACKEND=Agg TRANSFORMERS_VERBOSITY=error PYTHONHASHSEED=1234
+sha256sum --quiet -c benchmarks/flake8/checked.sha256
+sha256sum --quiet -c benchmarks/phase17/release.sha256
+python -m flake8 tests telco
+ruff check tests telco
+mypy tests telco
+python -m pytest -q
+python -u -m telco.bank17
+sha256sum --quiet -c benchmarks/phase17/sealed.sha256
+python -m telco.audit17
+CUDA_VISIBLE_DEVICES=0 python -m telco.runner17 free &
+first=$!
+CUDA_VISIBLE_DEVICES=1 python -m telco.runner17 quoted
+wait "$first"
+python -m telco.runner17 decide
+sha256sum --quiet -c benchmarks/phase17/lock.sha256
+python -m telco.verify17 dev
+(
+export CUDA_VISIBLE_DEVICES=0
+python -c "from pathlib import Path; from telco.runner13 import Run,evaluate; from telco.reliability import Meter; from telco.runner import DATA; from open_telco_rag.challenge.seed import set_all_seeds; set_all_seeds(1234); model=Meter.load(DATA/\"gemma\",\"cuda:0\"); root=Path(\"../runs\"); evaluate(root,Run(\"p17blind\",\"\",\"p17ref13\",\"focus\"),model); evaluate(root,Run(\"p17rewrite\",\"\",\"p17alt13\",\"focus\"),model)"
+) &
+first=$!
+(
+export CUDA_VISIBLE_DEVICES=1
+python -c "from pathlib import Path; from telco.runner16 import Run,evaluate; from telco.reliability import Meter; from telco.runner import DATA; from open_telco_rag.challenge.seed import set_all_seeds; set_all_seeds(1234); model=Meter.load(DATA/\"gemma\",\"cuda:0\"); root=Path(\"../runs\"); evaluate(root,Run(\"p17blind\",\"\",\"p17ref16\",\"anchor\"),model); evaluate(root,Run(\"p17rewrite\",\"\",\"p17alt16\",\"anchor\"),model)"
+)
+wait "$first"
+(
+export CUDA_VISIBLE_DEVICES=0
+python -m telco.runner17 primary ablation
+python -m telco.runner17 early
+python -m telco.runner17 official
+python -m telco.audit ../data/Test.csv ../runs/p17public
+python -m telco.diagnose ../data/Test.csv ../runs/p17public --previous ../runs/p16public
+) &
+first=$!
+export CUDA_VISIBLE_DEVICES=1
+python -m telco.runner17 recent
+wait "$first"
+(
+export CUDA_VISIBLE_DEVICES=0
+python -m telco.controls17 early
+) &
+first=$!
+python -m telco.runner17 paired repeat
+python -m telco.runner17 live
+wait "$first"
+python -m telco.verify17 primary ablation paired repeat live history official
+CUDA_VISIBLE_DEVICES=0 python -m telco.factor17 run &
+first=$!
+python -m telco.controls17 paired recent
+wait "$first"
+python -m telco.controls17 verify
+python -m telco.factor17 analyze
+python -m telco.phase17
+python -m telco.review17
+
+This sequence conservatively serializes the live retrieval and replay jobs sharing a device. GPU assignment matches the measured runs. Concurrency, runtime and hardware samples can vary. Compare the submission_sha256 values, prompt and answer equality, call counts and paired results. The primary baseline uses fresh retrieval per phase for 13 and 16. Phase 17 reuses 16 with additional searches for ordered pairs. A second 17 run retrieves from scratch, and a third replays the original 17 evidence. Historical tests replay the phase 16 evidence. 17s disables semantic fallback but still logs OTel decisions. The four crossed runs are post hoc synthetic diagnostics. There is one generator call per question per independent run. No answer ensemble, training or external inference is used.
+
+For local inference on the official questions alone, copy benchmarks/phase17/development.json to ../runs/p17decision.json in a fresh namespace with the offline model and corpus files. Run CUDA_VISIBLE_DEVICES=0 python -m telco.runner17 official and the audit command above. All prompts, rendered inputs, answer files and source excerpts stay on OVH. The public input has no answer labels. The release decision only applies to the frozen candidate.

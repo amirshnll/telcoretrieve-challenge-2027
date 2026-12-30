@@ -1,0 +1,5 @@
+p17blind identical 7
+p17rewrite identical 7
+All checks passed!
+Success: no issues found in 295 source files
+406 passed in 34.08s

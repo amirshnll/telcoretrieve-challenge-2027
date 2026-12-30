@@ -1,0 +1,724 @@
+{
+  "p17mainpassage": {
+    "audit": {
+      "calls": 200,
+      "rows": 200,
+      "tokens": 20596,
+      "submission_sha256": "e058cf469bdd966a3704379f6d688d8468b448829d97caef245bb1dfb5c69b0a"
+    },
+    "metrics": {
+      "count": 200,
+      "tokens": 20596,
+      "mean_tokens": 102.98,
+      "accuracy": null,
+      "overall": null,
+      "token_efficiency": 89.19389703876261,
+      "questions_sha256": "63c3c565f10324e750e4961c06ca8a9505e8d34b73bd9b109dbbc2f4f4b42a1c",
+      "empty_answers": 0,
+      "seconds": 39.54619315500895,
+      "source_run": "p17ref17",
+      "mode": "passage",
+      "seed": 1234
+    },
+    "peaks": {
+      "cpu_pct": 29.0,
+      "ram_gib": 18.02005386352539,
+      "disk_gib": 38.053470611572266,
+      "gpu0_c": 56.0,
+      "gpu0_mib": 28720.0,
+      "gpu0_pct": 96.0,
+      "gpu1_c": 57.0,
+      "gpu1_mib": 31396.0,
+      "gpu1_pct": 94.0
+    },
+    "peak_context": 123
+  },
+  "p17maininstruction": {
+    "audit": {
+      "calls": 200,
+      "rows": 200,
+      "tokens": 20958,
+      "submission_sha256": "2c3189303c4ed7e7e07f5b2f08897e02a533ab02da62f0a2b96a8eeb68bf32f0"
+    },
+    "metrics": {
+      "count": 200,
+      "tokens": 20958,
+      "mean_tokens": 104.79,
+      "accuracy": null,
+      "overall": null,
+      "token_efficiency": 89.02481173870694,
+      "questions_sha256": "63c3c565f10324e750e4961c06ca8a9505e8d34b73bd9b109dbbc2f4f4b42a1c",
+      "empty_answers": 0,
+      "seconds": 39.673059948996524,
+      "source_run": "p17ref17",
+      "mode": "instruction",
+      "seed": 1234
+    },
+    "peaks": {
+      "cpu_pct": 23.5,
+      "ram_gib": 17.34796142578125,
+      "disk_gib": 38.059959411621094,
+      "gpu0_c": 56.0,
+      "gpu0_mib": 28722.0,
+      "gpu0_pct": 100.0,
+      "gpu1_c": 56.0,
+      "gpu1_mib": 31396.0,
+      "gpu1_pct": 87.0
+    },
+    "peak_context": 123
+  },
+  "p17altpassage": {
+    "audit": {
+      "calls": 200,
+      "rows": 200,
+      "tokens": 20729,
+      "submission_sha256": "b4303a9d736e9998af59dd1d2331510c7c7ecbf9a88208a9e7a672ec9873d1f1"
+    },
+    "metrics": {
+      "count": 200,
+      "tokens": 20729,
+      "mean_tokens": 103.645,
+      "accuracy": null,
+      "overall": null,
+      "token_efficiency": 89.13169995123971,
+      "questions_sha256": "323a44d9c626561a492f1cb9d8cb27d73e74a2d1f39328e5abbb05f7ab73da23",
+      "empty_answers": 0,
+      "seconds": 37.261633714995696,
+      "source_run": "p17alt17",
+      "mode": "passage",
+      "seed": 1234
+    },
+    "peaks": {
+      "cpu_pct": 24.9,
+      "ram_gib": 10.48990249633789,
+      "disk_gib": 38.06591033935547,
+      "gpu0_c": 56.0,
+      "gpu0_mib": 28722.0,
+      "gpu0_pct": 96.0,
+      "gpu1_c": 56.0,
+      "gpu1_mib": 15114.0,
+      "gpu1_pct": 65.0
+    },
+    "peak_context": 110
+  },
+  "p17altinstruction": {
+    "audit": {
+      "calls": 200,
+      "rows": 200,
+      "tokens": 20767,
+      "submission_sha256": "4ee765b6a0edc77494f35591f7ddaa1bc24faffea8a9ad551ecaa22821d0be2d"
+    },
+    "metrics": {
+      "count": 200,
+      "tokens": 20767,
+      "mean_tokens": 103.835,
+      "accuracy": null,
+      "overall": null,
+      "token_efficiency": 89.1139452840376,
+      "questions_sha256": "323a44d9c626561a492f1cb9d8cb27d73e74a2d1f39328e5abbb05f7ab73da23",
+      "empty_answers": 0,
+      "seconds": 32.02373706900107,
+      "source_run": "p17alt17",
+      "mode": "instruction",
+      "seed": 1234
+    },
+    "peaks": {
+      "cpu_pct": 12.9,
+      "ram_gib": 7.359428405761719,
+      "disk_gib": 38.0697135925293,
+      "gpu0_c": 52.0,
+      "gpu0_mib": 13598.0,
+      "gpu0_pct": 48.0,
+      "gpu1_c": 55.0,
+      "gpu1_mib": 15114.0,
+      "gpu1_pct": 70.0
+    },
+    "peak_context": 110
+  },
+  "primary": {
+    "all": {
+      "effect": {
+        "passage": -10,
+        "instruction": -1,
+        "interaction": 0,
+        "total": -11
+      },
+      "cells": {
+        "stable": {
+          "n": 200,
+          "correct": 172,
+          "tokens": 20986,
+          "accuracy": 86.0,
+          "efficiency": 89.01176002429497,
+          "score": 86.90352800728849,
+          "first": 132,
+          "five": 190,
+          "supported": 195,
+          "retained": 178,
+          "errors": {
+            "retrieval": 2,
+            "generator": 20,
+            "compression": 6
+          }
+        },
+        "passage": {
+          "n": 200,
+          "correct": 162,
+          "tokens": 20596,
+          "accuracy": 81.0,
+          "efficiency": 89.19389703876261,
+          "score": 83.45816911162878,
+          "first": 132,
+          "five": 190,
+          "supported": 195,
+          "retained": 178,
+          "errors": {
+            "retrieval": 2,
+            "generator": 30,
+            "compression": 6
+          }
+        },
+        "instruction": {
+          "n": 200,
+          "correct": 171,
+          "tokens": 20958,
+          "accuracy": 85.5,
+          "efficiency": 89.02481173870694,
+          "score": 86.55744352161207,
+          "first": 132,
+          "five": 190,
+          "supported": 195,
+          "retained": 178,
+          "errors": {
+            "retrieval": 2,
+            "generator": 21,
+            "compression": 6
+          }
+        },
+        "both": {
+          "n": 200,
+          "correct": 161,
+          "tokens": 20568,
+          "accuracy": 80.5,
+          "efficiency": 89.20700222492758,
+          "score": 83.11210066747827,
+          "first": 132,
+          "five": 190,
+          "supported": 195,
+          "retained": 178,
+          "errors": {
+            "retrieval": 2,
+            "generator": 31,
+            "compression": 6
+          }
+        }
+      }
+    },
+    "quantity": {
+      "effect": {
+        "passage": -10,
+        "instruction": -1,
+        "interaction": 0,
+        "total": -11
+      },
+      "cells": {
+        "stable": {
+          "n": 40,
+          "correct": 34,
+          "tokens": 4164,
+          "accuracy": 85.0,
+          "efficiency": 89.0891940048213,
+          "score": 86.22675820144639,
+          "first": 38,
+          "five": 40,
+          "supported": 40,
+          "retained": 39,
+          "errors": {
+            "generator": 5,
+            "compression": 1
+          }
+        },
+        "passage": {
+          "n": 40,
+          "correct": 24,
+          "tokens": 3774,
+          "accuracy": 60.0,
+          "efficiency": 90.00900090009002,
+          "score": 69.002700270027,
+          "first": 38,
+          "five": 40,
+          "supported": 40,
+          "retained": 39,
+          "errors": {
+            "generator": 15,
+            "compression": 1
+          }
+        },
+        "instruction": {
+          "n": 40,
+          "correct": 33,
+          "tokens": 4136,
+          "accuracy": 82.5,
+          "efficiency": 89.15460457310678,
+          "score": 84.49638137193203,
+          "first": 38,
+          "five": 40,
+          "supported": 40,
+          "retained": 39,
+          "errors": {
+            "generator": 6,
+            "compression": 1
+          }
+        },
+        "both": {
+          "n": 40,
+          "correct": 23,
+          "tokens": 3746,
+          "accuracy": 57.5,
+          "efficiency": 90.07576961797277,
+          "score": 67.27273088539184,
+          "first": 38,
+          "five": 40,
+          "supported": 40,
+          "retained": 39,
+          "errors": {
+            "generator": 16,
+            "compression": 1
+          }
+        }
+      }
+    },
+    "quantity_mc": {
+      "effect": {
+        "passage": -5,
+        "instruction": 0,
+        "interaction": 0,
+        "total": -5
+      },
+      "cells": {
+        "stable": {
+          "n": 20,
+          "correct": 18,
+          "tokens": 2199,
+          "accuracy": 90.0,
+          "efficiency": 88.54627845200271,
+          "score": 89.56388353560081,
+          "first": 19,
+          "five": 20,
+          "supported": 20,
+          "retained": 20,
+          "errors": {
+            "generator": 2
+          }
+        },
+        "passage": {
+          "n": 20,
+          "correct": 13,
+          "tokens": 2086,
+          "accuracy": 65.0,
+          "efficiency": 89.07052289636383,
+          "score": 72.22115686890915,
+          "first": 19,
+          "five": 20,
+          "supported": 20,
+          "retained": 20,
+          "errors": {
+            "generator": 7
+          }
+        },
+        "instruction": {
+          "n": 20,
+          "correct": 18,
+          "tokens": 2186,
+          "accuracy": 90.0,
+          "efficiency": 88.6062754091525,
+          "score": 89.58188262274574,
+          "first": 19,
+          "five": 20,
+          "supported": 20,
+          "retained": 20,
+          "errors": {
+            "generator": 2
+          }
+        },
+        "both": {
+          "n": 20,
+          "correct": 13,
+          "tokens": 2073,
+          "accuracy": 65.0,
+          "efficiency": 89.13123263251717,
+          "score": 72.23936978975514,
+          "first": 19,
+          "five": 20,
+          "supported": 20,
+          "retained": 20,
+          "errors": {
+            "generator": 7
+          }
+        }
+      }
+    },
+    "quantity_tf": {
+      "effect": {
+        "passage": -5,
+        "instruction": -1,
+        "interaction": 0,
+        "total": -6
+      },
+      "cells": {
+        "stable": {
+          "n": 20,
+          "correct": 16,
+          "tokens": 1965,
+          "accuracy": 80.0,
+          "efficiency": 89.6388083311363,
+          "score": 82.89164249934089,
+          "first": 19,
+          "five": 20,
+          "supported": 20,
+          "retained": 19,
+          "errors": {
+            "generator": 3,
+            "compression": 1
+          }
+        },
+        "passage": {
+          "n": 20,
+          "correct": 11,
+          "tokens": 1688,
+          "accuracy": 55.0,
+          "efficiency": 90.96746575342466,
+          "score": 65.7902397260274,
+          "first": 19,
+          "five": 20,
+          "supported": 20,
+          "retained": 19,
+          "errors": {
+            "generator": 8,
+            "compression": 1
+          }
+        },
+        "instruction": {
+          "n": 20,
+          "correct": 15,
+          "tokens": 1950,
+          "accuracy": 75.0,
+          "efficiency": 89.70976253298153,
+          "score": 79.41292875989446,
+          "first": 19,
+          "five": 20,
+          "supported": 20,
+          "retained": 19,
+          "errors": {
+            "generator": 4,
+            "compression": 1
+          }
+        },
+        "both": {
+          "n": 20,
+          "correct": 10,
+          "tokens": 1673,
+          "accuracy": 50.0,
+          "efficiency": 91.04053981684785,
+          "score": 62.312161945054356,
+          "first": 19,
+          "five": 20,
+          "supported": 20,
+          "retained": 19,
+          "errors": {
+            "generator": 9,
+            "compression": 1
+          }
+        }
+      }
+    }
+  },
+  "paired": {
+    "all": {
+      "effect": {
+        "passage": -6,
+        "instruction": -2,
+        "interaction": 0,
+        "total": -8
+      },
+      "cells": {
+        "stable": {
+          "n": 200,
+          "correct": 174,
+          "tokens": 20859,
+          "accuracy": 87.0,
+          "efficiency": 89.07098957869422,
+          "score": 87.62129687360826,
+          "first": 131,
+          "five": 188,
+          "supported": 194,
+          "retained": 180,
+          "errors": {
+            "retrieval": 3,
+            "generator": 19,
+            "compression": 4
+          }
+        },
+        "passage": {
+          "n": 200,
+          "correct": 168,
+          "tokens": 20729,
+          "accuracy": 84.0,
+          "efficiency": 89.13169995123971,
+          "score": 85.53950998537191,
+          "first": 131,
+          "five": 188,
+          "supported": 194,
+          "retained": 180,
+          "errors": {
+            "retrieval": 3,
+            "generator": 25,
+            "compression": 4
+          }
+        },
+        "instruction": {
+          "n": 200,
+          "correct": 172,
+          "tokens": 20767,
+          "accuracy": 86.0,
+          "efficiency": 89.1139452840376,
+          "score": 86.93418358521127,
+          "first": 131,
+          "five": 188,
+          "supported": 194,
+          "retained": 180,
+          "errors": {
+            "retrieval": 3,
+            "generator": 21,
+            "compression": 4
+          }
+        },
+        "both": {
+          "n": 200,
+          "correct": 166,
+          "tokens": 20637,
+          "accuracy": 83.0,
+          "efficiency": 89.17471424749655,
+          "score": 84.85241427424896,
+          "first": 131,
+          "five": 188,
+          "supported": 194,
+          "retained": 180,
+          "errors": {
+            "retrieval": 3,
+            "generator": 27,
+            "compression": 4
+          }
+        }
+      }
+    },
+    "quantity": {
+      "effect": {
+        "passage": -6,
+        "instruction": -2,
+        "interaction": 0,
+        "total": -8
+      },
+      "cells": {
+        "stable": {
+          "n": 40,
+          "correct": 33,
+          "tokens": 4129,
+          "accuracy": 82.5,
+          "efficiency": 89.17097222586483,
+          "score": 84.50129166775945,
+          "first": 38,
+          "five": 40,
+          "supported": 40,
+          "retained": 40,
+          "errors": {
+            "generator": 7
+          }
+        },
+        "passage": {
+          "n": 40,
+          "correct": 27,
+          "tokens": 3999,
+          "accuracy": 67.5,
+          "efficiency": 89.47603884312745,
+          "score": 74.09281165293824,
+          "first": 38,
+          "five": 40,
+          "supported": 40,
+          "retained": 40,
+          "errors": {
+            "generator": 13
+          }
+        },
+        "instruction": {
+          "n": 40,
+          "correct": 31,
+          "tokens": 4037,
+          "accuracy": 77.5,
+          "efficiency": 89.38664984094434,
+          "score": 81.0659949522833,
+          "first": 38,
+          "five": 40,
+          "supported": 40,
+          "retained": 40,
+          "errors": {
+            "generator": 9
+          }
+        },
+        "both": {
+          "n": 40,
+          "correct": 25,
+          "tokens": 3907,
+          "accuracy": 62.5,
+          "efficiency": 89.69319650724141,
+          "score": 70.65795895217242,
+          "first": 38,
+          "five": 40,
+          "supported": 40,
+          "retained": 40,
+          "errors": {
+            "generator": 15
+          }
+        }
+      }
+    },
+    "quantity_mc": {
+      "effect": {
+        "passage": -3,
+        "instruction": -2,
+        "interaction": 0,
+        "total": -5
+      },
+      "cells": {
+        "stable": {
+          "n": 20,
+          "correct": 20,
+          "tokens": 2230,
+          "accuracy": 100.0,
+          "efficiency": 88.40353614144566,
+          "score": 96.5210608424337,
+          "first": 19,
+          "five": 20,
+          "supported": 20,
+          "retained": 20,
+          "errors": {}
+        },
+        "passage": {
+          "n": 20,
+          "correct": 17,
+          "tokens": 2179,
+          "accuracy": 85.0,
+          "efficiency": 88.63861515198916,
+          "score": 86.09158454559673,
+          "first": 19,
+          "five": 20,
+          "supported": 20,
+          "retained": 20,
+          "errors": {
+            "generator": 3
+          }
+        },
+        "instruction": {
+          "n": 20,
+          "correct": 18,
+          "tokens": 2185,
+          "accuracy": 90.0,
+          "efficiency": 88.61089392754756,
+          "score": 89.58326817826426,
+          "first": 19,
+          "five": 20,
+          "supported": 20,
+          "retained": 20,
+          "errors": {
+            "generator": 2
+          }
+        },
+        "both": {
+          "n": 20,
+          "correct": 15,
+          "tokens": 2134,
+          "accuracy": 75.0,
+          "efficiency": 88.847078499007,
+          "score": 79.15412354970209,
+          "first": 19,
+          "five": 20,
+          "supported": 20,
+          "retained": 20,
+          "errors": {
+            "generator": 5
+          }
+        }
+      }
+    },
+    "quantity_tf": {
+      "effect": {
+        "passage": -3,
+        "instruction": 0,
+        "interaction": 0,
+        "total": -3
+      },
+      "cells": {
+        "stable": {
+          "n": 20,
+          "correct": 13,
+          "tokens": 1899,
+          "accuracy": 65.0,
+          "efficiency": 89.95184930419599,
+          "score": 72.48555479125879,
+          "first": 19,
+          "five": 20,
+          "supported": 20,
+          "retained": 20,
+          "errors": {
+            "generator": 7
+          }
+        },
+        "passage": {
+          "n": 20,
+          "correct": 10,
+          "tokens": 1820,
+          "accuracy": 50.0,
+          "efficiency": 90.32943676939426,
+          "score": 62.098831030818275,
+          "first": 19,
+          "five": 20,
+          "supported": 20,
+          "retained": 20,
+          "errors": {
+            "generator": 10
+          }
+        },
+        "instruction": {
+          "n": 20,
+          "correct": 13,
+          "tokens": 1852,
+          "accuracy": 65.0,
+          "efficiency": 90.17610863568852,
+          "score": 72.55283259070656,
+          "first": 19,
+          "five": 20,
+          "supported": 20,
+          "retained": 20,
+          "errors": {
+            "generator": 7
+          }
+        },
+        "both": {
+          "n": 20,
+          "correct": 10,
+          "tokens": 1773,
+          "accuracy": 50.0,
+          "efficiency": 90.55558514888403,
+          "score": 62.16667554466521,
+          "first": 19,
+          "five": 20,
+          "supported": 20,
+          "retained": 20,
+          "errors": {
+            "generator": 10
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "sources": 240,
+  "families": 173,
+  "previous": 3158,
+  "dev_overlap": 0,
+  "ambiguous": 0,
+  "usage": {
+    "frequent": 136,
+    "new": 40,
+    "rare": 24
+  },
+  "profiles": {
+    "official": {
+      "n": 100,
+      "choices": {
+        "4": 25,
+        "5": 15,
+        "3": 10,
+        "0": 50
+      },
+      "intent": {
+        "entity": 18,
+        "table": 15,
+        "numeric": 19,
+        "normative": 14,
+        "sequence": 7,
+        "definition": 7,
+        "general": 17,
+        "condition": 3
+      },
+      "mean_stem_tokens": 24.93,
+      "median_stem_tokens": 23.5,
+      "suffix": 100,
+      "legacy_suffix_retained": 100,
+      "quoted": 15,
+      "numbered_table": 2,
+      "gap": 0,
+      "unicode_changed": 37,
+      "specs": 74,
+      "mc": 50
+    },
+    "p16": {
+      "n": 200,
+      "choices": {
+        "0": 100,
+        "4": 50,
+        "5": 30,
+        "3": 20
+      },
+      "intent": {
+        "general": 42,
+        "definition": 56,
+        "numeric": 45,
+        "entity": 28,
+        "normative": 17,
+        "sequence": 2,
+        "table": 9,
+        "condition": 1
+      },
+      "mean_stem_tokens": 24.195,
+      "median_stem_tokens": 23.0,
+      "suffix": 200,
+      "legacy_suffix_retained": 200,
+      "quoted": 2,
+      "numbered_table": 0,
+      "gap": 0,
+      "unicode_changed": 0,
+      "specs": 168,
+      "mc": 100
+    },
+    "primary": {
+      "n": 200,
+      "choices": {
+        "5": 30,
+        "0": 100,
+        "4": 50,
+        "3": 20
+      },
+      "intent": {
+        "entity": 37,
+        "general": 58,
+        "table": 12,
+        "normative": 28,
+        "numeric": 52,
+        "definition": 5,
+        "sequence": 6,
+        "condition": 2
+      },
+      "mean_stem_tokens": 27.69,
+      "median_stem_tokens": 25.0,
+      "suffix": 200,
+      "legacy_suffix_retained": 200,
+      "quoted": 57,
+      "numbered_table": 2,
+      "gap": 0,
+      "unicode_changed": 1,
+      "specs": 174,
+      "mc": 100
+    },
+    "paired": {
+      "n": 200,
+      "choices": {
+        "5": 30,
+        "0": 100,
+        "4": 50,
+        "3": 20
+      },
+      "intent": {
+        "entity": 35,
+        "general": 52,
+        "table": 12,
+        "normative": 32,
+        "numeric": 57,
+        "definition": 5,
+        "sequence": 6,
+        "condition": 1
+      },
+      "mean_stem_tokens": 28.205,
+      "median_stem_tokens": 24.0,
+      "suffix": 200,
+      "legacy_suffix_retained": 200,
+      "quoted": 44,
+      "numbered_table": 2,
+      "gap": 0,
+      "unicode_changed": 1,
+      "specs": 174,
+      "mc": 100
+    }
+  },
+  "intent_tv": {
+    "official": 0.0,
+    "p16": 0.28500000000000003,
+    "primary": 0.195,
+    "paired": 0.20499999999999996
+  }
+}
