@@ -1,0 +1,16 @@
+{
+  "deltas": {
+    "primary": 4,
+    "stress": 4,
+    "confirmation": 5,
+    "transfer": -1,
+    "rewrite": -1,
+    "blind": 4,
+    "logic": 0,
+    "fresh": 9,
+    "alternate": 14
+  },
+  "both": 16,
+  "style": 11,
+  "passed": false
+}

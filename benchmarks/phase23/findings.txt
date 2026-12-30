@@ -1,0 +1,88 @@
+Phase 23    Validation and release decision
+
+Use 23 as the development candidate. Keep 21 for this particular official file.
+All 100 official answers are identical to 21 and 22. The new prompt consumes
+nine extra tokens in total, so there is no evidence for a leaderboard gain.
+No upload to Zindi, fine tuning or AMD test took place.
+
+Frozen selection
+The candidate keeps phase 21 as the prompt fallback, adds scoped evidence
+from 22, compares actors only when their action and qualifier match, and
+restores a missing numeric passage when the options and source agree on a
+single quantity. The generator receives the actual question and prompt for
+each independent inference. The reported decisions do not edit model answers.
+
+For 100 development facts, correct counts for original, reworded and both
+were 89/87/84 for align, 88/85/81 for units and 82/79/75 for direct. All met
+the public cost check. Align won on paired correctness and was frozen.
+Explicit unit conversion for true/false claims remains experimental.
+
+01    Sensitivity to wording
+A new synthetic panel from 143 standard families uses 200 new facts, two
+wordings per fact and separate retrieval for each wording. Claims and choices
+are paired. The same 200 facts cannot be counted as 400 independent tests.
+The original wording matches the official counts by format and heuristic
+intent. Its stems average 31.33 tokens, compared to 24.93 on the public file.
+New source chunks, keys and evidence are disjoint from the checked prior
+banks. Development families were excluded. Previous evaluation families can
+recur. Labels are derived from source text and may contain ambiguity.
+
+Correct counts out of 200                18a     20c      21      22      23
+Original                                 173     169     173     176     185
+Reworded                                 167     167     172     170     184
+Both correct                             162     160     167     164     180
+Same answer                              183     182     189     182     191
+Original multiple choice out of 100       87      83      87      87      93
+Original true/false out of 100            86      86      86      89      92
+Original mean tokens                 112.000 106.875 106.875 103.365 104.975
+Original local score                  87.057  85.799  87.199  88.347  91.452
+
+Relative to 22, the fresh original wording gained 11 and lost two. The paired
+exact p-value is 0.02246 and the 95 percent family bootstrap interval for
+the difference spans 1.02 to 8.12 percentage points. For both correct the
+gain was 18 and loss two with p=0.000402. Tests are exploratory, unadjusted
+for multiple comparisons and do not estimate the official contest accuracy.
+
+02    Actor matching
+On the earlier phase 22 panel with fixed retrieval, 23 scored 187 original,
+182 rewritten and 179 correct in both, up from 183, 171 and 166 for 22.
+The twelve rule claims now score 12/12 in each wording, compared to 11/12
+and 2/12 previously. This is a known historical failure set. Fresh rule items
+scored 17/19 and 19/19, and conditional items 42/43 in both wordings.
+Fresh answer agreement rose to 191/200. Fixed-evidence agreement on the older
+panel was 188/200, two fewer than 21. Stability does not guarantee correctness.
+
+03    Numeric and tabular evidence
+On the 69 fresh numeric source items, original/rewritten counts are 65/62
+for 23, 59/55 for 22 and 65/61 for 21. The paired table scores were 23/30 and
+24/30 in both 22 and 23. Additional exact conversions of 38 items at fixed
+retrieval reduced 23 from 37 to 33 correct. The separate units variant scored
+35 after conversion, tied with 20c. This diagnostic is outside selection.
+Of 15 fresh errors, the evidence-based diagnostic attributed nine to
+compression, five to generation and one to retrieval. Compressed equivalents
+can be missed. Of eleven shared mistakes by the four controls, two were fixed.
+
+04    Transfer and stability
+Both GPUs independently produced identical submissions, mappings and model
+journals on Test.csv. All 100 rows have one logged call in each run. There
+was one prompt change relative to 21 and 22, restoring numeric evidence.
+The answer stayed the same. Total cost increased from 9976 to 9985, averaging
+99.85 tokens. Token efficiency was 89.4878 percent. Mean costs on the new
+synthetic panels exceeded 100. Official accuracy and overall score are unknown.
+All 155 cyclic variants and 50 reversals retained their semantic selection.
+All 2460 constructed layouts matched the prompt and inverse mapping. These
+layout checks reuse evidence and do not generate answers.
+
+Historical correct counts                 18a     20c      21      22      23
+Primary                                  185     181     185     181     185
+Stress                                   140     181     180     176     180
+Confirmation                             167     182     181     176     181
+Transfer                                 183     192     192     193     192
+Transfer rewrite                         175     188     189     190     189
+Phase 22 holdout                         170     174     177     183     187
+Phase 22 fixed rewrite                   172     171     177     171     182
+Logic out of 60                           57      58      58      58      58
+
+The aggregate gate passed against 18a and 21. Relative to 20c, stress and
+confirmation each lost one correct answer. Relative to 22, transfer and its
+rewrite each lost one. Retain the versions separately for reproducibility.

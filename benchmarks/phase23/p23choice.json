@@ -1,0 +1,26 @@
+{
+  "trials": [
+    {
+      "mode": "align",
+      "original": 89,
+      "rewrite": 87,
+      "both": 84,
+      "total": 9985
+    },
+    {
+      "mode": "units",
+      "original": 88,
+      "rewrite": 85,
+      "both": 81,
+      "total": 9985
+    },
+    {
+      "mode": "direct",
+      "original": 82,
+      "rewrite": 79,
+      "both": 75,
+      "total": 9985
+    }
+  ],
+  "mode": "align"
+}

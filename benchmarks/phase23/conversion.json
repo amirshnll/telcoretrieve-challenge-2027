@@ -1,0 +1,41 @@
+{
+  "18a": {
+    "n": 38,
+    "converted": 33,
+    "original": 37,
+    "both": 33,
+    "same": 34
+  },
+  "20c": {
+    "n": 38,
+    "converted": 35,
+    "original": 37,
+    "both": 35,
+    "same": 36
+  },
+  "21": {
+    "n": 38,
+    "converted": 33,
+    "original": 37,
+    "both": 33,
+    "same": 34
+  },
+  "22": {
+    "n": 38,
+    "converted": 33,
+    "original": 34,
+    "both": 29,
+    "same": 29
+  },
+  "23": {
+    "n": 38,
+    "converted": 33,
+    "original": 37,
+    "both": 33,
+    "same": 34
+  },
+  "units": {
+    "n": 38,
+    "converted": 35
+  }
+}

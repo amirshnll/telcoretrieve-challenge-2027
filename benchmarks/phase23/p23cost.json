@@ -1,0 +1,15 @@
+{
+  "cost": {
+    "align": 9985,
+    "units": 9985,
+    "direct": 9985
+  },
+  "routes": {
+    "align.baseline": 99,
+    "units.baseline": 99,
+    "direct.baseline": 99,
+    "align.restored": 1,
+    "units.restored": 1,
+    "direct.restored": 1
+  }
+}
